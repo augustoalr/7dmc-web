@@ -1,0 +1,65 @@
+name: CI Verify
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required governance docs and forbid tracked .env secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for doc in AGENTS.md docs/MANAGER.md docs/ESTADO.md docs/TAREAS.md docs/PRD.md; do
+            if [ ! -f "$doc" ]; then
+              echo "ERROR: Falta archivo obligatorio: $doc"
+              exit 1
+            fi
+          done
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "ERROR: Se detecto un archivo .env con posibles secretos en git (R-11)."
+            exit 1
+          fi
+
+      - name: Detect Node project
+        id: detect
+        shell: bash
+        run: |
+          if [ -f "package.json" ]; then
+            echo "has_pkg=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_pkg=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup pnpm
+        if: steps.detect.outputs.has_pkg == 'true'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        if: steps.detect.outputs.has_pkg == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        if: steps.detect.outputs.has_pkg == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Run full verification (lint, typecheck, test, build)
+        if: steps.detect.outputs.has_pkg == 'true'
+        run: pnpm verify

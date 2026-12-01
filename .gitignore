@@ -1,0 +1,35 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Builds de Next.js y caché
+.next/
+out/
+build/
+dist/
+coverage/
+.turbo/
+
+# Variables de entorno y secretos (NUNCA subir a git — R-11)
+.env
+.env.*
+!.env.example
+
+# Sanity local
+.sanity/
+
+# Vercel local
+.vercel/
+
+# Logs y temporales
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/

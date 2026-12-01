@@ -1,0 +1,29 @@
+# Seguridad — 7DMC Web Redesign
+
+## Avisar de un fallo
+- Escribe directamente al dueño del producto (Augusto) o al canal privado del proyecto. **Nunca** abras un issue público con detalles de una vulnerabilidad ni compartas valores de claves en el chat.
+
+## Inventario de secretos (solo NOMBRES, nunca valores)
+
+| Variable | Para qué | Dónde vive | Entorno | Última rotación |
+|---|---|---|---|---|
+| `SANITY_API_READ_TOKEN` | Lectura de borradores/previews desde servidor (opcional) | Panel Sanity / Vercel | preview / prod | Pendiente creación (Fase D) |
+| `SANITY_API_WRITE_TOKEN` | Script puntual de migración de artículos (`T-10`) | Solo local `.env.local` (rotar/revocar al terminar migración) | local / migración | Pendiente creación (`T-10`) |
+| `SANITY_REVALIDATE_SECRET` | Validar webhooks de Sanity hacia `/api/revalidate` | Panel Sanity / Vercel | preview / prod | Pendiente creación (Fase D) |
+| `RESEND_API_KEY` | Envío de solicitudes de cita por email desde servidor (`POST /api/appointments`) | Panel Resend / Vercel | preview / prod | Pendiente creación (Fase D) |
+| `APPOINTMENTS_TO_EMAIL` | Buzón de recepción donde llegan las solicitudes de cita | Panel Vercel | preview / prod | Pendiente creación (Fase D) |
+
+> Las variables `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` y `NEXT_PUBLIC_SITE_URL` son identificadores públicos no secretos y pueden llegar al navegador.
+
+## Reglas no negociables (`R-11`, `R-16`, `R-17`)
+- Ningún secreto en git, en el frontend ni en variables `NEXT_PUBLIC_*`.
+- Ningún dato personal de pacientes (nombre, teléfono, correo, motivo de consulta) en logs del servidor ni en herramientas de depuración.
+- El panel `/studio` solo concede acceso de edición a usuarios autorizados en Sanity con permisos mínimos.
+- Un secreto expuesto se **ROTA inmediatamente** (no basta con borrarlo del historial) y se anota la fecha en la tabla superior.
+- Cambios en esquemas CMS, permisos, API de citas, migraciones o variables/secretos llevan etiqueta `[DELICADA]` y requieren Revisor (`R-02`).
+
+## Revisión periódica (antes de demo y antes de producción)
+- [ ] `pnpm audit` de dependencias
+- [ ] Revisión de usuarios y roles activos en Sanity Studio
+- [ ] Revisión de variables de entorno en Vercel (sin claves sobrantes ni tokens de migración activos)
+- [ ] Verificación de protección de `main` y check `verify` obligatorio en GitHub
