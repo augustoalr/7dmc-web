@@ -7,6 +7,7 @@ Modo profesor: SÍ · Lo actualiza el Manager al fusionar cada tarea (`R-19`).
 | Fecha | Tarea | PR | Lección (1 línea, palabras simples) | Concepto nuevo | Tipo de error (si hubo) | ¿Repetido? |
 |---|---|---|---|---|---|---|
 | 2026-12-01 | Arranque | — | Auditar la web actual antes de elegir tecnología descubre los bloqueos reales de negocio (móvil en blanco y falta de sede en citas) | CMS Headless / Auditoría UX | — | — |
+| 2026-12-01 | T-01 | #3 | Centralizar colores, tipografías y textos desde el inicio con un check automático (`verify`) evita fallos visuales y deja la web lista para árabe sin rehacer páginas | Tokens semánticos / i18n RTL | — | — |
 
 ## Errores que se repiten (candidatos a regla)
 - *(Vacío por ahora. Si un mismo tipo de error aparece 2 veces, el Manager propondrá una regla `R-20…` con su "Por qué" y control estructural.)*
