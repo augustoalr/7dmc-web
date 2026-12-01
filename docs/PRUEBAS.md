@@ -37,4 +37,4 @@
 
 | Fecha | Tarea | Paso | Esperado | Lo que vi | Resultado |
 |---|---|---|---|---|---|
-| *(Se completará con cada tarea visible probada por Augusto)* | — | — | — | — | — |
+| 2026-12-01 | T-03 | Deploy automático en Vercel + abrir `/`, `/api/health` y `/studio` en móvil real | Carga sin errores 5xx, `Sample data` visible, `/api/health` responde `{"status":"ok","cmsConfigured":false}`, `/studio` muestra aviso limpio | Verificado por Augusto en Vercel móvil | `PASÓ` |
