@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-01 20:41 GST por Manager
+Última actualización: 2026-12-01 21:52 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-05 — Sedes (Arjan y Jumeirah) y directorio de Aseguradoras` (conversación `"T-05 sedes"`, rama `t-05-locations-insurance`, siguiendo el estilo *Quiet Luxury Editorial* aprobado en `T-04B`).
-- Bloqueado por el humano: Ninguno (`T-04B` aprobada `PASÓ` en móvil; `Careers` Opción 1 añadida a `T-08`).
-- Próxima tarea propuesta: Revisión de PR de `T-05` y luego `T-06` (Directorio de 17 Servicios + 3 páginas completas).
+- En curso: `T-06 — Directorio de 17 Servicios y 3 páginas de especialidad completas` (conversación `"T-06 servicios"`, rama `t-06-services-directory`, estilo *Quiet Luxury Editorial*).
+- Bloqueado por el humano: Ninguno (`T-05` fusionada en `6acea75`, desplegándose en Vercel para prueba rápida en móvil).
+- Próxima tarea propuesta: Revisión de PR de `T-06` y luego `T-07` (Equipo Médico — directorio filtrable y perfiles individuales).
 
 ## Tabla de tareas
 
@@ -17,8 +17,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-03 `docs/DEPLOY.md` + deploy Vercel | T-03 deploy | t-03-deploy-vercel | — (en serie) | #9 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`a8985a2`) | 1 | 4 | `[DELICADA]` Vercel conectado y prueba móvil de Augusto `PASÓ` (`R-18`) |
 | T-04 Layout global y Home | T-04 home | t-04-layout-home | — (en serie) | #12 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`8e1f8b9`) | 1 | 0 | Funcionalmente `PASÓ`; dio pie a refinamiento estético `T-04B` |
 | T-04B Rediseño *Quiet Luxury* (Propuesta A) | T-04B diseno | t-04b-quiet-luxury-home | — (en serie) | #15 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`88f4f24`) | 1 | 0 | Aprobada visual y funcionalmente por Augusto en móvil (`PASÓ`) |
-| T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | T-05 sedes | t-05-locations-insurance | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 0 | `/locations`, `/locations/[slug]` y `/insurance` (estilo *Quiet Luxury*) |
-| T-06 Directorio de 17 Servicios + 3 completos | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
+| T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | T-05 sedes | t-05-locations-insurance | — (en serie) | #18 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`6acea75`) | 1 | 0 | CI + Vercel verdes al 1.er intento (96 tests) |
+| T-06 Directorio de 17 Servicios + 3 completos | T-06 servicios | t-06-services-directory | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 0 | `/services` (17 reales) y `/services/[slug]` (*Quiet Luxury*) |
 | T-07 Equipo Médico (directorio y perfiles) | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-08 Ofertas y Paquetes administrables | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-09 Blog (listado, filtros y artículo) | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
@@ -44,4 +44,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 2
-- CI verde al primer intento: 5 / 5 · Lecciones anotadas: 6
+- CI verde al primer intento: 6 / 6 · Lecciones anotadas: 7
