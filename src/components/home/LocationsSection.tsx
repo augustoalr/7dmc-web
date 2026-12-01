@@ -1,13 +1,6 @@
-import {
-  ClockIcon,
-  ExternalLinkIcon,
-  MapPinIcon,
-  PhoneIcon,
-  WhatsAppIcon,
-} from '@/components/ui/Icons';
+import { ExternalLinkIcon } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
-import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { Dictionary } from '@/i18n';
 import type { Branch } from '@/lib/cms';
 import {
@@ -42,9 +35,9 @@ export function LocationsSection({
     <section
       id="locations"
       aria-labelledby="locations-heading"
-      className="scroll-mt-24 border-b border-border-subtle bg-surface-primary"
+      className="scroll-mt-24 bg-surface-secondary"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-gutter py-section lg:py-section-lg">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-20 sm:gap-16 sm:py-28">
         <SectionHeading
           id="locations-heading"
           eyebrow={copy.eyebrow}
@@ -73,8 +66,8 @@ export function LocationsSection({
             fallbackDescription={statesCopy.fallbackDescription}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {branches.map((branch) => {
+          <div className="grid grid-cols-1 divide-y divide-border-subtle border-y border-border-subtle md:grid-cols-2 md:divide-x md:divide-y-0">
+            {branches.map((branch, index) => {
               const primaryPhone = branch.phones[0] ?? null;
               const telHref = buildTelHref(primaryPhone);
               const hoursSummary = formatPrimaryHours(
@@ -97,102 +90,83 @@ export function LocationsSection({
                 branchName: `${officialName} ${branch.name}`,
               });
 
+              const columnPadding =
+                index === 0
+                  ? 'py-10 md:pe-12 lg:pe-16'
+                  : 'py-10 md:ps-12 lg:ps-16';
+
               return (
                 <article
                   key={branch.id}
-                  className="flex min-w-0 flex-col justify-between gap-6 rounded-card border border-border-subtle bg-surface-secondary p-card shadow-card sm:p-card-lg"
+                  className={`flex min-w-0 flex-col justify-between gap-8 ${columnPadding}`}
                 >
-                  <div className="flex min-w-0 flex-col gap-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-overflow-safe font-serif text-2xl font-semibold text-brand-primary">
-                        {branch.name}
-                      </h3>
-                      <StatusBadge label={copy.openDailyBadge} tone="neutral" />
-                    </div>
+                  <div className="flex min-w-0 flex-col gap-6">
+                    <h3 className="text-overflow-safe font-serif text-3xl font-normal text-ink-primary sm:text-4xl">
+                      {branch.name}
+                    </h3>
 
-                    <dl className="flex flex-col gap-3 text-sm">
-                      <div className="flex min-w-0 items-start gap-3">
-                        <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                        <div className="min-w-0">
-                          <dt className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
-                            {copy.addressLabel}
-                          </dt>
-                          <dd className="text-overflow-safe mt-0.5 leading-relaxed text-ink-secondary">
-                            {branch.address}
-                          </dd>
-                        </div>
+                    <dl className="flex flex-col gap-5 text-sm">
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <dt className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
+                          {copy.addressLabel}
+                        </dt>
+                        <dd className="text-overflow-safe font-light leading-relaxed text-ink-secondary">
+                          {branch.address}
+                        </dd>
                       </div>
 
-                      <div className="flex min-w-0 items-start gap-3">
-                        <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                        <div className="min-w-0">
-                          <dt className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
-                            {copy.hoursLabel}
-                          </dt>
-                          <dd className="text-overflow-safe mt-0.5 text-ink-secondary">
-                            {hoursSummary}
-                          </dd>
-                        </div>
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <dt className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
+                          {copy.hoursLabel}
+                        </dt>
+                        <dd className="text-overflow-safe font-light text-ink-secondary">
+                          {hoursSummary}
+                        </dd>
                       </div>
 
                       {primaryPhone && telHref ? (
-                        <div className="flex min-w-0 items-start gap-3">
-                          <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
-                          <div className="min-w-0">
-                            <dt className="text-xs font-semibold tracking-wider text-ink-muted uppercase">
-                              {copy.phoneLabel}
-                            </dt>
-                            <dd className="mt-0.5">
-                              <a
-                                href={telHref}
-                                className="font-semibold text-brand-primary underline-offset-4 hover:text-brand-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-                              >
-                                {primaryPhone}
-                              </a>
-                            </dd>
-                          </div>
+                        <div className="flex min-w-0 flex-col gap-1">
+                          <dt className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
+                            {copy.phoneLabel}
+                          </dt>
+                          <dd>
+                            <a
+                              href={telHref}
+                              className="font-normal text-ink-primary underline-offset-4 transition-colors hover:text-brand-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                            >
+                              {primaryPhone}
+                            </a>
+                          </dd>
                         </div>
                       ) : null}
                     </dl>
                   </div>
 
-                  <div className="flex flex-wrap gap-2.5 border-t border-border-subtle pt-4">
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
                     {whatsAppHref ? (
                       <a
                         href={whatsAppHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control bg-brand-primary px-4 py-2 text-sm font-semibold text-ink-inverse shadow-subtle transition-colors hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                        className="inline-flex min-h-11 items-center justify-center rounded-pill bg-brand-primary px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-inverse uppercase transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                       >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                        <span>{copy.whatsappCta}</span>
+                        {copy.whatsappCta}
                       </a>
                     ) : (
                       <span
                         aria-disabled="true"
-                        className="inline-flex min-h-11 flex-1 cursor-not-allowed items-center justify-center gap-2 rounded-control border border-border-subtle bg-surface-muted px-4 py-2 text-sm font-semibold text-ink-muted"
+                        className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-pill border border-border-subtle bg-surface-muted px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-ink-muted uppercase"
                       >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                        <span>{copy.whatsappUnavailable}</span>
+                        {copy.whatsappUnavailable}
                       </span>
                     )}
-
-                    {telHref ? (
-                      <a
-                        href={telHref}
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-border-strong bg-surface-primary px-4 py-2 text-sm font-semibold text-brand-primary transition-colors hover:border-brand-primary hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-                      >
-                        <PhoneIcon className="h-4 w-4 shrink-0" />
-                        <span>{copy.callCta}</span>
-                      </a>
-                    ) : null}
 
                     {directionsHref ? (
                       <a
                         href={directionsHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-control border border-border-subtle bg-surface-primary px-3.5 py-2 text-sm font-medium text-ink-secondary transition-colors hover:border-border-strong hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-pill border border-brand-primary/35 px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-primary uppercase transition-colors hover:border-brand-primary hover:bg-surface-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                       >
                         <span>{copy.directionsCta}</span>
                         <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />

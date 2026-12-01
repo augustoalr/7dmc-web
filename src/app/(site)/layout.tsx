@@ -31,8 +31,6 @@ export default async function SiteLayout({ children }: SiteLayoutProps) {
 
       <SiteHeader
         officialName={settings?.officialName ?? copy.brand.officialName}
-        shortName={settings?.shortName ?? copy.brand.shortName}
-        region={copy.brand.region}
         navigation={copy.navigation}
       />
 

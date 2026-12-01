@@ -1,14 +1,13 @@
-import { ClockIcon, PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
-import { SectionHeading } from '@/components/ui/SectionHeading';
+import Link from 'next/link';
 import type { Dictionary } from '@/i18n';
 import type { Branch } from '@/lib/cms';
 import {
-  buildTelHref,
   buildWhatsAppUrl,
   resolveBranchWhatsAppPhone,
   type WhatsAppEnvFallbacks,
 } from '@/lib/contact/links';
-import { formatPrimaryHours } from './home.helpers';
+import { SITE_ROUTES } from '@/lib/navigation';
+import { resolveActiveBranch } from './home.helpers';
 
 export interface FinalCtaSectionProps {
   readonly branches: readonly Branch[];
@@ -23,100 +22,63 @@ export function FinalCtaSection({
   copy,
   whatsappFallbacks,
 }: FinalCtaSectionProps) {
+  const defaultBranch = resolveActiveBranch(branches);
+  const whatsAppHref = defaultBranch
+    ? buildWhatsAppUrl({
+        phone: resolveBranchWhatsAppPhone(defaultBranch, whatsappFallbacks),
+        branchName: defaultBranch.name,
+        message: whatsappMessageTemplate,
+      })
+    : null;
+
   return (
     <section
       id="book-cta"
       aria-labelledby="final-cta-heading"
       className="scroll-mt-24 bg-brand-primary text-ink-inverse"
     >
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-gutter py-section lg:py-section-lg">
-        <SectionHeading
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 px-gutter py-24 text-center sm:py-32">
+        <p className="text-overflow-safe text-xs font-medium tracking-[0.22em] text-ink-inverse-muted uppercase">
+          {copy.eyebrow}
+        </p>
+
+        <h2
           id="final-cta-heading"
-          eyebrow={copy.eyebrow}
-          title={copy.heading}
-          description={copy.description}
-          tone="inverse"
-        />
+          className="text-overflow-safe font-serif text-4xl font-normal leading-[1.1] tracking-tight text-ink-inverse sm:text-5xl lg:text-6xl"
+        >
+          {copy.heading}
+        </h2>
 
-        {branches.length === 0 ? (
-          <p className="text-overflow-safe text-sm text-ink-inverse-muted">
-            {copy.fallbackReceptionNote}
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {branches.map((branch) => {
-              const primaryPhone = branch.phones[0] ?? null;
-              const telHref = buildTelHref(primaryPhone);
-              const hoursSummary = formatPrimaryHours(
-                branch.hours,
-                copy.hoursFallback,
-              );
-              const whatsAppPhone = resolveBranchWhatsAppPhone(
-                branch,
-                whatsappFallbacks,
-              );
-              const whatsAppHref = buildWhatsAppUrl({
-                phone: whatsAppPhone,
-                branchName: branch.name,
-                message: whatsappMessageTemplate,
-              });
+        <p className="text-overflow-safe max-w-xl text-sm font-light leading-relaxed text-ink-inverse-muted sm:text-base">
+          {copy.description}
+        </p>
 
-              return (
-                <div
-                  key={branch.id}
-                  className="flex min-w-0 flex-col justify-between gap-5 rounded-card border border-border-inverse bg-brand-surface p-card shadow-card"
-                >
-                  <div className="flex min-w-0 flex-col gap-2">
-                    <p className="text-xs font-semibold tracking-widest text-ink-inverse-muted uppercase">
-                      {copy.selectBranchLabel}
-                    </p>
-                    <h3 className="text-overflow-safe font-serif text-2xl font-semibold text-ink-inverse">
-                      {branch.name}
-                    </h3>
-                    <p className="text-overflow-safe flex items-center gap-2 text-xs text-ink-inverse-muted">
-                      <ClockIcon className="h-3.5 w-3.5 shrink-0 text-ink-inverse" />
-                      <span>{hoursSummary}</span>
-                    </p>
-                  </div>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Link
+            href={SITE_ROUTES.locations}
+            className="inline-flex min-h-12 items-center justify-center rounded-pill bg-surface-primary px-8 py-3 text-xs font-medium tracking-[0.16em] text-brand-primary uppercase transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-inverse"
+          >
+            {copy.bookCta}
+          </Link>
 
-                  <div className="flex flex-wrap gap-2.5">
-                    {whatsAppHref ? (
-                      <a
-                        href={whatsAppHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control bg-surface-primary px-4 py-2.5 text-sm font-semibold text-brand-primary transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-inverse"
-                      >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                        <span>{copy.whatsappCta}</span>
-                      </a>
-                    ) : (
-                      <span
-                        aria-disabled="true"
-                        className="inline-flex min-h-11 flex-1 cursor-not-allowed items-center justify-center gap-2 rounded-control border border-border-inverse bg-brand-primary px-4 py-2.5 text-sm font-semibold text-ink-inverse-muted"
-                      >
-                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                        <span>{copy.whatsappUnavailable}</span>
-                      </span>
-                    )}
-
-                    {telHref && primaryPhone ? (
-                      <a
-                        href={telHref}
-                        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-border-inverse bg-brand-primary px-4 py-2.5 text-sm font-semibold text-ink-inverse transition-colors hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-inverse"
-                      >
-                        <PhoneIcon className="h-4 w-4 shrink-0" />
-                        <span>
-                          {copy.callCta} {primaryPhone}
-                        </span>
-                      </a>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+          {whatsAppHref ? (
+            <a
+              href={whatsAppHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center justify-center rounded-pill border border-ink-inverse/40 px-8 py-3 text-xs font-medium tracking-[0.16em] text-ink-inverse uppercase transition-colors hover:border-ink-inverse hover:bg-ink-inverse hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-inverse"
+            >
+              {copy.whatsappCta}
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              className="inline-flex min-h-12 cursor-not-allowed items-center justify-center rounded-pill border border-border-inverse px-8 py-3 text-xs font-medium tracking-[0.16em] text-ink-inverse-muted uppercase"
+            >
+              {copy.whatsappUnavailable}
+            </span>
+          )}
+        </div>
       </div>
     </section>
   );

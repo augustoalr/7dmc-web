@@ -1,22 +1,16 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { CalendarIcon } from '@/components/ui/Icons';
 import type { Dictionary } from '@/i18n';
+import { BRAND_ASSETS } from '@/lib/media/assets';
 import { PRIMARY_NAV_ITEMS, SITE_ROUTES } from '@/lib/navigation';
 import { MobileNav } from './MobileNav';
 
 export interface SiteHeaderProps {
   readonly officialName: string;
-  readonly shortName: string;
-  readonly region: string;
   readonly navigation: Dictionary['navigation'];
 }
 
-export function SiteHeader({
-  officialName,
-  shortName,
-  region,
-  navigation,
-}: SiteHeaderProps) {
+export function SiteHeader({ officialName, navigation }: SiteHeaderProps) {
   const navItems = PRIMARY_NAV_ITEMS.map((item) => ({
     id: item.id,
     href: item.href,
@@ -24,38 +18,32 @@ export function SiteHeader({
   }));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-surface-primary/95 backdrop-blur-md">
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-3 px-gutter py-3">
+    <header className="sticky top-0 z-40 border-b border-border-subtle/70 bg-surface-primary/85 backdrop-blur-md">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-gutter py-3.5 sm:py-4">
         <Link
           href={SITE_ROUTES.home}
           aria-label={navigation.homeAriaLabel}
-          className="group flex min-w-0 items-center gap-3 rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+          className="inline-flex shrink-0 items-center rounded-control focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-panel bg-brand-primary font-serif text-sm font-semibold tracking-tight text-ink-inverse shadow-subtle transition-colors group-hover:bg-brand-accent"
-          >
-            {shortName}
-          </span>
-          <span className="flex min-w-0 flex-col text-start">
-            <span className="truncate font-serif text-base font-semibold leading-tight tracking-tight text-brand-primary sm:text-lg">
-              {officialName}
-            </span>
-            <span className="truncate text-xs font-medium text-ink-muted">
-              {region}
-            </span>
-          </span>
+          <Image
+            src={BRAND_ASSETS.logoHorizontal}
+            alt={officialName}
+            width={150}
+            height={47}
+            priority
+            className="h-8 w-auto sm:h-9"
+          />
         </Link>
 
         <nav
           aria-label={navigation.primaryNavAriaLabel}
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-8 md:flex"
         >
           {navItems.map((item) => (
             <Link
               key={item.id}
               href={item.href}
-              className="rounded-control px-3 py-2 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-secondary hover:text-brand-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              className="text-xs font-medium tracking-[0.2em] text-ink-primary uppercase transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
             >
               {item.label}
             </Link>
@@ -65,10 +53,9 @@ export function SiteHeader({
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href={SITE_ROUTES.book}
-            className="hidden min-h-11 items-center gap-2 rounded-control bg-brand-primary px-4 py-2 text-sm font-semibold text-ink-inverse shadow-subtle transition-colors hover:bg-brand-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:inline-flex"
+            className="hidden min-h-10 items-center justify-center rounded-pill border border-brand-primary px-6 py-2 text-xs font-medium tracking-[0.16em] text-brand-primary uppercase transition-colors hover:bg-brand-primary hover:text-ink-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:inline-flex"
           >
-            <CalendarIcon className="h-4 w-4 shrink-0" />
-            <span>{navigation.bookAppointmentCta}</span>
+            {navigation.bookAppointmentCta}
           </Link>
 
           <MobileNav

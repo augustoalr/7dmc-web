@@ -256,3 +256,16 @@ export function QuoteIcon({ className = 'h-5 w-5' }: IconProps) {
     </svg>
   );
 }
+
+export function PlayIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M7.5 5.25a.75.75 0 0 1 1.13-.65l11.25 6.75a.75.75 0 0 1 0 1.3l-11.25 6.75a.75.75 0 0 1-1.13-.65V5.25Z" />
+    </svg>
+  );
+}

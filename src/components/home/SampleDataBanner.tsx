@@ -1,4 +1,3 @@
-import { StatusBadge } from '@/components/ui/StatusBadge';
 import type { Dictionary } from '@/i18n';
 
 export interface SampleDataBannerProps {
@@ -10,11 +9,16 @@ export function SampleDataBanner({ copy }: SampleDataBannerProps) {
     <div
       role="status"
       aria-live="polite"
-      className="border-b border-status-warning-border bg-status-warning-surface text-status-warning"
+      className="border-b border-border-subtle bg-surface-warm text-ink-secondary"
     >
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-gutter py-2.5 text-xs">
-        <StatusBadge label={copy.badge} tone="warning" />
-        <p className="text-overflow-safe min-w-0 flex-1 leading-relaxed font-medium">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-gutter py-2 text-center text-xs">
+        <span className="font-medium tracking-[0.18em] text-brand-accent uppercase">
+          {copy.badge}
+        </span>
+        <span aria-hidden="true" className="text-border-strong">
+          ·
+        </span>
+        <p className="text-overflow-safe font-light tracking-wide text-ink-secondary">
           {copy.message}
         </p>
       </div>

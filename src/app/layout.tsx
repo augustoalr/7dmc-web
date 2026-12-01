@@ -1,19 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Cormorant_Garamond, Montserrat } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { DEFAULT_LOCALE, getDictionary, getDirection } from '@/i18n';
 import './globals.css';
 
-const serifFont = Playfair_Display({
+const serifFont = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-serif-family',
   display: 'swap',
 });
 
-const sansFont = Inter({
+const sansFont = Montserrat({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['300', '400', '500', '600'],
   variable: '--font-sans-family',
   display: 'swap',
 });

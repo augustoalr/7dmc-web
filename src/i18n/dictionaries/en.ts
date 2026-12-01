@@ -93,35 +93,42 @@ export const enDictionary: Dictionary = {
     sampleBanner: {
       badge: 'Sample data',
       message:
-        'Showing sample clinic data until Sanity CMS is connected. Live branches, doctors, and offers replace this automatically.',
+        'Previewing sample clinic details until Sanity CMS is connected.',
     },
     loading: {
       srLabel: 'Loading 7 Dimensions Medical Centre homepage',
     },
     hero: {
-      eyebrow: 'Dubai Multi-Specialty Clinic',
-      headline: 'Calm, trusted medical, dental & aesthetic care in Dubai',
+      eyebrow: 'Arjan & Jumeirah · Dubai',
+      headline: 'Seven Dimensions of Modern Care',
       subheadline:
-        'DHA & MOH licensed specialists across Arjan and Jumeirah. Choose your clinic below to book in under a minute or message reception on WhatsApp.',
+        'DHA & MOH licensed multi-specialty medical, dental, and aesthetic care across Arjan and Jumeirah.',
+      imageAlt:
+        'Sunlit travertine reception lounge at 7 Dimensions Medical Centre in Dubai',
       trustSignals: [
         'DHA & MOH Licensed',
         'Arjan & Jumeirah',
         '15+ Insurance Partners',
         'Tabby Available',
       ],
-      branchSelectorLabel: 'Choose your clinic',
+      branchSelectorLabel: 'Select clinic',
       branchSelectorAriaLabel: 'Select clinic branch',
       activeClinicLabel: 'Selected clinic',
       addressLabel: 'Address',
       hoursLabel: 'Clinic hours',
       phoneLabel: 'Reception',
       bookCta: 'Book Appointment',
-      whatsappCta: 'WhatsApp Clinic',
+      whatsappCta: 'WhatsApp',
       whatsappUnavailable: 'WhatsApp unavailable',
       whatsappMessageTemplate:
         'Hello 7DMC, I would like to book an appointment at the {branch} branch.',
+      playFilmCta: 'Play Clinic Film',
+      filmModalTitle: '7 Dimensions Medical Centre — Clinic Film',
+      filmModalCloseLabel: 'Close clinic film',
+      filmIframeTitle: '7 Dimensions Medical Centre official clinic film',
+      filmUnavailable: 'Clinic film unavailable',
       hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
-      phoneFallback: 'Call reception for appointment slots',
+      phoneFallback: 'Call reception for consultation hours',
       branchEmptyTitle: 'Clinic details coming soon',
       branchEmptyDescription:
         'Branch addresses and direct booking lines for Arjan and Jumeirah will appear here once published.',
@@ -130,16 +137,16 @@ export const enDictionary: Dictionary = {
         'We could not retrieve live branch schedules right now. Please refresh shortly.',
     },
     locations: {
-      eyebrow: 'Two Convenient Locations',
-      heading: 'Visit us in Arjan or Jumeirah',
+      eyebrow: '03 — Dubai Clinics',
+      heading: 'Arjan & Jumeirah',
       intro:
-        'Thoughtfully designed medical spaces with easy parking, punctual appointments, and direct WhatsApp reception at each branch.',
-      addressLabel: 'Location',
+        'Two sunlit private clinics offering punctual appointments, unhurried consultations, and direct WhatsApp reception.',
+      addressLabel: 'Address',
       hoursLabel: 'Hours',
-      phoneLabel: 'Phone',
+      phoneLabel: 'Telephone',
       callCta: 'Call clinic',
       whatsappCta: 'WhatsApp',
-      directionsCta: 'Directions',
+      directionsCta: 'Google Maps',
       whatsappUnavailable: 'WhatsApp unavailable',
       hoursFallback: 'Please contact reception for current hours',
       openDailyBadge: 'Dubai, UAE',
@@ -153,10 +160,10 @@ export const enDictionary: Dictionary = {
         'Verified details for our Arjan and Jumeirah clinics will appear here once published.',
     },
     services: {
-      eyebrow: 'Clinical Specialties',
-      heading: 'Focused care across medical, dental & aesthetics',
+      eyebrow: '01 — Our Disciplines',
+      heading: 'Curated Specialties',
       intro:
-        'Evidence-based consultations and modern procedures tailored to individuals and families across Dubai.',
+        'Evidence-based medical, dental, and aesthetic care tailored with calm precision across Dubai.',
       featuredBadge: 'Featured',
       treatmentsLabel: 'Key treatments',
       availableAtLabel: 'Available at',
@@ -178,10 +185,10 @@ export const enDictionary: Dictionary = {
         'Medical, dental, and aesthetic specialties will appear here once published.',
     },
     doctors: {
-      eyebrow: 'Medical Team',
-      heading: 'Meet our DHA-licensed specialists',
+      eyebrow: '02 — Medical Team',
+      heading: 'Leading Specialists',
       intro:
-        'Experienced physicians, dentists, and dermatologists dedicated to unhurried, clear clinical communication.',
+        'DHA & MOH licensed physicians, dentists, and dermatologists dedicated to unhurried clinical care.',
       specialtiesLabel: 'Specialty',
       branchesLabel: 'Clinics',
       languagesLabel: 'Languages',
@@ -197,29 +204,36 @@ export const enDictionary: Dictionary = {
         'Specialist profiles for Arjan and Jumeirah will appear here once published.',
     },
     offers: {
-      eyebrow: 'Current Packages',
-      heading: 'Active clinical offers',
+      eyebrow: 'Seasonal Packages',
+      heading: 'Curated Clinical Offers',
       intro:
-        'Transparent seasonal packages available at our Dubai clinics.',
+        'Transparent clinical packages available at our Arjan and Jumeirah branches.',
       availableAtLabel: 'Valid at',
       allBranchesLabel: 'Arjan & Jumeirah',
-      bookCta: 'Enquire on this offer',
+      bookCta: 'Enquire now',
       errorBadge: 'Unavailable',
       errorTitle: 'Unable to load active offers',
       errorDescription:
         'Promotional packages are temporarily unavailable. Please check again shortly.',
     },
     insurance: {
-      eyebrow: 'Insurance & Flexible Payments',
-      heading: 'Direct billing & Tabby flexibility',
+      eyebrow: '04 — Insurance & Flexible Care',
+      heading: 'Direct Billing & Tabby',
       intro:
-        'We work with major UAE medical insurance networks and offer interest-free installment options for eligible treatments.',
+        'Direct billing across major UAE medical insurance networks, alongside 4 interest-free payments for eligible treatments.',
       partnerCoverageFallback: 'Direct Billing Network',
+      partnersStripAlt:
+        'Selected UAE medical insurance partners including NextCare, Almadallah, and MSH',
       tabbyBadge: '4 interest-free payments',
-      tabbyTitle: 'Pay in 4 with Tabby',
+      tabbyLogoAlt: 'Tabby',
+      tabbyTitle: 'Split in 4 interest-free payments',
       tabbyDescription:
-        'Split eligible dental, dermatology, and aesthetic treatments into 4 interest-free monthly payments with zero hidden fees.',
-      tabbyCta: 'Explore Tabby options',
+        'Divide eligible dental, dermatology, and aesthetic treatments into 4 transparent monthly installments with zero interest.',
+      tabbyCta: 'Learn about Tabby',
+      trustQuote:
+        'Calm, minimalist atmosphere that feels nothing like a crowded hospital. Transparent advice and thoughtful follow-up from reception to consultation.',
+      trustQuoteAuthor: 'Elena R. · Jumeirah Branch',
+      trustQuoteIllustrative: 'Illustrative patient note (sample mode)',
       errorBadge: 'Unavailable',
       errorTitle: 'Unable to load insurance partners',
       errorDescription:
@@ -263,13 +277,14 @@ export const enDictionary: Dictionary = {
       ],
     },
     finalCta: {
-      eyebrow: 'Ready When You Are',
-      heading: 'Book your visit at Arjan or Jumeirah',
+      eyebrow: 'Private Consultations',
+      heading: 'Begin your care in Arjan or Jumeirah',
       description:
-        'Speak directly with our reception desk or open a pre-filled WhatsApp chat for your preferred branch. Same-week slots available across medical, dental, and aesthetic care.',
+        'Reserve your preferred consultation slot or message our clinic reception directly on WhatsApp.',
       selectBranchLabel: 'Direct branch reception',
+      bookCta: 'Book Appointment',
       callCta: 'Call',
-      whatsappCta: 'Message on WhatsApp',
+      whatsappCta: 'WhatsApp',
       whatsappUnavailable: 'WhatsApp unavailable',
       hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
       fallbackReceptionNote:
@@ -325,13 +340,13 @@ export const enDictionary: Dictionary = {
       },
       {
         id: 'brandPrimary',
-        label: '7DMC Navy',
+        label: '7DMC Charcoal',
         role: 'Primary brand authority',
       },
       {
         id: 'brandAccent',
-        label: 'Clinical Accent',
-        role: 'Focused highlights & links',
+        label: 'Warm Bronze',
+        role: 'Refined editorial accents',
       },
     ],
     footerNote:

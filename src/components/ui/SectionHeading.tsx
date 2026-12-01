@@ -7,6 +7,7 @@ export interface SectionHeadingProps {
   readonly description?: string;
   readonly accessory?: ReactNode;
   readonly tone?: 'default' | 'inverse';
+  readonly align?: 'start' | 'center';
 }
 
 export function SectionHeading({
@@ -16,14 +17,26 @@ export function SectionHeading({
   description,
   accessory,
   tone = 'default',
+  align = 'start',
 }: SectionHeadingProps) {
   const isInverse = tone === 'inverse';
+  const isCentered = align === 'center';
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex min-w-0 max-w-2xl flex-col gap-2">
+    <div
+      className={`flex flex-col gap-4 ${
+        isCentered
+          ? 'items-center text-center'
+          : 'sm:flex-row sm:items-end sm:justify-between'
+      }`}
+    >
+      <div
+        className={`flex min-w-0 max-w-2xl flex-col gap-3 ${
+          isCentered ? 'items-center' : ''
+        }`}
+      >
         <p
-          className={`text-overflow-safe text-xs font-semibold tracking-widest uppercase ${
+          className={`text-overflow-safe text-xs font-medium tracking-[0.2em] uppercase ${
             isInverse ? 'text-ink-inverse-muted' : 'text-brand-accent'
           }`}
         >
@@ -31,15 +44,15 @@ export function SectionHeading({
         </p>
         <h2
           id={id}
-          className={`text-overflow-safe font-serif text-2xl font-semibold leading-tight tracking-tight sm:text-3xl ${
-            isInverse ? 'text-ink-inverse' : 'text-brand-primary'
+          className={`text-overflow-safe font-serif text-3xl font-normal leading-[1.12] tracking-tight sm:text-5xl ${
+            isInverse ? 'text-ink-inverse' : 'text-ink-primary'
           }`}
         >
           {title}
         </h2>
         {description ? (
           <p
-            className={`text-overflow-safe text-sm leading-relaxed sm:text-base ${
+            className={`text-overflow-safe text-sm font-light leading-relaxed sm:text-base ${
               isInverse ? 'text-ink-inverse-muted' : 'text-ink-secondary'
             }`}
           >
