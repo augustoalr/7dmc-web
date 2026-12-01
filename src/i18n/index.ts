@@ -17,6 +17,7 @@ export function getDictionary(locale: Locale | string = DEFAULT_LOCALE): Diction
 export { DEFAULT_LOCALE, SUPPORTED_LOCALES, getDirection, isSupportedLocale } from './config';
 export type {
   BranchSummaryCopy,
+  CareerAreaItemCopy,
   Dictionary,
   Direction,
   Locale,

@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import { ArrowRightIcon } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
 import type { Offer } from '@/lib/cms';
-import { SITE_ROUTES } from '@/lib/navigation';
+import { buildBookingIntentHref, SITE_ROUTES } from '@/lib/navigation';
 import { formatBranchNames } from './home.helpers';
 
 export interface OffersSectionProps {
@@ -84,7 +85,10 @@ export function OffersSection({
 
                   <div className="shrink-0">
                     <Link
-                      href={SITE_ROUTES.book}
+                      href={buildBookingIntentHref({
+                        offer: offer.slug,
+                        service: offer.service?.slug,
+                      })}
                       className="inline-flex min-h-11 items-center justify-center rounded-pill border border-brand-primary px-7 py-2.5 text-xs font-medium tracking-[0.16em] text-brand-primary uppercase transition-colors hover:bg-brand-primary hover:text-ink-inverse focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
                     >
                       {copy.bookCta}
@@ -95,6 +99,18 @@ export function OffersSection({
             })}
           </div>
         )}
+
+        {!hasError ? (
+          <div className="pt-2">
+            <Link
+              href={SITE_ROUTES.offers}
+              className="group inline-flex min-h-11 items-center gap-2.5 text-xs font-medium tracking-[0.18em] text-ink-primary uppercase transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+            >
+              <span>{copy.exploreAllCta}</span>
+              <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -54,6 +54,8 @@ export const enDictionary: Dictionary = {
       services: 'Specialties',
       doctors: 'Doctors',
       insurance: 'Insurance',
+      offers: 'Offers',
+      careers: 'Careers',
     },
     bookAppointmentCta: 'Book Appointment',
     whatsappCta: 'WhatsApp',
@@ -217,6 +219,7 @@ export const enDictionary: Dictionary = {
       availableAtLabel: 'Valid at',
       allBranchesLabel: 'Arjan & Jumeirah',
       bookCta: 'Enquire now',
+      exploreAllCta: 'Explore all offers',
       errorBadge: 'Unavailable',
       errorTitle: 'Unable to load active offers',
       errorDescription:
@@ -612,6 +615,136 @@ export const enDictionary: Dictionary = {
       doctorErrorTitle: 'Unable to load specialist profile',
       doctorErrorDescription:
         'We could not retrieve this doctor profile right now. Please return to the medical team directory or try again shortly.',
+    },
+  },
+  offersPage: {
+    metadata: {
+      title: 'Clinical Offers & Packages in Dubai | 7 Dimensions Medical Centre',
+      description:
+        'Explore current medical, dental, dermatology, and preventive care packages at 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai. Filter by clinic and book directly or via WhatsApp.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbOffers: 'Offers',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    eyebrow: 'Seasonal Packages · Dubai',
+    heading: 'Clinical Offers & Packages',
+    intro:
+      'Curated, transparent packages across our medical, dental, and dermatology departments in Arjan and Jumeirah — updated directly by our clinic team.',
+    directory: {
+      eyebrow: '01 — Current Promotions',
+      heading: 'Active Clinical Packages',
+      branchFilterLabel: 'Clinic Branch',
+      allBranchesLabel: 'All Branches',
+      countTemplate: 'Showing {count} of {total} active offers',
+      availableAtLabel: 'Valid at',
+      allBranchesFallback: 'Arjan & Jumeirah',
+      validUntilTemplate: 'Valid until {date}',
+      relatedSpecialtyLabel: 'Explore specialty',
+      bookCta: 'Book this offer',
+      whatsappCta: 'WhatsApp',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      whatsappMessageTemplate:
+        'Hello 7DMC, I would like to enquire about the "{offer}" offer at the {branch} branch.',
+      noBranchMatchesBadge: 'No offers at this clinic',
+      noBranchMatchesTitle: 'No active packages at this clinic right now',
+      noBranchMatchesDescription:
+        'View active packages available across both Dubai clinics, or contact our reception team for upcoming seasonal offers.',
+      showAllBranchesCta: 'Show all branches',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load current offers',
+      errorDescription:
+        'Active promotional packages could not be loaded right now. Please refresh shortly or message reception directly.',
+      emptyBadge: 'Seasonal Updates',
+      emptyTitle: 'No promotional offers active right now',
+      emptyDescription:
+        'New clinical packages will appear here as soon as they are published. Meanwhile, explore our 17 specialties or contact our Arjan and Jumeirah clinics.',
+      exploreServicesCta: 'Explore specialties',
+      exploreLocationsCta: 'View Dubai clinics',
+    },
+  },
+  careersPage: {
+    metadata: {
+      title: 'Careers at 7DMC Dubai | 7 Dimensions Medical Centre',
+      description:
+        'Join the DHA & MOH licensed medical, dental, dermatology, nursing, and patient experience team at 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbCareers: 'Careers',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    eyebrow: 'Careers · Dubai',
+    heading: 'Build Your Clinical Career With Us',
+    intro:
+      '7 Dimensions Medical Centre brings together DHA & MOH licensed physicians, dentists, dermatologists, nurses, and patient care coordinators in calm, unhurried private clinics across Arjan and Jumeirah.',
+    clinicsLabel: 'Dubai Clinics',
+    clinicsFallback: 'Arjan & Jumeirah',
+    licensingLabel: 'Clinical Standards',
+    licensingFallback: 'DHA & MOH Licensed Multidisciplinary Practice',
+    areas: {
+      eyebrow: '01 — Clinical & Operational Disciplines',
+      heading: 'Where Talent Thrives at 7DMC',
+      intro:
+        'We welcome expressions of interest year-round from clinicians and clinic professionals who value ethical medicine, attentive patient communication, and modern clinical standards.',
+      items: [
+        {
+          id: 'medical-specialists',
+          index: '01',
+          title: 'Medical Specialists',
+          description:
+            'Family Medicine, Obstetrics & Gynecology, Orthopedic Surgery, Radiology, Physiotherapy, Chiropractic, Diet & Nutrition, Speech Therapy, and Integrative Medicine practitioners.',
+          requirementNote: 'Active DHA or MOH license / eligibility required',
+        },
+        {
+          id: 'dental-orthodontics',
+          index: '02',
+          title: 'Dental & Orthodontics',
+          description:
+            'General, restorative, aesthetic, and implant dentists, alongside orthodontic clinicians committed to conservative, patient-first dental care.',
+          requirementNote: 'Active DHA or MOH dental license / eligibility required',
+        },
+        {
+          id: 'dermatology-aesthetics',
+          index: '03',
+          title: 'Dermatology & Aesthetics',
+          description:
+            'Specialist dermatologists, plastic & facial surgeons, and clinical laser or skincare practitioners focused on evidence-based skin health and subtle natural results.',
+          requirementNote: 'Active DHA or MOH specialist / therapist license required',
+        },
+        {
+          id: 'nursing-clinical-support',
+          index: '04',
+          title: 'Nursing & Clinical Support',
+          description:
+            'Registered nurses, dental assistants, and clinical coordinators ensuring seamless preparation, infection control, and reassuring chairside patient comfort.',
+          requirementNote: 'Active DHA or MOH nursing / allied health license required',
+        },
+        {
+          id: 'patient-experience-reception',
+          index: '05',
+          title: 'Patient Experience & Reception',
+          description:
+            'Warm, organised receptionists, insurance billing coordinators, and clinic operations professionals delivering clear, attentive service in English and Arabic.',
+          requirementNote: 'UAE clinic reception or insurance coordination experience valued',
+        },
+      ],
+    },
+    apply: {
+      eyebrow: '02 — Direct Application',
+      heading: 'How to Apply',
+      intro:
+        'To protect your privacy and review applications directly with our medical directors and HR team, we accept CVs straight by email without third-party portals.',
+      checklistHeading: 'Please include in your email',
+      checklistItems: [
+        'Your specialty or role of interest',
+        'Current DHA or MOH license or eligibility status',
+        'Preferred Dubai branch (Arjan, Jumeirah, or flexible)',
+        'Your updated CV attached in PDF format',
+      ],
+      sendCvCta: 'Send Your CV',
+      directEmailLabel: 'Direct recruitment inbox',
+      emailSubject: 'Career Application — 7 Dimensions Medical Centre Dubai',
+      emailBody:
+        'Dear 7DMC Recruitment Team,\n\nI would like to express my interest in joining 7 Dimensions Medical Centre in Dubai.\n\n- Specialty / Role:\n- DHA / MOH License Status:\n- Preferred Branch (Arjan / Jumeirah / Either):\n\nPlease find my updated CV attached in PDF format.\n\nKind regards,',
+      emailFallbackNote: 'Please send your updated CV directly to info@7dmc.ae.',
     },
   },
   homePreview: {

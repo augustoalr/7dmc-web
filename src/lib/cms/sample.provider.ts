@@ -930,6 +930,45 @@ const SAMPLE_OFFERS: readonly Offer[] = [
     endsAt: null,
     active: true,
   },
+  {
+    id: 'sample-offer-hydrafacial-renewal',
+    title: 'Medical HydraFacial & Skin Renewal',
+    slug: 'medical-hydrafacial-skin-renewal',
+    description:
+      'Sample dermatology package combining a clinical skin assessment, signature HydraFacial, and barrier-calming LED therapy.',
+    priceBadge: 'Seasonal Package',
+    service: pickSampleServiceRefs(['dermatology-aesthetics'])[0] ?? null,
+    branches: JUMEIRAH_BRANCH_REFS,
+    startsAt: '2025-01-01T00:00:00.000Z',
+    endsAt: '2028-06-30T23:59:59.000Z',
+    active: true,
+  },
+  {
+    id: 'sample-offer-family-wellness',
+    title: 'Comprehensive Family Wellness Screening',
+    slug: 'comprehensive-family-wellness-screening',
+    description:
+      'Sample preventive care package with a Family Medicine consultation, core metabolic and vitamin laboratory panel, and personalised follow-up review.',
+    priceBadge: 'Preventive Care',
+    service: pickSampleServiceRefs(['family-medicine'])[0] ?? null,
+    branches: ARJAN_BRANCH_REFS,
+    startsAt: '2025-01-01T00:00:00.000Z',
+    endsAt: '2028-12-31T23:59:59.000Z',
+    active: true,
+  },
+  {
+    id: 'sample-offer-expired-winter-checkup',
+    title: 'Archived Winter Consultation Package',
+    slug: 'archived-winter-consultation-package',
+    description:
+      'Sample expired seasonal package retained in sample data to verify automatic expiry filtering.',
+    priceBadge: 'Expired Sample',
+    service: pickSampleServiceRefs(['family-medicine'])[0] ?? null,
+    branches: SAMPLE_BRANCH_REFS,
+    startsAt: '2024-01-01T00:00:00.000Z',
+    endsAt: '2024-12-31T23:59:59.000Z',
+    active: true,
+  },
 ];
 
 const SAMPLE_INSURANCE_PARTNERS: readonly InsurancePartner[] = [

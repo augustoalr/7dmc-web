@@ -1,5 +1,5 @@
 import type { ServiceCategory, SocialPlatform } from '@/lib/cms';
-import type { PrimaryNavKey } from '@/lib/navigation';
+import type { FooterNavKey } from '@/lib/navigation';
 
 export type Locale = 'en' | 'ar';
 
@@ -39,6 +39,14 @@ export interface TestimonialItemCopy {
   readonly branchLabel: string;
 }
 
+export interface CareerAreaItemCopy {
+  readonly id: string;
+  readonly index: string;
+  readonly title: string;
+  readonly description: string;
+  readonly requirementNote: string;
+}
+
 export interface Dictionary {
   readonly brand: {
     readonly officialName: string;
@@ -65,7 +73,7 @@ export interface Dictionary {
     readonly mobileMenuOpenLabel: string;
     readonly mobileMenuCloseLabel: string;
     readonly mobileNavAriaLabel: string;
-    readonly items: Readonly<Record<PrimaryNavKey, string>>;
+    readonly items: Readonly<Record<FooterNavKey, string>>;
     readonly bookAppointmentCta: string;
     readonly whatsappCta: string;
   };
@@ -193,6 +201,7 @@ export interface Dictionary {
       readonly availableAtLabel: string;
       readonly allBranchesLabel: string;
       readonly bookCta: string;
+      readonly exploreAllCta: string;
       readonly errorBadge: string;
       readonly errorTitle: string;
       readonly errorDescription: string;
@@ -503,6 +512,79 @@ export interface Dictionary {
       readonly doctorErrorBadge: string;
       readonly doctorErrorTitle: string;
       readonly doctorErrorDescription: string;
+    };
+  };
+  readonly offersPage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbOffers: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly intro: string;
+    readonly directory: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly branchFilterLabel: string;
+      readonly allBranchesLabel: string;
+      readonly countTemplate: string;
+      readonly availableAtLabel: string;
+      readonly allBranchesFallback: string;
+      readonly validUntilTemplate: string;
+      readonly relatedSpecialtyLabel: string;
+      readonly bookCta: string;
+      readonly whatsappCta: string;
+      readonly whatsappUnavailable: string;
+      readonly whatsappMessageTemplate: string;
+      readonly noBranchMatchesBadge: string;
+      readonly noBranchMatchesTitle: string;
+      readonly noBranchMatchesDescription: string;
+      readonly showAllBranchesCta: string;
+      readonly errorBadge: string;
+      readonly errorTitle: string;
+      readonly errorDescription: string;
+      readonly emptyBadge: string;
+      readonly emptyTitle: string;
+      readonly emptyDescription: string;
+      readonly exploreServicesCta: string;
+      readonly exploreLocationsCta: string;
+    };
+  };
+  readonly careersPage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbCareers: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly intro: string;
+    readonly clinicsLabel: string;
+    readonly clinicsFallback: string;
+    readonly licensingLabel: string;
+    readonly licensingFallback: string;
+    readonly areas: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly items: readonly CareerAreaItemCopy[];
+    };
+    readonly apply: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly checklistHeading: string;
+      readonly checklistItems: readonly string[];
+      readonly sendCvCta: string;
+      readonly directEmailLabel: string;
+      readonly emailSubject: string;
+      readonly emailBody: string;
+      readonly emailFallbackNote: string;
     };
   };
   readonly homePreview: {
