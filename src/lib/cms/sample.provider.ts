@@ -8,11 +8,29 @@ import type {
   Doctor,
   InsurancePartner,
   Offer,
+  PortableTextBlock,
   Post,
   Service,
   ServiceRef,
   SiteSettings,
 } from './types';
+
+function createSampleParagraph(key: string, text: string): PortableTextBlock {
+  return {
+    _type: 'block',
+    _key: key,
+    style: 'normal',
+    markDefs: [],
+    children: [
+      {
+        _type: 'span',
+        _key: `${key}-span`,
+        text,
+        marks: [],
+      },
+    ],
+  };
+}
 
 const SAMPLE_SITE_SETTINGS: SiteSettings = {
   officialName: '7 Dimensions Medical Centre',
@@ -66,6 +84,14 @@ const SAMPLE_BRANCH_REFS: readonly BranchRef[] = SAMPLE_BRANCHES.map(
   ({ id, name, slug }) => ({ id, name, slug }),
 );
 
+const ARJAN_BRANCH_REFS: readonly BranchRef[] = SAMPLE_BRANCH_REFS.filter(
+  (branch) => branch.slug === 'arjan',
+);
+
+const JUMEIRAH_BRANCH_REFS: readonly BranchRef[] = SAMPLE_BRANCH_REFS.filter(
+  (branch) => branch.slug === 'jumeirah',
+);
+
 const SAMPLE_SERVICES: readonly Service[] = [
   {
     id: 'sample-service-dental',
@@ -73,31 +99,49 @@ const SAMPLE_SERVICES: readonly Service[] = [
     slug: 'dental-care',
     category: 'dental',
     summary:
-      'Preventive, restorative, and cosmetic dentistry delivered with gentle modern technology.',
+      'Preventive, restorative, and aesthetic dentistry delivered with gentle modern technology across Arjan and Jumeirah.',
     description: [
-      {
-        _type: 'block',
-        _key: 'sample-dental-block-1',
-        style: 'normal',
-        children: [
-          {
-            _type: 'span',
-            _key: 'sample-dental-span-1',
-            text: 'Comprehensive dental examinations, scaling, whitening, and restorative treatments across Arjan and Jumeirah.',
-          },
-        ],
-      },
+      createSampleParagraph(
+        'sample-dental-block-1',
+        'Our Dental Care department combines evidence-based preventive dentistry with conservative aesthetic restoration in calm, unhurried suites designed for both adults and families.',
+      ),
+      createSampleParagraph(
+        'sample-dental-block-2',
+        'Every appointment begins with a clear digital examination and a transparent treatment plan — whether you are visiting for routine hygiene, Invisalign alignment, or natural porcelain restorations.',
+      ),
+      createSampleParagraph(
+        'sample-dental-block-3',
+        'Available at both our Arjan and Jumeirah clinics, with direct billing across major UAE insurance networks and 4 interest-free installments through Tabby for eligible cosmetic care.',
+      ),
     ],
     treatments: [
-      'Routine Dental Check-Up',
-      'Scaling & Polishing',
-      'Teeth Whitening',
+      'Comprehensive Dental Check-Up & Digital Diagnostics',
+      'Preventive Scaling & Guided Biofilm Polishing',
+      'Invisalign Clear Aligner Therapy',
+      'Conservative Porcelain Veneers & Smile Design',
+      'In-Clinic & Take-Home Teeth Whitening',
+      'Restorative Fillings, Crowns & Root Canal Care',
     ],
     faqs: [
       {
-        question: 'Do you offer dental consultations at both branches?',
+        question: 'Do you offer dental consultations at both Arjan and Jumeirah?',
         answer:
-          'Yes, our dental specialists see patients at both Arjan and Jumeirah clinics.',
+          'Yes. Our DHA-licensed general, restorative, and aesthetic dentists consult daily at both our Arjan and Jumeirah clinics.',
+      },
+      {
+        question: 'Is routine dental care covered by my UAE medical insurance?',
+        answer:
+          'We support direct billing across 15+ major UAE insurance networks depending on your policy tier. Share your Emirates ID with reception via WhatsApp for quick pre-visit verification.',
+      },
+      {
+        question: 'Can I split Invisalign or cosmetic dental treatments with Tabby?',
+        answer:
+          'Yes. Eligible aesthetic and orthodontic dental plans can be divided into 4 interest-free monthly installments with Tabby.',
+      },
+      {
+        question: 'How often should I schedule a dental check-up and cleaning?',
+        answer:
+          'For most adults and children, a comprehensive examination and professional cleaning every six months keeps enamel and gum health stable.',
       },
     ],
     mainImage: {
@@ -119,14 +163,49 @@ const SAMPLE_SERVICES: readonly Service[] = [
     slug: 'dermatology-aesthetics',
     category: 'aesthetics',
     summary:
-      'Evidence-based clinical dermatology and personalised non-surgical skin rejuvenation.',
-    description: [],
-    treatments: ['Skin Consultation', 'HydraFacial', 'Laser Hair Removal'],
+      'Evidence-based clinical dermatology and personalised non-surgical skin rejuvenation for lasting skin health.',
+    description: [
+      createSampleParagraph(
+        'sample-dermatology-block-1',
+        'Led by specialist dermatologists, our Dermatology & Aesthetics department bridges medical skin diagnosis with refined, understated facial rejuvenation.',
+      ),
+      createSampleParagraph(
+        'sample-dermatology-block-2',
+        'We treat acne, rosacea, pigmentation, eczema, and hair thinning using clinically validated protocols tailored specifically to the UAE climate and diverse skin phototypes.',
+      ),
+      createSampleParagraph(
+        'sample-dermatology-block-3',
+        'Every aesthetic plan prioritizes skin barrier integrity and natural proportion — explained step by step before any procedure begins.',
+      ),
+    ],
+    treatments: [
+      'Clinical Dermatology Consultation & Mole Assessment',
+      'Medical Acne, Pigmentation & Melasma Protocols',
+      'HydraFacial & Medical-Grade Skin Renewal',
+      'Skin Boosters & Biorevitalization',
+      'PRP & Hair Restoration Therapy',
+      'Targeted Chemical Peels & Microneedling',
+    ],
     faqs: [
       {
-        question: 'Is a consultation included before aesthetic treatments?',
+        question: 'Is a specialist consultation included before aesthetic treatments?',
         answer:
-          'Every treatment begins with a tailored clinical skin assessment.',
+          'Every treatment begins with a tailored clinical skin assessment so your dermatologist can recommend safe, appropriate protocols for your skin type.',
+      },
+      {
+        question: 'Are your dermatology treatments suitable for all skin tones?',
+        answer:
+          'Yes. Our dermatologists select laser wavelengths, peel strengths, and topical regimens specifically calibrated for Fitzpatrick skin types I through VI.',
+      },
+      {
+        question: 'How much downtime should I expect after non-surgical skin treatments?',
+        answer:
+          'Most medical facials and biorevitalization protocols involve minimal to zero downtime, allowing you to return to daily activities the same day.',
+      },
+      {
+        question: 'Can medical dermatology consultations be billed through insurance?',
+        answer:
+          'Medical skin conditions such as eczema, allergies, infections, and clinical acne are typically eligible under qualifying UAE insurance plans, subject to policy coverage.',
       },
     ],
     mainImage: {
@@ -148,14 +227,46 @@ const SAMPLE_SERVICES: readonly Service[] = [
     slug: 'family-medicine',
     category: 'medical',
     summary:
-      'Continuity of primary medical care, preventive check-ups, and chronic care management for all ages.',
-    description: [],
-    treatments: [
-      'General Health Screening',
-      'Preventive Check-Ups',
-      'Chronic Condition Follow-Up',
+      'Continuity of primary medical care, preventive screenings, and chronic condition management for every generation.',
+    description: [
+      createSampleParagraph(
+        'sample-family-block-1',
+        'Family Medicine is the cornerstone of coordinated healthcare at 7 Dimensions Medical Centre, offering unhurried consultations for children, adults, and seniors.',
+      ),
+      createSampleParagraph(
+        'sample-family-block-2',
+        'From same-day acute illness evaluation to structured annual health screenings, our physicians take time to review laboratory biomarkers, lifestyle factors, and long-term preventive goals.',
+      ),
+      createSampleParagraph(
+        'sample-family-block-3',
+        'When specialist input is needed, your family physician coordinates seamlessly with our internal orthopedic, dermatology, diagnostics, and rehabilitation departments.',
+      ),
     ],
-    faqs: [],
+    treatments: [
+      'Comprehensive Annual Health & Executive Check-Ups',
+      'Acute Illness & Same-Day Primary Consultations',
+      'Chronic Care Management (Hypertension, Diabetes, Thyroid)',
+      'Preventive Laboratory Panels & Vitamin Assessments',
+      'Vaccinations & Travel Medicine Guidance',
+      'Paediatric & Adolescent Wellness Follow-Ups',
+    ],
+    faqs: [
+      {
+        question: 'Can I book a same-day Family Medicine appointment?',
+        answer:
+          'Yes. We reserve daily slots at both Arjan and Jumeirah for urgent primary care consultations — message our branch WhatsApp reception for the earliest opening.',
+      },
+      {
+        question: 'Do you provide comprehensive blood tests and preventive panels?',
+        answer:
+          'Yes. Your physician can order complete metabolic, hormonal, vitamin, and cardiac risk profiles with thorough post-result follow-up.',
+      },
+      {
+        question: 'Can one physician coordinate care for my whole family?',
+        answer:
+          'Yes. Continuity of care allows your family doctor to maintain complete context across preventive check-ups, chronic monitoring, and specialist referrals.',
+      },
+    ],
     mainImage: {
       url: EDITORIAL_ASSETS.specialtyFamily,
       alt: 'Private sunlit family medicine consultation room at 7 Dimensions Medical Centre',
@@ -169,11 +280,288 @@ const SAMPLE_SERVICES: readonly Service[] = [
     featured: true,
     order: 3,
   },
+  {
+    id: 'sample-service-orthopedic-clinic',
+    title: 'Orthopedic Clinic',
+    slug: 'orthopedic-clinic',
+    category: 'medical',
+    summary:
+      'Specialist diagnosis and non-surgical or surgical pathways for joint pain, sports injuries, and spine health.',
+    description: [],
+    treatments: [
+      'Joint Pain & Arthritis Evaluation',
+      'Sports Injury Assessment & Recovery Planning',
+      'Spine, Shoulder & Knee Consultations',
+      'Orthobiologic & Targeted Joint Injections',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 4,
+  },
+  {
+    id: 'sample-service-obstetrics-gynecology',
+    title: 'Obstetrics & Gynecology',
+    slug: 'obstetrics-gynecology',
+    category: 'medical',
+    summary:
+      'Discreet, compassionate women’s healthcare spanning routine screenings, prenatal follow-up, and hormonal wellness.',
+    description: [],
+    treatments: [
+      'Well-Woman Preventive Screenings',
+      'Antenatal & Postnatal Consultations',
+      'Hormonal & Menopause Management',
+      'Gynecological Ultrasound & Diagnostics',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 5,
+  },
+  {
+    id: 'sample-service-physiotherapy-rehabilitation',
+    title: 'Physiotherapy & Rehabilitation',
+    slug: 'physiotherapy-rehabilitation',
+    category: 'medical',
+    summary:
+      'One-to-one manual therapy and structured movement rehabilitation to restore mobility, posture, and strength.',
+    description: [],
+    treatments: [
+      'Post-Operative & Sports Injury Rehabilitation',
+      'Manual Therapy & Joint Mobilization',
+      'Postural Correction & Ergonomic Recovery',
+      'Chronic Back & Neck Pain Programmes',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 6,
+  },
+  {
+    id: 'sample-service-radiology-department',
+    title: 'Radiology Department',
+    slug: 'radiology-department',
+    category: 'medical',
+    summary:
+      'Precision diagnostic imaging with low-dose digital protocols and swift specialist reporting for confident clinical decisions.',
+    description: [],
+    treatments: [
+      'Digital X-Ray & Musculoskeletal Imaging',
+      'Diagnostic Ultrasound Studies',
+      'Dental OPG & CBCT Imaging',
+      'Coordinated Same-Day Physician Reporting',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: ARJAN_BRANCH_REFS,
+    featured: false,
+    order: 7,
+  },
+  {
+    id: 'sample-service-chiropractic-treatment',
+    title: 'Chiropractic Treatment',
+    slug: 'chiropractic-treatment',
+    category: 'medical',
+    summary:
+      'Evidence-informed spinal adjustments and neuromuscular care to relieve tension, sciatica, and mechanical stiffness.',
+    description: [],
+    treatments: [
+      'Spinal Alignment & Mobility Assessment',
+      'Gentle Chiropractic Adjustments',
+      'Sciatica & Cervical Tension Care',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: ARJAN_BRANCH_REFS,
+    featured: false,
+    order: 8,
+  },
+  {
+    id: 'sample-service-speech-language-therapy',
+    title: 'Speech & Language Therapy',
+    slug: 'speech-language-therapy',
+    category: 'medical',
+    summary:
+      'Supportive paediatric and adult speech, articulation, and communication programmes tailored to individual milestones.',
+    description: [],
+    treatments: [
+      'Early Childhood Speech & Language Assessments',
+      'Articulation & Fluency Therapy',
+      'Bilingual Communication Development Support',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 9,
+  },
+  {
+    id: 'sample-service-diet-nutrition',
+    title: 'Diet & Nutrition',
+    slug: 'diet-nutrition',
+    category: 'medical',
+    summary:
+      'Clinical nutrition counselling grounded in metabolic biomarkers for sustainable weight, digestive, and hormonal balance.',
+    description: [],
+    treatments: [
+      'Personalised Clinical Meal Planning',
+      'Metabolic & Body Composition Assessments',
+      'Medical Nutrition for Diabetes, PCOS & Gut Health',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 10,
+  },
+  {
+    id: 'sample-service-acupuncture-clinic',
+    title: 'Acupuncture Clinic',
+    slug: 'acupuncture-clinic',
+    category: 'medical',
+    summary:
+      'Licensed traditional Chinese medicine and medical acupuncture supporting pain relief, stress recovery, and sleep quality.',
+    description: [],
+    treatments: [
+      'Musculoskeletal & Migraine Relief Acupuncture',
+      'Stress, Sleep & Nervous System Balance',
+      'Integrative Chinese Medicine Consultation',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 11,
+  },
+  {
+    id: 'sample-service-hijama-therapy',
+    title: 'Hijama Therapy',
+    slug: 'hijama-therapy',
+    category: 'medical',
+    summary:
+      'Sterile, DHA-compliant therapeutic wet and dry cupping performed in private clinical suites by qualified practitioners.',
+    description: [],
+    treatments: [
+      'Clinical Wet Cupping (Hijama) Therapy',
+      'Dry & Myofascial Decompression Cupping',
+      'Pre-Session Medical Screening & Aftercare',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 12,
+  },
+  {
+    id: 'sample-service-iv-therapy',
+    title: 'IV Therapy',
+    slug: 'iv-therapy',
+    category: 'medical',
+    summary:
+      'Physician-supervised intravenous hydration, vitamin, and micronutrient infusions formulated after clinical review.',
+    description: [],
+    treatments: [
+      'Immunity & Antioxidant IV Drips',
+      'Hydration, Energy & Recovery Infusions',
+      'Skin Glow & Glutathione Protocols',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 13,
+  },
+  {
+    id: 'sample-service-aesthetic-clinic',
+    title: 'Aesthetic Clinic',
+    slug: 'aesthetic-clinic',
+    category: 'aesthetics',
+    summary:
+      'Subtle, proportion-led non-surgical facial harmonisation and regenerative aesthetic protocols.',
+    description: [],
+    treatments: [
+      'Facial Harmonisation & Consultation',
+      'Collagen-Stimulating Bioremodelling',
+      'Non-Surgical Skin Tightening',
+      'Under-Eye & Neck Rejuvenation',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: JUMEIRAH_BRANCH_REFS,
+    featured: false,
+    order: 14,
+  },
+  {
+    id: 'sample-service-laser-hair-removal',
+    title: 'Laser Hair Removal',
+    slug: 'laser-hair-removal',
+    category: 'aesthetics',
+    summary:
+      'Medical-grade dual-wavelength laser hair reduction designed for comfort and safety across all skin tones.',
+    description: [],
+    treatments: [
+      'Full-Body & Targeted Area Laser Sessions',
+      'Cooling Comfort Protocols for Sensitive Skin',
+      'Pre-Treatment Patch Test & Skin Typing',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 15,
+  },
+  {
+    id: 'sample-service-skin-care-treatments',
+    title: 'Skin Care Treatments',
+    slug: 'skin-care-treatments',
+    category: 'aesthetics',
+    summary:
+      'Customised clinical facials, barrier repair therapies, and gentle resurfacing for clear, luminous skin.',
+    description: [],
+    treatments: [
+      'Clinical Deep Cleansing & Barrier Facials',
+      'HydraFacial & Lymphatic Drainage',
+      'LED Phototherapy & Calming Protocols',
+      'Personalised Home Skincare Regimens',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: SAMPLE_BRANCH_REFS,
+    featured: false,
+    order: 16,
+  },
+  {
+    id: 'sample-service-plastic-facial-surgery',
+    title: 'Plastic & Facial Surgery',
+    slug: 'plastic-facial-surgery',
+    category: 'aesthetics',
+    summary:
+      'Private specialist consultations for reconstructive and refined facial or body surgical procedures with accredited care.',
+    description: [],
+    treatments: [
+      'Private Specialist Surgical Consultation',
+      'Facial Contour & Eyelid Rejuvenation Planning',
+      'Post-Procedure Clinical Follow-Up Care',
+    ],
+    faqs: [],
+    mainImage: null,
+    branches: JUMEIRAH_BRANCH_REFS,
+    featured: false,
+    order: 17,
+  },
 ];
 
 const SAMPLE_SERVICE_REFS: readonly ServiceRef[] = SAMPLE_SERVICES.map(
   ({ id, title, slug, category }) => ({ id, title, slug, category }),
 );
+
+function pickSampleServiceRefs(slugs: readonly string[]): readonly ServiceRef[] {
+  const slugSet = new Set(slugs);
+  return SAMPLE_SERVICE_REFS.filter((service) => slugSet.has(service.slug));
+}
 
 const SAMPLE_DOCTORS: readonly Doctor[] = [
   {
@@ -190,9 +578,7 @@ const SAMPLE_DOCTORS: readonly Doctor[] = [
       assetRef: null,
     },
     role: 'Dentist / Medical Director',
-    specialties: SAMPLE_SERVICE_REFS.filter(
-      (service) => service.slug === 'dental-care',
-    ),
+    specialties: pickSampleServiceRefs(['dental-care']),
     branches: SAMPLE_BRANCH_REFS,
     languages: ['English', 'Arabic'],
     bio: 'Medical Director and dental clinician leading patient-centred restorative and cosmetic care at 7DMC.',
@@ -213,9 +599,11 @@ const SAMPLE_DOCTORS: readonly Doctor[] = [
       assetRef: null,
     },
     role: 'Dermatologist',
-    specialties: SAMPLE_SERVICE_REFS.filter(
-      (service) => service.slug === 'dermatology-aesthetics',
-    ),
+    specialties: pickSampleServiceRefs([
+      'dermatology-aesthetics',
+      'skin-care-treatments',
+      'laser-hair-removal',
+    ]),
     branches: SAMPLE_BRANCH_REFS,
     languages: ['English', 'Arabic'],
     bio: 'Specialist dermatologist offering evidence-based clinical skin care and subtle aesthetic rejuvenation.',
@@ -236,9 +624,7 @@ const SAMPLE_DOCTORS: readonly Doctor[] = [
       assetRef: null,
     },
     role: 'Aesthetic Dentist & Invisalign',
-    specialties: SAMPLE_SERVICE_REFS.filter(
-      (service) => service.slug === 'dental-care',
-    ),
+    specialties: pickSampleServiceRefs(['dental-care']),
     branches: SAMPLE_BRANCH_REFS,
     languages: ['English', 'Arabic'],
     bio: 'Aesthetic dentist focused on natural smile design, conservative veneers, and Invisalign aligner therapy.',
@@ -259,9 +645,10 @@ const SAMPLE_DOCTORS: readonly Doctor[] = [
       assetRef: null,
     },
     role: 'Orthopedic Surgeon',
-    specialties: SAMPLE_SERVICE_REFS.filter(
-      (service) => service.slug === 'family-medicine',
-    ),
+    specialties: pickSampleServiceRefs([
+      'orthopedic-clinic',
+      'physiotherapy-rehabilitation',
+    ]),
     branches: SAMPLE_BRANCH_REFS,
     languages: ['English', 'Arabic'],
     bio: 'Orthopedic surgeon dedicated to joint preservation, sports injury recovery, and musculoskeletal care.',
@@ -282,9 +669,7 @@ const SAMPLE_DOCTORS: readonly Doctor[] = [
       assetRef: null,
     },
     role: 'Chinese Medicine & Hijama',
-    specialties: SAMPLE_SERVICE_REFS.filter(
-      (service) => service.slug === 'family-medicine',
-    ),
+    specialties: pickSampleServiceRefs(['acupuncture-clinic', 'hijama-therapy']),
     branches: SAMPLE_BRANCH_REFS,
     languages: ['English', 'Arabic'],
     bio: 'Integrative practitioner specializing in traditional Chinese medicine, acupuncture, and therapeutic Hijama.',
@@ -305,9 +690,7 @@ const SAMPLE_DOCTORS: readonly Doctor[] = [
       assetRef: null,
     },
     role: 'Dentist',
-    specialties: SAMPLE_SERVICE_REFS.filter(
-      (service) => service.slug === 'dental-care',
-    ),
+    specialties: pickSampleServiceRefs(['dental-care']),
     branches: SAMPLE_BRANCH_REFS,
     languages: ['English', 'Arabic'],
     bio: 'General and preventive dentist committed to calm, comfortable clinical visits for adults and families.',

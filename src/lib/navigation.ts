@@ -1,7 +1,7 @@
 export const SITE_ROUTES = {
   home: '/',
   locations: '/locations',
-  services: '/#services',
+  services: '/services',
   doctors: '/#doctors',
   offers: '/#offers',
   insurance: '/insurance',
@@ -11,6 +11,13 @@ export const SITE_ROUTES = {
 
 export type SiteRouteKey = keyof typeof SITE_ROUTES;
 
+export interface BookingIntentParams {
+  readonly service?: string;
+  readonly branch?: string;
+  readonly doctor?: string;
+  readonly offer?: string;
+}
+
 export function getLocationHref(slug: string): string {
   const normalized = slug.trim();
   if (!normalized) {
@@ -18,6 +25,54 @@ export function getLocationHref(slug: string): string {
   }
 
   return `${SITE_ROUTES.locations}/${encodeURIComponent(normalized)}`;
+}
+
+export function getServiceHref(slug: string): string {
+  const normalized = slug.trim();
+  if (!normalized) {
+    return SITE_ROUTES.services;
+  }
+
+  return `${SITE_ROUTES.services}/${encodeURIComponent(normalized)}`;
+}
+
+export function getServicesByBranchHref(branchSlug: string): string {
+  const normalized = branchSlug.trim().toLowerCase();
+  if (!normalized) {
+    return SITE_ROUTES.services;
+  }
+
+  return `${SITE_ROUTES.services}?branch=${encodeURIComponent(normalized)}`;
+}
+
+/**
+ * Prepares booking intent parameters without triggering a 404 before /book lands in T-11.
+ * In T-11, update the base path below from `/` + `#book-cta` to `/book`.
+ */
+export function buildBookingIntentHref(
+  params: BookingIntentParams = {},
+): string {
+  const searchParams = new URLSearchParams();
+  const entries: ReadonlyArray<readonly [keyof BookingIntentParams, string | undefined]> = [
+    ['service', params.service],
+    ['branch', params.branch],
+    ['doctor', params.doctor],
+    ['offer', params.offer],
+  ];
+
+  for (const [key, rawValue] of entries) {
+    const trimmed = rawValue?.trim();
+    if (trimmed) {
+      searchParams.set(key, trimmed);
+    }
+  }
+
+  const query = searchParams.toString();
+  if (!query) {
+    return SITE_ROUTES.book;
+  }
+
+  return `/?${query}#book-cta`;
 }
 
 export type PrimaryNavKey = 'locations' | 'services' | 'doctors' | 'insurance';
