@@ -9,6 +9,8 @@ build/
 dist/
 coverage/
 .turbo/
+next-env.d.ts
+*.tsbuildinfo
 
 # Variables de entorno y secretos (NUNCA subir a git — R-11)
 .env

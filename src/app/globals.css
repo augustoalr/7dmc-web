@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --dmc-surface-primary: #FFFFFF;
+  --dmc-surface-secondary: #F7F8FA;
+  --dmc-surface-muted: #EEF1F5;
+
+  /* Ink & Brand */
+  --dmc-ink-primary: #141923;
+  --dmc-ink-secondary: #3B4559;
+  --dmc-ink-muted: #556073;
+  --dmc-ink-inverse: #FFFFFF;
+  --dmc-brand-primary: #102A43;
+  --dmc-brand-accent: #244F75;
+
+  /* Borders */
+  --dmc-border-subtle: #DCE2EA;
+  --dmc-border-strong: #B8C2D1;
+
+  /* Status (WCAG AA contrast verified) */
+  --dmc-status-success: #14532D;
+  --dmc-status-success-surface: #ECFDF3;
+  --dmc-status-success-border: #A7F3D0;
+
+  --dmc-status-warning: #78350F;
+  --dmc-status-warning-surface: #FFFBEB;
+  --dmc-status-warning-border: #FDE68A;
+
+  --dmc-status-danger: #991B1B;
+  --dmc-status-danger-surface: #FEF2F2;
+  --dmc-status-danger-border: #FECACA;
+
+  --dmc-status-info: #1E3A5F;
+  --dmc-status-info-surface: #EFF6FF;
+  --dmc-status-info-border: #BFDBFE;
+
+  /* Spacing */
+  --dmc-space-gutter: 1.25rem;
+  --dmc-space-card: 1.5rem;
+  --dmc-space-card-lg: 2rem;
+  --dmc-space-section: 3.5rem;
+  --dmc-space-section-lg: 5rem;
+
+  /* Radii */
+  --dmc-radius-control: 0.5rem;
+  --dmc-radius-panel: 0.75rem;
+  --dmc-radius-card: 1rem;
+  --dmc-radius-pill: 9999px;
+
+  /* Shadows */
+  --dmc-shadow-subtle: 0 1px 2px 0 rgb(16 42 67 / 0.05);
+  --dmc-shadow-card: 0 8px 24px -12px rgb(16 42 67 / 0.12);
+  --dmc-shadow-elevated: 0 16px 36px -16px rgb(16 42 67 / 0.18);
+}
+
+@theme inline {
+  /* Color Tokens */
+  --color-surface-primary: var(--dmc-surface-primary);
+  --color-surface-secondary: var(--dmc-surface-secondary);
+  --color-surface-muted: var(--dmc-surface-muted);
+
+  --color-ink-primary: var(--dmc-ink-primary);
+  --color-ink-secondary: var(--dmc-ink-secondary);
+  --color-ink-muted: var(--dmc-ink-muted);
+  --color-ink-inverse: var(--dmc-ink-inverse);
+  --color-brand-primary: var(--dmc-brand-primary);
+  --color-brand-accent: var(--dmc-brand-accent);
+
+  --color-border-subtle: var(--dmc-border-subtle);
+  --color-border-strong: var(--dmc-border-strong);
+
+  --color-status-success: var(--dmc-status-success);
+  --color-status-success-surface: var(--dmc-status-success-surface);
+  --color-status-success-border: var(--dmc-status-success-border);
+
+  --color-status-warning: var(--dmc-status-warning);
+  --color-status-warning-surface: var(--dmc-status-warning-surface);
+  --color-status-warning-border: var(--dmc-status-warning-border);
+
+  --color-status-danger: var(--dmc-status-danger);
+  --color-status-danger-surface: var(--dmc-status-danger-surface);
+  --color-status-danger-border: var(--dmc-status-danger-border);
+
+  --color-status-info: var(--dmc-status-info);
+  --color-status-info-surface: var(--dmc-status-info-surface);
+  --color-status-info-border: var(--dmc-status-info-border);
+
+  /* Typography */
+  --font-serif: var(--font-serif-family), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans-family), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Semantic Spacing */
+  --spacing-gutter: var(--dmc-space-gutter);
+  --spacing-card: var(--dmc-space-card);
+  --spacing-card-lg: var(--dmc-space-card-lg);
+  --spacing-section: var(--dmc-space-section);
+  --spacing-section-lg: var(--dmc-space-section-lg);
+
+  /* Semantic Radii */
+  --radius-control: var(--dmc-radius-control);
+  --radius-panel: var(--dmc-radius-panel);
+  --radius-card: var(--dmc-radius-card);
+  --radius-pill: var(--dmc-radius-pill);
+
+  /* Semantic Shadows */
+  --shadow-subtle: var(--dmc-shadow-subtle);
+  --shadow-card: var(--dmc-shadow-card);
+  --shadow-elevated: var(--dmc-shadow-elevated);
+}
+
+@layer base {
+  html {
+    background-color: var(--dmc-surface-primary);
+    color: var(--dmc-ink-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--dmc-surface-primary);
+    color: var(--dmc-ink-primary);
+    font-family: var(--font-sans);
+  }
+}
+
+.text-overflow-safe {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
