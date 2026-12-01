@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-01 13:21 GST por Manager
+Última actualización: 2026-12-01 14:29 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-03 — Documentación de despliegue (docs/DEPLOY.md) y primer deploy automático en Vercel` (PR #9 fusionado en `main` `a8985a2`).
-- Bloqueado por el humano: Augusto debe conectar el repo `augustoalr/7dmc-web` en su cuenta gratuita de Vercel (plan Hobby para demo) y confirmar la prueba funcional en móvil (`R-18`) para cerrar `T-03` (y aprobar si quiere añadir la regla `R-20`).
-- Próxima tarea propuesta: `T-04 — Layout global minimalista-premium y página de Inicio (Home)` (en cuanto Augusto valide Vercel Preview).
+- En curso: `T-04 — Layout global minimalista-premium y página de Inicio (Home)` (conversación `"T-04 home"`, rama `t-04-layout-home`).
+- Bloqueado por el humano: Ninguno ahora mismo (Vercel conectado y probado `PASÓ` en móvil; Sanity y Resend se conectarán cuando corresponda cargar contenido real y citas).
+- Próxima tarea propuesta: Revisión de PR de `T-04` + prueba visual de la Home real en móvil en Vercel Preview, y luego `T-05` (Sedes y Aseguradoras).
 
 ## Tabla de tareas
 
@@ -14,8 +14,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-01 Base Next.js + diseño + verify | T-01 base | t-01-nextjs-base | — (en serie) | #3 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`41bd1c9`) | 1 | 0 | CI verde al 1.er intento |
 | T-02 Sanity CMS `/studio` y esquemas | T-02 sanity | t-02-sanity-cms | — (en serie) | #6 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`d318b7e`) | 1 | 5 | `[DELICADA]` 5 hallazgos en prompt antes del Coder; PR `APROBADO` al 1.er intento |
-| T-03 `docs/DEPLOY.md` + deploy Vercel | T-03 deploy | t-03-deploy-vercel | — (en serie) | #9 | ⛔ Bloqueada | 2026-12-01 | 2026-12-01 (`a8985a2`) | 1 | 4 | `[DELICADA]` PR #9 `APROBADO` y fusionado; falta que Augusto conecte Vercel y valide preview en móvil (`R-18`) |
-| T-04 Layout global y Home | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-02 |
+| T-03 `docs/DEPLOY.md` + deploy Vercel | T-03 deploy | t-03-deploy-vercel | — (en serie) | #9 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`a8985a2`) | 1 | 4 | `[DELICADA]` Vercel conectado y prueba móvil de Augusto `PASÓ` (`R-18`) |
+| T-04 Layout global y Home | T-04 home | t-04-layout-home | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 0 | Diseño minimalista-premium real conectado a `src/lib/cms/` |
 | T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-06 Directorio de 17 Servicios + 3 completos | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-07 Equipo Médico (directorio y perfiles) | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
@@ -30,8 +30,8 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Pendiente del humano
 - [x] Fase D en GitHub completada (repositorio `augustoalr/7dmc-web`, CI `verify` y protección de `main` verificados).
-- [ ] Conectar `augustoalr/7dmc-web` en cuenta gratuita de **Vercel** (Hobby solo demo) y probar la URL en móvil (`T-03`, `R-18`).
-- [ ] Crear cuentas gratuitas externas restantes cuando toque: **Sanity** (para activar `/studio` en vivo) y **Resend** (`T-11`).
+- [x] Conectar `augustoalr/7dmc-web` en cuenta gratuita de **Vercel** (Hobby solo demo) y probar la URL en móvil (`T-03`, `PASÓ`).
+- [ ] Crear cuentas gratuitas externas restantes cuando toque: **Sanity** (para cargar fotos/contenido real en `/studio`) y **Resend** (`T-11`).
 
 ## Problemas abiertos conocidos
 - Ninguno todavía (repositorio recién inicializado).
