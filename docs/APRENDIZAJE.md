@@ -8,6 +8,7 @@ Modo profesor: SÍ · Lo actualiza el Manager al fusionar cada tarea (`R-19`).
 |---|---|---|---|---|---|---|
 | 2026-12-01 | Arranque | — | Auditar la web actual antes de elegir tecnología descubre los bloqueos reales de negocio (móvil en blanco y falta de sede en citas) | CMS Headless / Auditoría UX | — | — |
 | 2026-12-01 | T-01 | #3 | Centralizar colores, tipografías y textos desde el inicio con un check automático (`verify`) evita fallos visuales y deja la web lista para árabe sin rehacer páginas | Tokens semánticos / i18n RTL | — | — |
+| 2026-12-01 | T-02 | #6 | Validar el prompt con el Revisor antes de programar atrapó 5 riesgos (firmas de webhook, URLs maliciosas y secretos) y logró un PR aprobado al primer intento | Webhook firmado (HMAC) / Validación defensiva | Seguridad/Compatibilidad en prompt (atrapado antes de código) | No (1.ª vez) |
 
 ## Errores que se repiten (candidatos a regla)
 - *(Vacío por ahora. Si un mismo tipo de error aparece 2 veces, el Manager propondrá una regla `R-20…` con su "Por qué" y control estructural.)*
