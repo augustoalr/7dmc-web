@@ -51,24 +51,34 @@ describe('local public/images assets integrity', () => {
     }
   });
 
-  it('verifies all sample CMS services and doctors reference existing local images with descriptive alt text', async () => {
+  it('verifies featured sample CMS services and all doctors reference existing local images with descriptive alt text', async () => {
     const provider = createSampleCmsProvider();
     const [services, doctors] = await Promise.all([
       provider.getServices(),
       provider.getDoctors(),
     ]);
 
-    expect(services).toHaveLength(3);
-    for (const service of services) {
+    expect(services).toHaveLength(17);
+    const featuredServices = services.filter((service) => service.featured);
+    expect(featuredServices).toHaveLength(3);
+
+    for (const service of featuredServices) {
       expect(service.mainImage?.url).toBeTruthy();
-      expect(service.mainImage?.alt.trim().length).toBeGreaterThan(10);
+    }
+
+    for (const service of services) {
+      if (!service.mainImage?.url) {
+        continue;
+      }
+
+      expect(service.mainImage.alt.trim().length).toBeGreaterThan(10);
       const absolutePath = join(
         publicDir,
-        (service.mainImage?.url ?? '').replace(/^\/+/, ''),
+        service.mainImage.url.replace(/^\/+/, ''),
       );
       expect(
         existsSync(absolutePath),
-        `Missing service image on disk: ${service.mainImage?.url}`,
+        `Missing service image on disk: ${service.mainImage.url}`,
       ).toBe(true);
     }
 

@@ -340,6 +340,7 @@ export default async function LocationDetailPage({
 
       <BranchSpecialtiesSection
         branchName={branch.name}
+        branchSlug={branch.slug}
         services={branchServices}
         hasError={hasServicesError}
         copy={locations.detail}

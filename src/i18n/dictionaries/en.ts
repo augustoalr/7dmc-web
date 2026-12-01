@@ -170,6 +170,9 @@ export const enDictionary: Dictionary = {
       availableAtLabel: 'Available at',
       allBranchesLabel: 'Arjan & Jumeirah',
       bookCta: 'Request consultation',
+      exploreServiceCta: 'View specialty',
+      exploreAllCta: 'Explore all specialties',
+      exploreAllTemplate: 'Explore all {count} specialties',
       placeholderCaption: 'Clinical Care · 7DMC',
       categoryLabels: {
         medical: 'Medical',
@@ -335,6 +338,9 @@ export const enDictionary: Dictionary = {
       specialtiesHeadingTemplate: 'Disciplines at {branch}',
       specialtiesIntro:
         'Evidence-based medical, dental, and aesthetic care available at this clinic.',
+      specialtiesMoreHeading: 'Additional Specialties at This Clinic',
+      specialtiesViewServiceCta: 'View specialty',
+      specialtiesExploreAllTemplate: 'Explore all specialties in {branch}',
       specialtiesEmptyBadge: 'Updating',
       specialtiesEmptyTitle: 'Specialties list updating',
       specialtiesEmptyDescription:
@@ -433,6 +439,103 @@ export const enDictionary: Dictionary = {
       branchesUnavailable:
         'Direct branch contacts are temporarily unavailable. Please try again shortly.',
       exploreLocationsCta: 'View clinic locations',
+    },
+  },
+  servicesPage: {
+    metadata: {
+      title:
+        'Medical, Dental & Aesthetic Specialties | 7 Dimensions Medical Centre Dubai',
+      description:
+        'Explore 17 medical, dental, and aesthetic specialties at 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai. Filter by discipline or clinic and book online or via WhatsApp.',
+      detailTitleTemplate: '{service} in Dubai | 7 Dimensions Medical Centre',
+      detailDescriptionFallbackTemplate:
+        'Explore {service} at 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai — treatments, clinical approach, specialists, and direct WhatsApp booking.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbServices: 'Specialties',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    index: {
+      eyebrow: 'Clinical Disciplines · Dubai',
+      heading: 'Medical, Dental & Aesthetic Specialties',
+      intro:
+        'Seventeen integrated clinical disciplines across Arjan and Jumeirah — delivered by DHA & MOH licensed specialists in a calm, unhurried setting.',
+      directoryEyebrow: '01 — Complete Directory',
+      directoryHeading: 'Browse by Discipline or Clinic',
+      categoryFilterLabel: 'Discipline',
+      branchFilterLabel: 'Clinic Branch',
+      allCategoriesLabel: 'All',
+      allBranchesLabel: 'All Branches',
+      searchLabel: 'Search specialty or treatment',
+      searchPlaceholder: 'Search by specialty or treatment (e.g. Dental, Radiology, Hijama)',
+      clearSearchCta: 'Clear search',
+      countTemplate: 'Showing {count} of {total} specialties',
+      featuredEyebrow: 'Featured Disciplines',
+      indexEyebrow: 'Specialties Index',
+      viewSpecialtyCta: 'View specialty',
+      treatmentsCountTemplate: '{count} key treatments',
+      availableAtFallback: 'Arjan & Jumeirah',
+      noMatchesBadge: 'No matches',
+      noMatchesTitle: 'No specialties match your current filters',
+      noMatchesDescription:
+        'Adjust your discipline, branch, or search term to explore all clinical services available at 7 Dimensions Medical Centre.',
+      resetFiltersCta: 'Reset filters',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load specialties directory',
+      errorDescription:
+        'Our clinical specialties list is temporarily unavailable. Please refresh the page or message reception directly.',
+      emptyBadge: 'Updating',
+      emptyTitle: 'Specialties directory updating',
+      emptyDescription:
+        'Published medical, dental, and aesthetic disciplines will appear here shortly.',
+    },
+    detail: {
+      overviewEyebrow: '01 — Clinical Approach',
+      overviewHeading: 'Overview & Care Philosophy',
+      treatmentsEyebrow: '02 — Included Care',
+      treatmentsHeading: 'Key Treatments & Procedures',
+      treatmentsIntro:
+        'Every care plan is tailored following an individual consultation with your specialist.',
+      faqsEyebrow: '03 — Patient Guidance',
+      faqsHeading: 'Frequently Asked Questions',
+      faqsIntro:
+        'Clear answers to help you prepare for your consultation in Arjan or Jumeirah.',
+      branchesEyebrow: '04 — Available Clinics',
+      branchesHeading: 'Where This Specialty Is Offered',
+      branchesIntro:
+        'Visit either clinic for punctual consultations, transparent care, and direct reception support.',
+      viewClinicCta: 'View clinic details',
+      branchesEmptyNote:
+        'Please contact our Arjan or Jumeirah reception team to confirm clinic availability for this specialty.',
+      doctorsEyebrow: '05 — Medical Team',
+      doctorsHeading: 'Consulting Specialists',
+      doctorsIntro:
+        'DHA & MOH licensed clinicians dedicated to thoughtful, unhurried patient care.',
+      doctorsEmptyBadge: 'Reception Matching',
+      doctorsEmptyTitle: 'Specialist roster updating for this discipline',
+      doctorsEmptyDescription:
+        'Message our Arjan or Jumeirah reception on WhatsApp and our care coordinator will pair you with the right DHA-licensed clinician.',
+      doctorsErrorBadge: 'Unavailable',
+      doctorsErrorTitle: 'Unable to load consulting specialists',
+      doctorsErrorDescription:
+        'Specialist profiles could not be retrieved right now. Please refresh shortly or contact reception.',
+      bookingEyebrow: 'Private Consultation',
+      bookingHeadingTemplate: 'Book your {service} consultation',
+      bookingDescription:
+        'Select your preferred Dubai clinic to request an appointment or open a pre-filled WhatsApp message directly with reception.',
+      selectBranchLabel: 'Preferred clinic',
+      selectBranchAriaLabel: 'Select clinic branch for this specialty',
+      bookAppointmentCta: 'Book Appointment',
+      whatsappCta: 'WhatsApp Reception',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      whatsappMessageTemplate:
+        'Hello 7DMC, I would like to book a {service} consultation at the {branch} branch.',
+      relatedEyebrow: 'Continue Exploring',
+      relatedHeading: 'Related Specialties',
+      allSpecialtiesCta: 'Explore all specialties',
+      serviceErrorBadge: 'Unavailable',
+      serviceErrorTitle: 'Unable to load this specialty',
+      serviceErrorDescription:
+        'We could not retrieve details for this clinical specialty right now. Please return to the full directory or try again shortly.',
     },
   },
   homePreview: {
