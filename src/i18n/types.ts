@@ -136,6 +136,7 @@ export interface Dictionary {
       readonly callCta: string;
       readonly whatsappCta: string;
       readonly directionsCta: string;
+      readonly exploreBranchCta: string;
       readonly whatsappUnavailable: string;
       readonly hoursFallback: string;
       readonly openDailyBadge: string;
@@ -197,6 +198,8 @@ export interface Dictionary {
       readonly intro: string;
       readonly partnerCoverageFallback: string;
       readonly partnersStripAlt: string;
+      readonly viewAllCta: string;
+      readonly viewAllWithCountTemplate: string;
       readonly tabbyBadge: string;
       readonly tabbyLogoAlt: string;
       readonly tabbyTitle: string;
@@ -234,6 +237,122 @@ export interface Dictionary {
       readonly whatsappUnavailable: string;
       readonly hoursFallback: string;
       readonly fallbackReceptionNote: string;
+    };
+  };
+  readonly locations: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+      readonly branchTitleTemplate: string;
+      readonly branchDescriptionTemplate: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbLocations: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly index: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly jumpToPrefix: string;
+      readonly exploreBranchCta: string;
+      readonly insuranceCrossLinkEyebrow: string;
+      readonly insuranceCrossLinkTitle: string;
+      readonly insuranceCrossLinkDescription: string;
+      readonly insuranceCrossLinkCta: string;
+    };
+    readonly detail: {
+      readonly eyebrowPrefix: string;
+      readonly addressLabel: string;
+      readonly hoursLabel: string;
+      readonly phonesLabel: string;
+      readonly phoneFallback: string;
+      readonly hoursFallback: string;
+      readonly whatsappCta: string;
+      readonly whatsappUnavailable: string;
+      readonly directionsCta: string;
+      readonly bookCta: string;
+      readonly specialtiesEyebrow: string;
+      readonly specialtiesHeadingTemplate: string;
+      readonly specialtiesIntro: string;
+      readonly specialtiesEmptyBadge: string;
+      readonly specialtiesEmptyTitle: string;
+      readonly specialtiesEmptyDescription: string;
+      readonly specialtiesErrorBadge: string;
+      readonly specialtiesErrorTitle: string;
+      readonly specialtiesErrorDescription: string;
+      readonly doctorsEyebrow: string;
+      readonly doctorsHeadingTemplate: string;
+      readonly doctorsIntro: string;
+      readonly doctorsEmptyBadge: string;
+      readonly doctorsEmptyTitle: string;
+      readonly doctorsEmptyDescription: string;
+      readonly doctorsErrorBadge: string;
+      readonly doctorsErrorTitle: string;
+      readonly doctorsErrorDescription: string;
+      readonly otherBranchEyebrow: string;
+      readonly otherBranchHeading: string;
+      readonly otherBranchCtaTemplate: string;
+      readonly allLocationsCta: string;
+      readonly branchErrorBadge: string;
+      readonly branchErrorTitle: string;
+      readonly branchErrorDescription: string;
+    };
+    readonly map: {
+      readonly eyebrow: string;
+      readonly placeholderNote: string;
+      readonly loadMapCta: string;
+      readonly openDirectionsCta: string;
+      readonly iframeTitleTemplate: string;
+      readonly mapUnavailableNote: string;
+    };
+  };
+  readonly insurancePage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbInsurance: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly intro: string;
+    readonly directory: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly searchLabel: string;
+      readonly searchPlaceholder: string;
+      readonly clearSearchCta: string;
+      readonly countTemplate: string;
+      readonly partnersStripAlt: string;
+      readonly coverageFallback: string;
+      readonly noMatchesBadge: string;
+      readonly noMatchesTitle: string;
+      readonly noMatchesDescriptionTemplate: string;
+      readonly errorBadge: string;
+      readonly errorTitle: string;
+      readonly errorDescription: string;
+      readonly emptyBadge: string;
+      readonly emptyTitle: string;
+      readonly emptyDescription: string;
+    };
+    readonly tabby: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly description: string;
+      readonly cta: string;
+      readonly logoAlt: string;
+    };
+    readonly verification: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly description: string;
+      readonly callCta: string;
+      readonly whatsappCta: string;
+      readonly whatsappUnavailable: string;
+      readonly whatsappMessageTemplate: string;
+      readonly branchesUnavailable: string;
+      readonly exploreLocationsCta: string;
     };
   };
   readonly homePreview: {

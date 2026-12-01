@@ -147,6 +147,7 @@ export const enDictionary: Dictionary = {
       callCta: 'Call clinic',
       whatsappCta: 'WhatsApp',
       directionsCta: 'Google Maps',
+      exploreBranchCta: 'Explore branch',
       whatsappUnavailable: 'WhatsApp unavailable',
       hoursFallback: 'Please contact reception for current hours',
       openDailyBadge: 'Dubai, UAE',
@@ -224,6 +225,8 @@ export const enDictionary: Dictionary = {
       partnerCoverageFallback: 'Direct Billing Network',
       partnersStripAlt:
         'Selected UAE medical insurance partners including NextCare, Almadallah, and MSH',
+      viewAllCta: 'View all insurance partners',
+      viewAllWithCountTemplate: 'View all {count} insurance partners',
       tabbyBadge: '4 interest-free payments',
       tabbyLogoAlt: 'Tabby',
       tabbyTitle: 'Split in 4 interest-free payments',
@@ -289,6 +292,147 @@ export const enDictionary: Dictionary = {
       hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
       fallbackReceptionNote:
         'Branch contact lines will appear here as soon as clinic details are published.',
+    },
+  },
+  locations: {
+    metadata: {
+      title: 'Dubai Clinics — Arjan & Jumeirah | 7 Dimensions Medical Centre',
+      description:
+        'Visit 7 Dimensions Medical Centre in Arjan or Jumeirah, Dubai. Verified addresses, clinic hours, direct reception lines, interactive maps, and WhatsApp booking.',
+      branchTitleTemplate:
+        '{branch} Clinic, Dubai | 7 Dimensions Medical Centre',
+      branchDescriptionTemplate:
+        'Explore 7 Dimensions Medical Centre in {branch}, Dubai — clinic address, hours, available specialties, medical specialists, directions, and direct WhatsApp reception.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbLocations: 'Locations',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    index: {
+      eyebrow: 'Dubai Clinics',
+      heading: 'Arjan & Jumeirah',
+      intro:
+        'Two calm private clinics in Dubai designed for unhurried consultations, punctual care, and direct reception support.',
+      jumpToPrefix: 'Explore',
+      exploreBranchCta: 'Explore branch',
+      insuranceCrossLinkEyebrow: 'Insurance & Flexible Care',
+      insuranceCrossLinkTitle: 'Direct billing across 15+ UAE networks & Tabby',
+      insuranceCrossLinkDescription:
+        'Confirm your accepted medical insurance network or split eligible treatments into 4 interest-free payments before your visit.',
+      insuranceCrossLinkCta: 'View insurance directory',
+    },
+    detail: {
+      eyebrowPrefix: 'Dubai Clinic',
+      addressLabel: 'Address',
+      hoursLabel: 'Clinic Hours',
+      phonesLabel: 'Reception Telephone',
+      phoneFallback: 'Contact WhatsApp reception for direct assistance',
+      hoursFallback: 'Daily · Please contact reception for current hours',
+      whatsappCta: 'WhatsApp Reception',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      directionsCta: 'Google Maps',
+      bookCta: 'Book Appointment',
+      specialtiesEyebrow: '01 — Specialties',
+      specialtiesHeadingTemplate: 'Disciplines at {branch}',
+      specialtiesIntro:
+        'Evidence-based medical, dental, and aesthetic care available at this clinic.',
+      specialtiesEmptyBadge: 'Updating',
+      specialtiesEmptyTitle: 'Specialties list updating',
+      specialtiesEmptyDescription:
+        'Clinical specialties assigned to this branch will appear here once published.',
+      specialtiesErrorBadge: 'Unavailable',
+      specialtiesErrorTitle: 'Unable to load branch specialties',
+      specialtiesErrorDescription:
+        'We could not retrieve the specialties for this clinic right now. Please refresh or contact reception.',
+      doctorsEyebrow: '02 — Medical Team',
+      doctorsHeadingTemplate: 'Specialists at {branch}',
+      doctorsIntro:
+        'DHA & MOH licensed clinicians consulting at this Dubai location.',
+      doctorsEmptyBadge: 'Updating',
+      doctorsEmptyTitle: 'Specialist roster updating',
+      doctorsEmptyDescription:
+        'Doctor profiles assigned to this branch will appear here once published.',
+      doctorsErrorBadge: 'Unavailable',
+      doctorsErrorTitle: 'Unable to load branch specialists',
+      doctorsErrorDescription:
+        'Doctor profiles for this clinic are temporarily unavailable. Please refresh shortly.',
+      otherBranchEyebrow: 'Also in Dubai',
+      otherBranchHeading: 'Visit our sister clinic',
+      otherBranchCtaTemplate: 'Explore {branch}',
+      allLocationsCta: 'Compare both clinics',
+      branchErrorBadge: 'Unavailable',
+      branchErrorTitle: 'Unable to load clinic details',
+      branchErrorDescription:
+        'We could not retrieve this clinic location right now. Please refresh or view all locations shortly.',
+    },
+    map: {
+      eyebrow: 'Interactive Map',
+      placeholderNote:
+        'Loaded on demand to keep mobile browsing fast and private.',
+      loadMapCta: 'Load interactive map',
+      openDirectionsCta: 'Open in Google Maps',
+      iframeTitleTemplate: 'Google Maps location for 7DMC {branch} clinic',
+      mapUnavailableNote:
+        'Interactive preview unavailable — use Google Maps for turn-by-turn directions.',
+    },
+  },
+  insurancePage: {
+    metadata: {
+      title:
+        'Insurance Partners & Tabby | 7 Dimensions Medical Centre Dubai',
+      description:
+        'Search accepted UAE medical insurance networks at 7 Dimensions Medical Centre in Arjan and Jumeirah, and learn about 4 interest-free payments with Tabby.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbInsurance: 'Insurance & Tabby',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    eyebrow: 'Insurance & Flexible Care',
+    heading: 'Insurance Partners & Tabby',
+    intro:
+      'Direct billing across leading UAE medical insurance networks, paired with transparent 4-installment payment plans via Tabby.',
+    directory: {
+      eyebrow: '01 — Accepted Networks',
+      heading: 'Insurance Directory',
+      searchLabel: 'Search insurance partner',
+      searchPlaceholder: 'Search by insurer or network (e.g. Daman, NextCare, Cigna)',
+      clearSearchCta: 'Clear search',
+      countTemplate: 'Showing {count} of {total} insurance partners',
+      partnersStripAlt:
+        'Selected UAE medical insurance partners accepted at 7 Dimensions Medical Centre',
+      coverageFallback: 'Direct Billing — Selected Networks',
+      noMatchesBadge: 'No matches',
+      noMatchesTitle: 'No matching insurance partner found',
+      noMatchesDescriptionTemplate:
+        'No listed network matches "{query}". Clear your search or message our reception team to verify your specific policy.',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load insurance directory',
+      errorDescription:
+        'Our accepted insurance list is temporarily unavailable. Please message reception directly to confirm your coverage.',
+      emptyBadge: 'Updating',
+      emptyTitle: 'Insurance directory updating',
+      emptyDescription:
+        'Accepted UAE insurance networks will appear here once published.',
+    },
+    tabby: {
+      eyebrow: '02 — Flexible Payments',
+      heading: 'Split in 4 interest-free payments',
+      description:
+        'Divide eligible dental, dermatology, and aesthetic treatments into 4 transparent monthly installments with zero interest and no hidden fees.',
+      cta: 'Learn about Tabby',
+      logoAlt: 'Tabby',
+    },
+    verification: {
+      eyebrow: '03 — Policy Verification',
+      heading: 'Confirm your coverage before your visit',
+      description:
+        'Coverage varies by network tier and treatment. Share your Emirates ID or insurance card details with our Arjan or Jumeirah reception for quick pre-visit confirmation.',
+      callCta: 'Call',
+      whatsappCta: 'Verify via WhatsApp',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      whatsappMessageTemplate:
+        'Hello 7DMC, I would like to verify my medical insurance coverage at the {branch} branch.',
+      branchesUnavailable:
+        'Direct branch contacts are temporarily unavailable. Please try again shortly.',
+      exploreLocationsCta: 'View clinic locations',
     },
   },
   homePreview: {
