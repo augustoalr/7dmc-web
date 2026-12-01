@@ -53,7 +53,20 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] Tests de componentes clave y `pnpm verify` en verde.
 - **Depende de:** `T-02`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
+
+## T-04B — Rediseño visual *Quiet Luxury Editorial* (Propuesta A), activos reales 7DMC y limpieza de Home
+- **Historia de usuario:** Como dueño del producto quiero que la web proyecte el lujo silencioso real de 7DMC (paleta carbón `#2A2A2A` / perla `#F8F8F8` / blanco `#FFFFFF`, logo original, retratos reales de los médicos y fotografía editorial de guía para el fotógrafo) eliminando cajas y contenido redundante antes de construir el resto de páginas.
+- **Objetivo:** Aplicar la dirección visual **Propuesta A (*Quiet Luxury Editorial*)** aprobada por Augusto: actualizar los tokens a la paleta exacta de `7dmc.ae` y tipografía `Cormorant Garamond` + `Montserrat`, incorporar el logo original, Tabby charcoal y 6 retratos reales de médicos extraídos de `7dmc.ae` más las 4 fotografías editoriales creadas (con guía `docs/FOTOGRAFIA.md` para el fotógrafo), rediseñar Header transparente + Hero full-bleed con botón bajo demanda `Play Clinic Film` (YouTube oficial `ZKTthO4-Dn8` solo al hacer clic) y simplificar la Home eliminando repeticiones y tarjetas pesadas.
+- **Criterios de aceptación:**
+  - [ ] Paleta real de `7dmc.ae` (`#2A2A2A`, `#F8F8F8`, `#FFFFFF`, acento piedra/bronce AA) y fuentes `Cormorant Garamond` + `Montserrat` sincronizadas en `globals.css` y `tokens.ts` con contraste WCAG AA en verde.
+  - [ ] Logo original de 7DMC, Tabby charcoal, 6 retratos reales de doctores extraídos de `7dmc.ae` y 4 fotos editoriales limpias servidos desde `public/images/` con `next/image` y `alt` descriptivo, más `docs/FOTOGRAFIA.md` como guía de sesión para el fotógrafo.
+  - [ ] Header translúcido minimalista + Hero full-bleed luminoso (Propuesta A) con selector limpio sin cajas `Arjan | Jumeirah`, botones píldora (`Book Appointment` + `WhatsApp`) y modal bajo demanda `Play Clinic Film` (cero impacto en carga inicial).
+  - [ ] Home podada y sin repeticiones (5 bloques editoriales con mucho aire y sin cajas SaaS), manteniendo aviso honesto pero discreto de `Sample data` (`R-10`) y resiliencia (`error`/`empty`) intactos.
+  - [ ] `pnpm verify` en verde y validación visual `PASÓ` de Augusto en móvil real en Vercel.
+- **Depende de:** `T-04`
+- **Marca:** —
+- **Estado:** 🛠️
 
 ## T-05 — Sedes (Arjan y Jumeirah) y directorio de Aseguradoras
 - **Historia de usuario:** Como paciente quiero consultar fácilmente la dirección exacta, horarios, teléfonos, mapa y WhatsApp de Arjan o Jumeirah, y comprobar si aceptan mi seguro médico o Tabby.
