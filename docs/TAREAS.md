@@ -101,7 +101,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] `pnpm verify` en verde.
 - **Depende de:** `T-04`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-08 — Ofertas, Paquetes promocionales administrables y página `Careers`
 - **Historia de usuario:** Como equipo de marketing y RRHH de 7DMC quiero publicar y desactivar promociones temporales desde `/studio` y ofrecer una página sobria de `Careers` para recibir CVs por correo sin depender de un programador.
