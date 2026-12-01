@@ -40,5 +40,6 @@ Ejecuta `lint`, comprobación de tipos (`typecheck`), tests unitarios y `build`.
 - `docs/ESTADO.md` — Estado actual de tareas, PRs y métricas (vive en `main`).
 - `docs/TAREAS.md` — Backlog ordenado (`T-01` a `T-13`).
 - `docs/PRUEBAS.md` — Estrategia de QA, flujos críticos y presupuesto de rendimiento.
+- `docs/DEPLOY.md` — Entornos, configuración en Vercel/Sanity, matriz de variables, verificación post-deploy y rollback.
 - `docs/APRENDIZAJE.md` — Cuaderno de aprendizaje guiado (`Modo profesor: SÍ`).
 - `SECURITY.md` — Inventario de secretos (solo nombres) y política de seguridad.

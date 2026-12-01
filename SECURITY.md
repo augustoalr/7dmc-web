@@ -7,13 +7,14 @@
 
 | Variable | Para qué | Dónde vive | Entorno | Última rotación |
 |---|---|---|---|---|
-| `SANITY_API_READ_TOKEN` | Lectura de borradores/previews desde servidor (opcional) | Panel Sanity / Vercel | preview / prod | Pendiente creación (Fase D) |
-| `SANITY_API_WRITE_TOKEN` | Script puntual de migración de artículos (`T-10`) | Solo local `.env.local` (rotar/revocar al terminar migración) | local / migración | Pendiente creación (`T-10`) |
-| `SANITY_REVALIDATE_SECRET` | Validar webhooks de Sanity hacia `/api/revalidate` | Panel Sanity / Vercel | preview / prod | Pendiente creación (Fase D) |
-| `RESEND_API_KEY` | Envío de solicitudes de cita por email desde servidor (`POST /api/appointments`) | Panel Resend / Vercel | preview / prod | Pendiente creación (Fase D) |
-| `APPOINTMENTS_TO_EMAIL` | Buzón de recepción donde llegan las solicitudes de cita | Panel Vercel | preview / prod | Pendiente creación (Fase D) |
+| `SANITY_API_READ_TOKEN` | Lectura de borradores/previews desde servidor (opcional) | Panel Sanity / Vercel | preview / prod (opcional) | Pendiente creación (`T-03`, opcional) |
+| `SANITY_API_WRITE_TOKEN` | Script puntual de migración de artículos (`T-10`) | Solo local `.env.local` (nunca en Vercel; revocar al terminar migración) | local / migración | Pendiente creación (`T-10`) |
+| `SANITY_REVALIDATE_SECRET` | Validar webhooks HMAC de Sanity hacia `/api/revalidate` | Panel Sanity / Vercel | preview / prod | Pendiente creación (`T-03`) |
+| `RESEND_API_KEY` | Envío de solicitudes de cita por email desde servidor (`POST /api/appointments`) | Panel Resend / Vercel | preview / prod | Pendiente creación (`T-11`) |
+| `APPOINTMENTS_TO_EMAIL` | Buzón de recepción donde llegan las solicitudes de cita | Panel Vercel | preview / prod | Pendiente creación (`T-11`) |
+| `APPOINTMENTS_FROM_EMAIL` | Dirección remitente verificada en Resend para los correos de citas | Panel Resend / Vercel | preview / prod | Pendiente creación (`T-11`) |
 
-> Las variables `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` y `NEXT_PUBLIC_SITE_URL` son identificadores públicos no secretos y pueden llegar al navegador.
+> Las variables `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_WHATSAPP_ARJAN` y `NEXT_PUBLIC_WHATSAPP_JUMEIRAH` son identificadores o teléfonos públicos de contacto no secretos y pueden llegar al navegador. Consulta la matriz completa de entornos, CORS y webhooks en `docs/DEPLOY.md`.
 
 ## Reglas no negociables (`R-11`, `R-16`, `R-17`)
 - Ningún secreto en git, en el frontend ni en variables `NEXT_PUBLIC_*`.
