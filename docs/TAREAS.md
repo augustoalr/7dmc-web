@@ -89,7 +89,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] Tests de filtrado y `pnpm verify` en verde.
 - **Depende de:** `T-04`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-07 — Equipo Médico (directorio filtrable y perfiles de doctores)
 - **Historia de usuario:** Como paciente quiero ver los médicos disponibles por especialidad y sede, conocer su experiencia e idiomas y pedir cita directamente con el doctor que prefiera.
