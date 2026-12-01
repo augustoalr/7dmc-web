@@ -350,6 +350,7 @@ export default async function LocationDetailPage({
 
       <BranchDoctorsSection
         branchName={branch.name}
+        branchSlug={branch.slug}
         doctors={branchDoctors}
         hasError={hasDoctorsError}
         copy={locations.detail}

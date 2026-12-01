@@ -2,7 +2,7 @@ export const SITE_ROUTES = {
   home: '/',
   locations: '/locations',
   services: '/services',
-  doctors: '/#doctors',
+  doctors: '/doctors',
   offers: '/#offers',
   insurance: '/insurance',
   testimonials: '/#testimonials',
@@ -43,6 +43,33 @@ export function getServicesByBranchHref(branchSlug: string): string {
   }
 
   return `${SITE_ROUTES.services}?branch=${encodeURIComponent(normalized)}`;
+}
+
+export function getDoctorHref(slug: string): string {
+  const normalized = slug.trim();
+  if (!normalized) {
+    return SITE_ROUTES.doctors;
+  }
+
+  return `${SITE_ROUTES.doctors}/${encodeURIComponent(normalized)}`;
+}
+
+export function getDoctorsByBranchHref(branchSlug: string): string {
+  const normalized = branchSlug.trim().toLowerCase();
+  if (!normalized) {
+    return SITE_ROUTES.doctors;
+  }
+
+  return `${SITE_ROUTES.doctors}?branch=${encodeURIComponent(normalized)}`;
+}
+
+export function getDoctorsByServiceHref(serviceSlug: string): string {
+  const normalized = serviceSlug.trim().toLowerCase();
+  if (!normalized) {
+    return SITE_ROUTES.doctors;
+  }
+
+  return `${SITE_ROUTES.doctors}?service=${encodeURIComponent(normalized)}`;
 }
 
 /**
