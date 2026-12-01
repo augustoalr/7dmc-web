@@ -42,6 +42,240 @@ export const enDictionary: Dictionary = {
         'Semantic design tokens, accessible contrast ratios, and text overflow safeguards are verified.',
     },
   },
+  navigation: {
+    skipToMain: 'Skip to main content',
+    homeAriaLabel: '7 Dimensions Medical Centre — Home',
+    primaryNavAriaLabel: 'Primary navigation',
+    mobileMenuOpenLabel: 'Open navigation menu',
+    mobileMenuCloseLabel: 'Close navigation menu',
+    mobileNavAriaLabel: 'Mobile navigation',
+    items: {
+      locations: 'Locations',
+      services: 'Specialties',
+      doctors: 'Doctors',
+      insurance: 'Insurance',
+    },
+    bookAppointmentCta: 'Book Appointment',
+    whatsappCta: 'WhatsApp',
+  },
+  footer: {
+    taglineFallback:
+      'Multi-specialty medical, dental, and aesthetic care in Arjan and Jumeirah, Dubai.',
+    locationsHeading: 'Dubai Clinics',
+    navigationHeading: 'Explore',
+    coverageHeading: 'Insurance & Payments',
+    licensesHeading: 'Licensing & Compliance',
+    socialHeading: 'Connect',
+    dhaLabel: 'DHA Licensed',
+    mohLabel: 'MOH Licensed',
+    tabbyTitle: 'Split in 4 interest-free payments with Tabby',
+    tabbyAction: 'Learn about Tabby',
+    insuranceSummary:
+      'Direct billing across 15+ major UAE insurance networks. Contact our reception to confirm your plan.',
+    callLabel: 'Call',
+    whatsappLabel: 'WhatsApp',
+    directionsLabel: 'Google Maps',
+    hoursFallback: 'Daily · Please call for consultation hours',
+    branchesUnavailable:
+      'Clinic details are temporarily unavailable. Please check back shortly.',
+    languageNote: 'English · Arabic RTL ready',
+    copyrightSuffix: 'All rights reserved.',
+    socialLabels: {
+      instagram: 'Instagram',
+      facebook: 'Facebook',
+      linkedin: 'LinkedIn',
+      youtube: 'YouTube',
+      tiktok: 'TikTok',
+      x: 'X',
+    },
+  },
+  home: {
+    sampleBanner: {
+      badge: 'Sample data',
+      message:
+        'Showing sample clinic data until Sanity CMS is connected. Live branches, doctors, and offers replace this automatically.',
+    },
+    loading: {
+      srLabel: 'Loading 7 Dimensions Medical Centre homepage',
+    },
+    hero: {
+      eyebrow: 'Dubai Multi-Specialty Clinic',
+      headline: 'Calm, trusted medical, dental & aesthetic care in Dubai',
+      subheadline:
+        'DHA & MOH licensed specialists across Arjan and Jumeirah. Choose your clinic below to book in under a minute or message reception on WhatsApp.',
+      trustSignals: [
+        'DHA & MOH Licensed',
+        'Arjan & Jumeirah',
+        '15+ Insurance Partners',
+        'Tabby Available',
+      ],
+      branchSelectorLabel: 'Choose your clinic',
+      branchSelectorAriaLabel: 'Select clinic branch',
+      activeClinicLabel: 'Selected clinic',
+      addressLabel: 'Address',
+      hoursLabel: 'Clinic hours',
+      phoneLabel: 'Reception',
+      bookCta: 'Book Appointment',
+      whatsappCta: 'WhatsApp Clinic',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      whatsappMessageTemplate:
+        'Hello 7DMC, I would like to book an appointment at the {branch} branch.',
+      hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
+      phoneFallback: 'Call reception for appointment slots',
+      branchEmptyTitle: 'Clinic details coming soon',
+      branchEmptyDescription:
+        'Branch addresses and direct booking lines for Arjan and Jumeirah will appear here once published.',
+      branchErrorTitle: 'Unable to load clinic selector',
+      branchErrorDescription:
+        'We could not retrieve live branch schedules right now. Please refresh shortly.',
+    },
+    locations: {
+      eyebrow: 'Two Convenient Locations',
+      heading: 'Visit us in Arjan or Jumeirah',
+      intro:
+        'Thoughtfully designed medical spaces with easy parking, punctual appointments, and direct WhatsApp reception at each branch.',
+      addressLabel: 'Location',
+      hoursLabel: 'Hours',
+      phoneLabel: 'Phone',
+      callCta: 'Call clinic',
+      whatsappCta: 'WhatsApp',
+      directionsCta: 'Directions',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      hoursFallback: 'Please contact reception for current hours',
+      openDailyBadge: 'Dubai, UAE',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load clinic locations',
+      errorDescription:
+        'Branch details could not be loaded right now. Please refresh or try again shortly.',
+      emptyBadge: 'No clinics',
+      emptyTitle: 'No clinic branches published yet',
+      emptyDescription:
+        'Verified details for our Arjan and Jumeirah clinics will appear here once published.',
+    },
+    services: {
+      eyebrow: 'Clinical Specialties',
+      heading: 'Focused care across medical, dental & aesthetics',
+      intro:
+        'Evidence-based consultations and modern procedures tailored to individuals and families across Dubai.',
+      featuredBadge: 'Featured',
+      treatmentsLabel: 'Key treatments',
+      availableAtLabel: 'Available at',
+      allBranchesLabel: 'Arjan & Jumeirah',
+      bookCta: 'Request consultation',
+      placeholderCaption: 'Clinical Care · 7DMC',
+      categoryLabels: {
+        medical: 'Medical',
+        dental: 'Dental',
+        aesthetics: 'Aesthetics',
+      },
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load specialties',
+      errorDescription:
+        'Our specialties directory is temporarily unavailable. Please refresh or message reception.',
+      emptyBadge: 'No specialties',
+      emptyTitle: 'No specialties published yet',
+      emptyDescription:
+        'Medical, dental, and aesthetic specialties will appear here once published.',
+    },
+    doctors: {
+      eyebrow: 'Medical Team',
+      heading: 'Meet our DHA-licensed specialists',
+      intro:
+        'Experienced physicians, dentists, and dermatologists dedicated to unhurried, clear clinical communication.',
+      specialtiesLabel: 'Specialty',
+      branchesLabel: 'Clinics',
+      languagesLabel: 'Languages',
+      allBranchesLabel: 'Arjan & Jumeirah',
+      portraitAltPrefix: 'Clinical portrait of',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load medical team',
+      errorDescription:
+        'Doctor profiles could not be retrieved right now. Please refresh or contact reception.',
+      emptyBadge: 'No profiles',
+      emptyTitle: 'Medical team profiles coming soon',
+      emptyDescription:
+        'Specialist profiles for Arjan and Jumeirah will appear here once published.',
+    },
+    offers: {
+      eyebrow: 'Current Packages',
+      heading: 'Active clinical offers',
+      intro:
+        'Transparent seasonal packages available at our Dubai clinics.',
+      availableAtLabel: 'Valid at',
+      allBranchesLabel: 'Arjan & Jumeirah',
+      bookCta: 'Enquire on this offer',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load active offers',
+      errorDescription:
+        'Promotional packages are temporarily unavailable. Please check again shortly.',
+    },
+    insurance: {
+      eyebrow: 'Insurance & Flexible Payments',
+      heading: 'Direct billing & Tabby flexibility',
+      intro:
+        'We work with major UAE medical insurance networks and offer interest-free installment options for eligible treatments.',
+      partnerCoverageFallback: 'Direct Billing Network',
+      tabbyBadge: '4 interest-free payments',
+      tabbyTitle: 'Pay in 4 with Tabby',
+      tabbyDescription:
+        'Split eligible dental, dermatology, and aesthetic treatments into 4 interest-free monthly payments with zero hidden fees.',
+      tabbyCta: 'Explore Tabby options',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load insurance partners',
+      errorDescription:
+        'Our insurance directory is temporarily unavailable. Please confirm your coverage with reception.',
+      emptyBadge: 'No partners listed',
+      emptyTitle: 'Insurance directory updating',
+      emptyDescription:
+        'Accepted UAE insurance networks will appear here once published.',
+    },
+    testimonials: {
+      eyebrow: 'Patient Experience',
+      heading: 'Trusted by families across Dubai',
+      intro:
+        'Patients choose 7DMC for punctual appointments, clear clinical explanations, and a spotless, reassuring environment.',
+      illustrativeBadge: 'Illustrative feedback (sample mode)',
+      items: [
+        {
+          id: 'punctuality',
+          quote:
+            'Booking via WhatsApp took less than two minutes and I was seen right on time. The doctor explained every step clearly without rushing.',
+          patientName: 'Nadia K.',
+          visitContext: 'Family Medicine Consultation',
+          branchLabel: 'Arjan Branch',
+        },
+        {
+          id: 'dental-care',
+          quote:
+            'Spotless clinic and genuinely gentle dental care. Insurance approval was handled smoothly at reception before my appointment.',
+          patientName: 'Tariq M.',
+          visitContext: 'Preventive Dental Care',
+          branchLabel: 'Jumeirah Branch',
+        },
+        {
+          id: 'dermatology',
+          quote:
+            'Calm, minimalist atmosphere that feels nothing like a crowded hospital. Transparent advice and thoughtful follow-up after my skin consultation.',
+          patientName: 'Elena R.',
+          visitContext: 'Dermatology & Aesthetics',
+          branchLabel: 'Jumeirah Branch',
+        },
+      ],
+    },
+    finalCta: {
+      eyebrow: 'Ready When You Are',
+      heading: 'Book your visit at Arjan or Jumeirah',
+      description:
+        'Speak directly with our reception desk or open a pre-filled WhatsApp chat for your preferred branch. Same-week slots available across medical, dental, and aesthetic care.',
+      selectBranchLabel: 'Direct branch reception',
+      callCta: 'Call',
+      whatsappCta: 'Message on WhatsApp',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
+      fallbackReceptionNote:
+        'Branch contact lines will appear here as soon as clinic details are published.',
+    },
+  },
   homePreview: {
     statusBadge: 'Clinical Platform Foundation',
     headline: '7 Dimensions Medical Centre',

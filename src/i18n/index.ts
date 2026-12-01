@@ -22,5 +22,6 @@ export type {
   Locale,
   PaletteSwatchId,
   ResilienceStateCopy,
+  TestimonialItemCopy,
   TokenSwatchCopy,
 } from './types';
