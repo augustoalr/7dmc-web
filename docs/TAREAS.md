@@ -66,7 +66,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] `pnpm verify` en verde y validación visual `PASÓ` de Augusto en móvil real en Vercel.
 - **Depende de:** `T-04`
 - **Marca:** —
-- **Estado:** 🛠️
+- **Estado:** ✅
 
 ## T-05 — Sedes (Arjan y Jumeirah) y directorio de Aseguradoras
 - **Historia de usuario:** Como paciente quiero consultar fácilmente la dirección exacta, horarios, teléfonos, mapa y WhatsApp de Arjan o Jumeirah, y comprobar si aceptan mi seguro médico o Tabby.

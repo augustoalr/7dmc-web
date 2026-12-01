@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-01 16:33 GST por Manager
+Última actualización: 2026-12-01 20:09 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-04B — Rediseño visual Quiet Luxury Editorial (Propuesta A), activos reales 7DMC y limpieza de Home` (conversación `"T-04B diseno"`, rama `t-04b-quiet-luxury-home`).
-- Bloqueado por el humano: Ninguno (Augusto aprobó Propuesta A y confirmó que no abrió `T-05`).
-- Próxima tarea propuesta: Revisión de PR de `T-04B` + validación visual en móvil de Augusto y luego retomar `T-05` ya con el diseño definitivo.
+- En curso: Ninguna (PR #15 `T-04B` recién fusionado en `main` `88f4f24` y desplegándose en Vercel).
+- Bloqueado por el humano: Esperando validación visual/funcional de `T-04B` (*Quiet Luxury Editorial*) en móvil por Augusto (`R-18`) para confirmar el diseño definitivo antes de retomar `T-05`.
+- Próxima tarea propuesta: `T-05 — Sedes (Arjan y Jumeirah) y directorio de Aseguradoras` heredando el estilo *Quiet Luxury Editorial* de `T-04B`.
 
 ## Tabla de tareas
 
@@ -16,8 +16,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-02 Sanity CMS `/studio` y esquemas | T-02 sanity | t-02-sanity-cms | — (en serie) | #6 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`d318b7e`) | 1 | 5 | `[DELICADA]` 5 hallazgos en prompt antes del Coder; PR `APROBADO` al 1.er intento |
 | T-03 `docs/DEPLOY.md` + deploy Vercel | T-03 deploy | t-03-deploy-vercel | — (en serie) | #9 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`a8985a2`) | 1 | 4 | `[DELICADA]` Vercel conectado y prueba móvil de Augusto `PASÓ` (`R-18`) |
 | T-04 Layout global y Home | T-04 home | t-04-layout-home | — (en serie) | #12 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`8e1f8b9`) | 1 | 0 | Funcionalmente `PASÓ`; dio pie a refinamiento estético `T-04B` |
-| T-04B Rediseño *Quiet Luxury* (Propuesta A) | T-04B diseno | t-04b-quiet-luxury-home | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 0 | Paleta real `7dmc.ae`, fotos reales + 4 editoriales guía y Home limpia |
-| T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Pausada (no iniciada) hasta validar `T-04B` |
+| T-04B Rediseño *Quiet Luxury* (Propuesta A) | T-04B diseno | t-04b-quiet-luxury-home | — (en serie) | #15 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`88f4f24`) | 1 | 0 | CI + Vercel verdes al 1.er intento; pendiente validación visual de Augusto en móvil |
+| T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Pausada hasta validar visualmente `T-04B` |
 | T-06 Directorio de 17 Servicios + 3 completos | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-07 Equipo Médico (directorio y perfiles) | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-08 Ofertas y Paquetes administrables | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
@@ -44,4 +44,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 2
-- CI verde al primer intento: 4 / 4 · Lecciones anotadas: 5
+- CI verde al primer intento: 5 / 5 · Lecciones anotadas: 6
