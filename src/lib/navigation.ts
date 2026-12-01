@@ -1,15 +1,24 @@
 export const SITE_ROUTES = {
   home: '/',
-  locations: '/#locations',
+  locations: '/locations',
   services: '/#services',
   doctors: '/#doctors',
   offers: '/#offers',
-  insurance: '/#insurance',
+  insurance: '/insurance',
   testimonials: '/#testimonials',
   book: '/#book-cta',
 } as const;
 
 export type SiteRouteKey = keyof typeof SITE_ROUTES;
+
+export function getLocationHref(slug: string): string {
+  const normalized = slug.trim();
+  if (!normalized) {
+    return SITE_ROUTES.locations;
+  }
+
+  return `${SITE_ROUTES.locations}/${encodeURIComponent(normalized)}`;
+}
 
 export type PrimaryNavKey = 'locations' | 'services' | 'doctors' | 'insurance';
 

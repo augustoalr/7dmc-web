@@ -1,4 +1,5 @@
-import { ExternalLinkIcon } from '@/components/ui/Icons';
+import Link from 'next/link';
+import { ArrowRightIcon, ExternalLinkIcon } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
@@ -10,6 +11,7 @@ import {
   resolveBranchWhatsAppPhone,
   type WhatsAppEnvFallbacks,
 } from '@/lib/contact/links';
+import { getLocationHref } from '@/lib/navigation';
 import { formatPrimaryHours } from './home.helpers';
 
 export interface LocationsSectionProps {
@@ -142,36 +144,48 @@ export function LocationsSection({
                     </dl>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    {whatsAppHref ? (
-                      <a
-                        href={whatsAppHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center rounded-pill bg-brand-primary px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-inverse uppercase transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-                      >
-                        {copy.whatsappCta}
-                      </a>
-                    ) : (
-                      <span
-                        aria-disabled="true"
-                        className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-pill border border-border-subtle bg-surface-muted px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-ink-muted uppercase"
-                      >
-                        {copy.whatsappUnavailable}
-                      </span>
-                    )}
+                  <div className="flex flex-col gap-5 pt-2">
+                    <div className="flex flex-wrap items-center gap-3">
+                      {whatsAppHref ? (
+                        <a
+                          href={whatsAppHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center justify-center rounded-pill bg-brand-primary px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-inverse uppercase transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                        >
+                          {copy.whatsappCta}
+                        </a>
+                      ) : (
+                        <span
+                          aria-disabled="true"
+                          className="inline-flex min-h-11 cursor-not-allowed items-center justify-center rounded-pill border border-border-subtle bg-surface-muted px-6 py-2.5 text-xs font-medium tracking-[0.14em] text-ink-muted uppercase"
+                        >
+                          {copy.whatsappUnavailable}
+                        </span>
+                      )}
 
-                    {directionsHref ? (
-                      <a
-                        href={directionsHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-pill border border-brand-primary/35 px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-primary uppercase transition-colors hover:border-brand-primary hover:bg-surface-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                      {directionsHref ? (
+                        <a
+                          href={directionsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-pill border border-brand-primary/35 px-6 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-primary uppercase transition-colors hover:border-brand-primary hover:bg-surface-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+                        >
+                          <span>{copy.directionsCta}</span>
+                          <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                        </a>
+                      ) : null}
+                    </div>
+
+                    <div>
+                      <Link
+                        href={getLocationHref(branch.slug)}
+                        className="group inline-flex min-h-10 items-center gap-2 text-xs font-medium tracking-[0.16em] text-ink-primary uppercase transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                       >
-                        <span>{copy.directionsCta}</span>
-                        <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
-                      </a>
-                    ) : null}
+                        <span>{copy.exploreBranchCta}</span>
+                        <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                      </Link>
+                    </div>
                   </div>
                 </article>
               );
