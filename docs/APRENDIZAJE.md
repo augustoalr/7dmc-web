@@ -9,9 +9,10 @@ Modo profesor: SÍ · Lo actualiza el Manager al fusionar cada tarea (`R-19`).
 | 2026-12-01 | Arranque | — | Auditar la web actual antes de elegir tecnología descubre los bloqueos reales de negocio (móvil en blanco y falta de sede en citas) | CMS Headless / Auditoría UX | — | — |
 | 2026-12-01 | T-01 | #3 | Centralizar colores, tipografías y textos desde el inicio con un check automático (`verify`) evita fallos visuales y deja la web lista para árabe sin rehacer páginas | Tokens semánticos / i18n RTL | — | — |
 | 2026-12-01 | T-02 | #6 | Validar el prompt con el Revisor antes de programar atrapó 5 riesgos (firmas de webhook, URLs maliciosas y secretos) y logró un PR aprobado al primer intento | Webhook firmado (HMAC) / Validación defensiva | Seguridad/Compatibilidad en prompt (atrapado antes de código) | No (1.ª vez) |
+| 2026-12-01 | T-03 | #9 | Nunca abrir CORS con comodines globales (`*.vercel.app`) con sesión activa, y probar siempre que los tests anti-fuga inyecten valores ficticios para evitar falsos positivos | CORS con credenciales / Pruebas anti-fuga | Seguridad/Compatibilidad en prompt (atrapado antes de código) | Sí (2.ª vez → propuesta `R-20`) |
 
 ## Errores que se repiten (candidatos a regla)
-- *(Vacío por ahora. Si un mismo tipo de error aparece 2 veces, el Manager propondrá una regla `R-20…` con su "Por qué" y control estructural.)*
+- **Candidata `R-20` (propuesta tras `T-02` y `T-03`):** *Checklist previo de seguridad y pruebas en prompts `[DELICADA]`* — Antes de enviar cualquier prompt `[DELICADA]` al Revisor, el Manager verifica 4 puntos fijos: (1) orígenes CORS exactos sin comodines globales con credenciales, (2) filtros/proyecciones de webhooks y endpoints verificados 1:1 contra el código real, (3) tests anti-fuga que inyecten valores ficticios en `process.env` y validen la lista exacta de claves permitidas, y (4) sincronía con `.env.example`, `SECURITY.md` y `README.md`. **Dónde va el control:** plantilla de prompts `[DELICADA]` en `AGENTS.md` y `docs/MANAGER.md` (`R-12`). *(Pendiente OK de Augusto.)*
 
 ## Mi nivel (lo marco yo una vez por semana)
 
