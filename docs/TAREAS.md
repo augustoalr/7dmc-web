@@ -77,7 +77,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] `pnpm verify` en verde y prueba funcional en móvil.
 - **Depende de:** `T-04`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-06 — Directorio de 17 Servicios y 3 páginas de especialidad completas
 - **Historia de usuario:** Como paciente quiero encontrar rápidamente mi tratamiento entre las 17 especialidades, filtrar por sede y ver qué incluye antes de reservar.
