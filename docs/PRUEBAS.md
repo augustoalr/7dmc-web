@@ -38,3 +38,4 @@
 | Fecha | Tarea | Paso | Esperado | Lo que vi | Resultado |
 |---|---|---|---|---|---|
 | 2026-12-01 | T-03 | Deploy automático en Vercel + abrir `/`, `/api/health` y `/studio` en móvil real | Carga sin errores 5xx, `Sample data` visible, `/api/health` responde `{"status":"ok","cmsConfigured":false}`, `/studio` muestra aviso limpio | Verificado por Augusto en Vercel móvil | `PASÓ` |
+| 2026-12-01 | T-04 | Prueba funcional de la Home en móvil real (Vercel) | Carga sin pantallas blancas, selector de sede y menú móvil operativos | Funcionalmente `PASÓ`; Augusto pidió pausa de producto para rediseñar hacia estilo lujoso Propuesta A (`T-04B`) con activos reales de `7dmc.ae` | `PASÓ` |
