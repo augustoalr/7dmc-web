@@ -3,8 +3,9 @@ export const SITE_ROUTES = {
   locations: '/locations',
   services: '/services',
   doctors: '/doctors',
-  offers: '/#offers',
+  offers: '/offers',
   insurance: '/insurance',
+  careers: '/careers',
   testimonials: '/#testimonials',
   book: '/#book-cta',
 } as const;
@@ -104,8 +105,15 @@ export function buildBookingIntentHref(
 
 export type PrimaryNavKey = 'locations' | 'services' | 'doctors' | 'insurance';
 
+export type FooterNavKey = PrimaryNavKey | 'offers' | 'careers';
+
 export interface PrimaryNavItem {
   readonly id: PrimaryNavKey;
+  readonly href: string;
+}
+
+export interface FooterNavItem {
+  readonly id: FooterNavKey;
   readonly href: string;
 }
 
@@ -116,4 +124,8 @@ export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
   { id: 'insurance', href: SITE_ROUTES.insurance },
 ] as const;
 
-export const FOOTER_NAV_ITEMS: readonly PrimaryNavItem[] = PRIMARY_NAV_ITEMS;
+export const FOOTER_NAV_ITEMS: readonly FooterNavItem[] = [
+  ...PRIMARY_NAV_ITEMS,
+  { id: 'offers', href: SITE_ROUTES.offers },
+  { id: 'careers', href: SITE_ROUTES.careers },
+] as const;

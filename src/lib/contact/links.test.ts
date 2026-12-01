@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildGoogleMapsDirectionsUrl,
+  buildMailtoHref,
   buildTelHref,
   buildWhatsAppUrl,
   resolveBranchWhatsAppPhone,
@@ -156,5 +157,62 @@ describe('buildGoogleMapsDirectionsUrl', () => {
         branchName: '',
       }),
     ).toBeNull();
+  });
+});
+
+describe('buildMailtoHref', () => {
+  it('builds a properly encoded mailto: URL with subject and body', () => {
+    const href = buildMailtoHref({
+      email: 'info@7dmc.ae',
+      subject: 'Career Application — 7DMC Dubai',
+      body: 'Hello Team,\nPlease find my CV attached.',
+    });
+
+    expect(href).toBe(
+      'mailto:info@7dmc.ae?subject=Career%20Application%20%E2%80%94%207DMC%20Dubai&body=Hello%20Team%2C%0APlease%20find%20my%20CV%20attached.',
+    );
+  });
+
+  it('omits query string when subject and body are absent or blank', () => {
+    expect(buildMailtoHref({ email: '  info@7dmc.ae  ' })).toBe(
+      'mailto:info@7dmc.ae',
+    );
+    expect(
+      buildMailtoHref({ email: 'info@7dmc.ae', subject: '   ', body: '' }),
+    ).toBe('mailto:info@7dmc.ae');
+  });
+
+  it('strips CRLF control characters to prevent header injection', () => {
+    const href = buildMailtoHref({
+      email: 'info@7dmc.ae\r\n',
+      subject: 'CV Application\r\nBcc: attacker@evil.com',
+    });
+
+    expect(href).not.toBeNull();
+    expect(href).toBe(
+      'mailto:info@7dmc.ae?subject=CV%20Application%20Bcc%3A%20attacker%40evil.com',
+    );
+    expect(href).not.toContain('%0D');
+    expect(href).not.toContain('%0A');
+    expect(href).not.toMatch(/[\r\n]/);
+
+    expect(
+      buildMailtoHref({
+        email: 'info@7dmc.ae\r\nBcc:attacker@evil.com',
+        subject: 'Application',
+      }),
+    ).toBeNull();
+  });
+
+  it('rejects empty, malformed, or query-injected email addresses', () => {
+    expect(buildMailtoHref({ email: '' })).toBeNull();
+    expect(buildMailtoHref({ email: '   ' })).toBeNull();
+    expect(buildMailtoHref({ email: null })).toBeNull();
+    expect(buildMailtoHref({ email: undefined })).toBeNull();
+    expect(buildMailtoHref({ email: 'not-an-email' })).toBeNull();
+    expect(buildMailtoHref({ email: 'info@localhost' })).toBeNull();
+    expect(buildMailtoHref({ email: 'user..name@7dmc.ae' })).toBeNull();
+    expect(buildMailtoHref({ email: 'info@7dmc.ae?bcc=evil@example.com' })).toBeNull();
+    expect(buildMailtoHref({ email: 'info@7dmc.ae,other@7dmc.ae' })).toBeNull();
   });
 });

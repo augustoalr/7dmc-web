@@ -2,7 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Dictionary } from '@/i18n';
 import { BRAND_ASSETS } from '@/lib/media/assets';
-import { PRIMARY_NAV_ITEMS, SITE_ROUTES } from '@/lib/navigation';
+import {
+  FOOTER_NAV_ITEMS,
+  PRIMARY_NAV_ITEMS,
+  SITE_ROUTES,
+} from '@/lib/navigation';
 import { MobileNav } from './MobileNav';
 
 export interface SiteHeaderProps {
@@ -12,6 +16,12 @@ export interface SiteHeaderProps {
 
 export function SiteHeader({ officialName, navigation }: SiteHeaderProps) {
   const navItems = PRIMARY_NAV_ITEMS.map((item) => ({
+    id: item.id,
+    href: item.href,
+    label: navigation.items[item.id],
+  }));
+
+  const mobileNavItems = FOOTER_NAV_ITEMS.map((item) => ({
     id: item.id,
     href: item.href,
     label: navigation.items[item.id],
@@ -59,7 +69,7 @@ export function SiteHeader({ officialName, navigation }: SiteHeaderProps) {
           </Link>
 
           <MobileNav
-            items={navItems}
+            items={mobileNavItems}
             bookHref={SITE_ROUTES.book}
             bookLabel={navigation.bookAppointmentCta}
             openMenuLabel={navigation.mobileMenuOpenLabel}
