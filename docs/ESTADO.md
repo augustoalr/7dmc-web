@@ -1,20 +1,20 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-01 10:41 GST por Manager
+Última actualización: 2026-12-01 11:34 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-02 — Configuración de Sanity CMS (/studio), esquemas autoadministrables y wrapper src/lib/cms/` (`[DELICADA]`, prompt `APTO` por Revisor, conversación `"T-02 sanity"`, rama `t-02-sanity-cms`).
-- Bloqueado por el humano: Ninguno ahora mismo (la cuenta gratuita de Sanity se pedirá para probar `/studio` en vivo al cerrar `T-02`; Vercel en `T-03` y Resend en `T-11`).
-- Próxima tarea propuesta: Revisión de PR de `T-02` (Manager + Revisor) y luego `T-03` (Vercel).
+- En curso: `T-03 — Documentación de despliegue (docs/DEPLOY.md) y primer deploy automático en Vercel` (`[DELICADA]`, prompt en validación por el Revisor en conversación `"Revisor T-03"`).
+- Bloqueado por el humano: Ninguno ahora mismo (al aprobarse el código de `T-03`, Augusto conectará las cuentas gratuitas de Vercel y Sanity para el primer preview en móvil).
+- Próxima tarea propuesta: `T-03` con Coder en cuanto el Revisor dé `APTO` al prompt (`R-02`).
 
 ## Tabla de tareas
 
 | Tarea | Conversación | Rama | Worktree | PR | Estado | Inicio | Merge | Rondas | Errores atrapados | Nota |
 |---|---|---|---|---|---|---|---|---|---|---|
 | T-01 Base Next.js + diseño + verify | T-01 base | t-01-nextjs-base | — (en serie) | #3 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`41bd1c9`) | 1 | 0 | CI verde al 1.er intento |
-| T-02 Sanity CMS `/studio` y esquemas | T-02 sanity | t-02-sanity-cms | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 5 | `[DELICADA]` Prompt `APTO` por Revisor (5 hallazgos corregidos antes del Coder) |
-| T-03 `docs/DEPLOY.md` + deploy Vercel | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Depende de T-02 |
+| T-02 Sanity CMS `/studio` y esquemas | T-02 sanity | t-02-sanity-cms | — (en serie) | #6 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`d318b7e`) | 1 | 5 | `[DELICADA]` 5 hallazgos en prompt antes del Coder; PR `APROBADO` al 1.er intento |
+| T-03 `docs/DEPLOY.md` + deploy Vercel | Revisor T-03 | — | — (en serie) | — | 🔍 En revisión | 2026-12-01 | — | 0 | 0 | `[DELICADA]` Prompt en validación por Revisor (`R-02`) |
 | T-04 Layout global y Home | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-02 |
 | T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
 | T-06 Directorio de 17 Servicios + 3 completos | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
@@ -42,4 +42,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 1
-- CI verde al primer intento: 1 / 1 · Lecciones anotadas: 2
+- CI verde al primer intento: 2 / 2 · Lecciones anotadas: 3
