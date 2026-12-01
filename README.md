@@ -10,10 +10,10 @@ Rediseño web completo, rápido, autoadministrable y orientado a conversión (so
 - **Hosting y CI:** Vercel + GitHub Actions (`verify`)
 
 ## Requisitos previos
-- Node.js `20+`
-- `pnpm` `9+`
+- Node.js `22+`
+- `pnpm` `10+`
 
-## Instalación y ejecución (disponible a partir de T-01)
+## Instalación y ejecución
 ```bash
 # 1. Instalar dependencias
 pnpm install
