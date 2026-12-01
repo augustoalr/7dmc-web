@@ -75,6 +75,26 @@ describe('semantic design tokens', () => {
         SEMANTIC_COLOR_TOKENS.brandPrimary.value,
       ],
       [
+        SEMANTIC_COLOR_TOKENS.inkInverse.value,
+        SEMANTIC_COLOR_TOKENS.brandSurface.value,
+      ],
+      [
+        SEMANTIC_COLOR_TOKENS.inkInverseMuted.value,
+        SEMANTIC_COLOR_TOKENS.brandPrimary.value,
+      ],
+      [
+        SEMANTIC_COLOR_TOKENS.inkInverseMuted.value,
+        SEMANTIC_COLOR_TOKENS.brandSurface.value,
+      ],
+      [
+        SEMANTIC_COLOR_TOKENS.inkSecondary.value,
+        SEMANTIC_COLOR_TOKENS.surfaceWarm.value,
+      ],
+      [
+        SEMANTIC_COLOR_TOKENS.inkMuted.value,
+        SEMANTIC_COLOR_TOKENS.surfaceWarm.value,
+      ],
+      [
         SEMANTIC_COLOR_TOKENS.brandAccent.value,
         SEMANTIC_COLOR_TOKENS.surfacePrimary.value,
       ],

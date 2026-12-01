@@ -17,6 +17,12 @@ export const SEMANTIC_COLOR_TOKENS = {
     value: '#EEF1F5',
     group: 'surface',
   },
+  surfaceWarm: {
+    cssVar: '--dmc-surface-warm',
+    tailwindToken: '--color-surface-warm',
+    value: '#FAF8F5',
+    group: 'surface',
+  },
   inkPrimary: {
     cssVar: '--dmc-ink-primary',
     tailwindToken: '--color-ink-primary',
@@ -41,10 +47,22 @@ export const SEMANTIC_COLOR_TOKENS = {
     value: '#FFFFFF',
     group: 'ink',
   },
+  inkInverseMuted: {
+    cssVar: '--dmc-ink-inverse-muted',
+    tailwindToken: '--color-ink-inverse-muted',
+    value: '#CBD5E1',
+    group: 'ink',
+  },
   brandPrimary: {
     cssVar: '--dmc-brand-primary',
     tailwindToken: '--color-brand-primary',
     value: '#102A43',
+    group: 'brand',
+  },
+  brandSurface: {
+    cssVar: '--dmc-brand-surface',
+    tailwindToken: '--color-brand-surface',
+    value: '#0B1F33',
     group: 'brand',
   },
   brandAccent: {
@@ -63,6 +81,12 @@ export const SEMANTIC_COLOR_TOKENS = {
     cssVar: '--dmc-border-strong',
     tailwindToken: '--color-border-strong',
     value: '#B8C2D1',
+    group: 'border',
+  },
+  borderInverse: {
+    cssVar: '--dmc-border-inverse',
+    tailwindToken: '--color-border-inverse',
+    value: '#2B4662',
     group: 'border',
   },
   statusSuccess: {
