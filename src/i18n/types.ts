@@ -63,4 +63,24 @@ export interface Dictionary {
     readonly swatches: readonly TokenSwatchCopy[];
     readonly footerNote: string;
   };
+  readonly cms: {
+    readonly sampleDataBadge: string;
+    readonly sampleDataTitle: string;
+    readonly sampleDataDescription: string;
+    readonly branchesEmptyBadge: string;
+    readonly branchesEmptyTitle: string;
+    readonly branchesEmptyDescription: string;
+    readonly branchesErrorBadge: string;
+    readonly branchesErrorTitle: string;
+    readonly branchesErrorDescription: string;
+  };
+  readonly studio: {
+    readonly metadataTitle: string;
+    readonly metadataDescription: string;
+    readonly unconfiguredBadge: string;
+    readonly unconfiguredTitle: string;
+    readonly unconfiguredDescription: string;
+    readonly requiredVariablesHeading: string;
+    readonly requiredVariablesHint: string;
+  };
 }

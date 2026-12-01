@@ -103,4 +103,30 @@ export const enDictionary: Dictionary = {
     footerNote:
       '7 Dimensions Medical Centre — Arjan & Jumeirah, Dubai. Full public experience coming in subsequent milestones.',
   },
+  cms: {
+    sampleDataBadge: 'Sample data',
+    sampleDataTitle: 'Showing sample clinic data',
+    sampleDataDescription:
+      'Sanity CMS is not configured in this environment yet. Displaying verified sample clinic records until live credentials are added.',
+    branchesEmptyBadge: 'No clinics published',
+    branchesEmptyTitle: 'No clinic branches published yet',
+    branchesEmptyDescription:
+      'Clinic details for Arjan and Jumeirah will appear here once published in the Content Studio.',
+    branchesErrorBadge: 'Content unavailable',
+    branchesErrorTitle: 'Unable to load clinic branches',
+    branchesErrorDescription:
+      'We could not retrieve live clinic information right now. Please refresh shortly or contact reception directly.',
+  },
+  studio: {
+    metadataTitle: '7DMC Content Studio',
+    metadataDescription:
+      'Authorized editorial workspace for 7 Dimensions Medical Centre.',
+    unconfiguredBadge: 'Setup required',
+    unconfiguredTitle: 'Content Studio is not configured yet',
+    unconfiguredDescription:
+      'Set the public Sanity project identifiers to launch the embedded Content Studio.',
+    requiredVariablesHeading: 'Required public environment variables',
+    requiredVariablesHint:
+      'Add these public identifiers to .env.local for local development or to your deployment settings, then restart the server.',
+  },
 } as const;
