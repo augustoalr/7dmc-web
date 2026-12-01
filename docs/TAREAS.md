@@ -114,7 +114,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] Tests de lógica de vigencia de ofertas y `pnpm verify` en verde.
 - **Depende de:** `T-04`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-09 — Blog completo (listado con buscador/filtros y página de artículo)
 - **Historia de usuario:** Como paciente quiero buscar y leer artículos médicos fiables desde el móvil sin imágenes rotas ni etiquetas amontonadas.
