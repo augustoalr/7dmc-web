@@ -1,18 +1,18 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-01 09:30 GST por Arranque (Arquitecto)
+Última actualización: 2026-12-01 09:47 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna (Fase C de documentación completada; pendiente Fase D de pasos manuales).
-- Bloqueado por el humano: Crear repositorio en GitHub, subir archivos iniciales, activar protección de `main` y crear cuentas gratuitas (Sanity, Vercel, Resend).
-- Próxima tarea propuesta: `T-01 — Inicialización Next.js, tokens de diseño, i18n base y script verify`
+- En curso: `T-01 — Inicialización Next.js, tokens de diseño, i18n base y script verify` (conversación `"T-01 base"`, rama `t-01-nextjs-base`).
+- Bloqueado por el humano: Ninguno ahora mismo (las cuentas gratuitas de Sanity, Vercel y Resend se pedirán justo al iniciar `T-02`, `T-03` y `T-11`).
+- Próxima tarea propuesta: `T-02 — Configuración de Sanity CMS (/studio), esquemas autoadministrables y wrapper src/lib/cms/` (`[DELICADA]`, tras fusionar `T-01`).
 
 ## Tabla de tareas
 
 | Tarea | Conversación | Rama | Worktree | PR | Estado | Inicio | Merge | Rondas | Errores atrapados | Nota |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-01 Base Next.js + diseño + verify | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Primera tarea tras Fase D |
+| T-01 Base Next.js + diseño + verify | T-01 base | t-01-nextjs-base | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 0 | Primera tarea tras Fase D |
 | T-02 Sanity CMS `/studio` y esquemas | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Depende de T-01 |
 | T-03 `docs/DEPLOY.md` + deploy Vercel | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Depende de T-02 |
 | T-04 Layout global y Home | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-02 |
@@ -29,7 +29,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
 
 ## Pendiente del humano
-- [ ] Completar pasos manuales de Fase D (crear repositorio GitHub, subir base, proteger `main` y crear cuentas gratuitas en Vercel, Sanity y Resend).
+- [x] Fase D en GitHub completada (repositorio `augustoalr/7dmc-web`, CI `verify` y protección de `main` verificados).
+- [ ] Crear cuentas gratuitas externas cuando toque cada tarea: Sanity (`T-02`), Vercel (`T-03`), Resend (`T-11`).
 
 ## Problemas abiertos conocidos
 - Ninguno todavía (repositorio recién inicializado).
