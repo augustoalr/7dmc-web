@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-01 23:39 GST por Manager
+Última actualización: 2026-12-02 00:07 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-08 — Ofertas, Paquetes promocionales administrables y página Careers` (conversación `"T-08 ofertas"`, rama `t-08-offers-careers`, estilo *Quiet Luxury Editorial*).
-- Bloqueado por el humano: Ninguno (`T-07` fusionada en `c1a9d68`, desplegada en Vercel con los 16 especialistas reales).
-- Próxima tarea propuesta: Revisión de PR de `T-08` y luego `T-09` (Blog — listado con buscador/filtros y página de artículo).
+- En curso: `T-09 — Blog completo (listado con buscador/filtros y página de artículo)` (conversación `"T-09 blog"`, rama `t-09-blog-editorial`, estilo *Quiet Luxury Editorial*).
+- Bloqueado por el humano: Ninguno (`T-08` fusionada en `f35631c`, desplegada en Vercel con `/offers` y `/careers`).
+- Próxima tarea propuesta: Revisión de PR de `T-09` y luego `T-10` `[DELICADA]` (Migración de artículos reales del blog actual + redirecciones SEO `301`, con validación previa y posterior del Revisor).
 
 ## Tabla de tareas
 
@@ -20,8 +20,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-05 Sedes (Arjan/Jumeirah) y Aseguradoras | T-05 sedes | t-05-locations-insurance | — (en serie) | #18 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`6acea75`) | 1 | 0 | CI + Vercel verdes al 1.er intento (96 tests) |
 | T-06 Directorio de 17 Servicios + 3 completos | T-06 servicios | t-06-services-directory | — (en serie) | #20 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`56c0712`) | 1 | 0 | CI + Vercel verdes al 1.er intento (107 tests) |
 | T-07 Equipo Médico (directorio y perfiles) | T-07 doctores | t-07-doctors-directory | — (en serie) | #22 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`c1a9d68`) | 1 | 0 | CI + Vercel verdes al 1.er intento (115 tests, 16 reales) |
-| T-08 Ofertas, Paquetes y `Careers` | T-08 ofertas | t-08-offers-careers | — (en serie) | — | 🛠️ En curso | 2026-12-01 | — | 0 | 0 | `/offers` + bloque Home + `/careers` Opción 1 (*Quiet Luxury*) |
-| T-09 Blog (listado, filtros y artículo) | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-04 |
+| T-08 Ofertas, Paquetes y `Careers` | T-08 ofertas | t-08-offers-careers | — (en serie) | #24 | ✅ Fusionada | 2026-12-01 | 2026-12-02 (`f35631c`) | 1 | 0 | CI + Vercel verdes al 1.er intento (128 tests, `/offers` + `/careers`) |
+| T-09 Blog (listado, filtros y artículo) | T-09 blog | t-09-blog-editorial | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 0 | `/blog` y `/blog/[slug]` con buscador, filtros, paginación y JSON-LD `Article` |
 | T-10 Migración de artículos + 301 SEO | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Depende de T-09 |
 | T-11 Flujo inteligente de citas + WhatsApp | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Depende de T-04 |
 | T-12 QA rendimiento/SEO + `v0.1.0` demo | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-05..T-11 |
@@ -44,4 +44,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 2
-- CI verde al primer intento: 8 / 8 · Lecciones anotadas: 9
+- CI verde al primer intento: 9 / 9 · Lecciones anotadas: 10
