@@ -103,13 +103,14 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
 - **Marca:** —
 - **Estado:** ⏳
 
-## T-08 — Ofertas y Paquetes promocionales administrables
-- **Historia de usuario:** Como equipo de marketing de 7DMC quiero publicar y desactivar promociones temporales desde `/studio` para impulsar campañas sin depender de un programador.
-- **Objetivo:** Crear `/offers` y un bloque opcional en Home que muestren únicamente las ofertas activas y vigentes (filtrando por `active === true` y fecha no caducada), con etiqueta de sede y CTA directo a cita/WhatsApp.
+## T-08 — Ofertas, Paquetes promocionales administrables y página `Careers`
+- **Historia de usuario:** Como equipo de marketing y RRHH de 7DMC quiero publicar y desactivar promociones temporales desde `/studio` y ofrecer una página sobria de `Careers` para recibir CVs por correo sin depender de un programador.
+- **Objetivo:** Crear `/offers` y un bloque opcional en Home que muestren únicamente las ofertas activas y vigentes (filtrando por `active === true` y fecha no caducada), con etiqueta de sede y CTA directo a cita/WhatsApp; y añadir la página editorial `/careers` (decisión de producto Opción 1 aprobada por Augusto: presentación del entorno clínico y botón de envío de CV por correo al buzón de RRHH, sin carga de archivos en servidor).
 - **Criterios de aceptación:**
   - [ ] Si no hay ofertas activas, la sección se oculta en Home y muestra un estado vacío elegante en `/offers` (sin tarjetas rotas).
   - [ ] Las ofertas caducadas dejan de mostrarse automáticamente.
   - [ ] CTA pre-rellena la oferta seleccionada en el flujo de cita/WhatsApp.
+  - [ ] Página `/careers` creada con estilo *Quiet Luxury Editorial*, enlace `mailto:` limpio para envío de CV y enlace desde Footer (con redirección `301` de `/careers/` prevista en `T-10`).
   - [ ] Tests de lógica de vigencia de ofertas y `pnpm verify` en verde.
 - **Depende de:** `T-04`
 - **Marca:** —
