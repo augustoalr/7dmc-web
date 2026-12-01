@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { DoctorCard } from '@/components/doctors/DoctorCard';
 import {
   computeHotspotObjectPosition,
   formatBranchNames,
   formatPrimaryHours,
-  getDoctorInitials,
   hasSampleSource,
 } from '@/components/home/home.helpers';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
@@ -449,59 +449,15 @@ export default async function ServiceDetailPage({
             />
           ) : (
             <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedDoctors.map((doctor) => {
-                const photoUrl = doctor.photo?.url ?? null;
-                const initials = getDoctorInitials(doctor.name);
-
-                return (
-                  <article
-                    key={doctor.id}
-                    className="group flex min-w-0 flex-col gap-4"
-                  >
-                    <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-border-subtle bg-surface-primary">
-                      {photoUrl ? (
-                        <Image
-                          src={photoUrl}
-                          alt={
-                            doctor.photo?.alt ||
-                            `${home.doctors.portraitAltPrefix} ${doctor.name}`
-                          }
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                          style={{
-                            objectPosition: computeHotspotObjectPosition(
-                              doctor.photo?.hotspot,
-                              '50% 10%',
-                            ),
-                          }}
-                        />
-                      ) : (
-                        <div
-                          aria-hidden="true"
-                          className="flex h-full w-full items-center justify-center bg-surface-warm font-serif text-4xl font-normal tracking-tight text-ink-primary"
-                        >
-                          {initials}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <h3 className="text-overflow-safe font-serif text-2xl font-normal leading-snug text-ink-primary">
-                        {doctor.name}
-                      </h3>
-                      <p className="text-overflow-safe text-xs font-normal tracking-[0.14em] text-ink-muted uppercase">
-                        {doctor.role}
-                      </p>
-                      {doctor.languages.length > 0 ? (
-                        <p className="text-overflow-safe pt-0.5 text-xs font-light text-ink-secondary">
-                          {doctor.languages.join(' · ')}
-                        </p>
-                      ) : null}
-                    </div>
-                  </article>
-                );
-              })}
+              {relatedDoctors.map((doctor) => (
+                <DoctorCard
+                  key={doctor.id}
+                  doctor={doctor}
+                  portraitAltPrefix={home.doctors.portraitAltPrefix}
+                  showLanguages
+                  viewProfileLabel={copy.doctorsPage.detail.viewProfileCta}
+                />
+              ))}
             </div>
           )}
         </div>

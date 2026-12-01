@@ -36,7 +36,7 @@ describe('local public/images assets integrity', () => {
   const publicDir = resolve(process.cwd(), 'public');
 
   it('verifies every registered local image asset exists on disk and is non-empty', () => {
-    expect(ALL_LOCAL_IMAGE_ASSETS.length).toBe(14);
+    expect(ALL_LOCAL_IMAGE_ASSETS.length).toBe(24);
 
     for (const assetPath of ALL_LOCAL_IMAGE_ASSETS) {
       expect(assetPath.startsWith('/images/')).toBe(true);
@@ -82,7 +82,7 @@ describe('local public/images assets integrity', () => {
       ).toBe(true);
     }
 
-    expect(doctors).toHaveLength(6);
+    expect(doctors).toHaveLength(16);
     for (const doctor of doctors) {
       expect(doctor.photo?.url).toBeTruthy();
       expect(doctor.photo?.alt.trim().length).toBeGreaterThan(10);

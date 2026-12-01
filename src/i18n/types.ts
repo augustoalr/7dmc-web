@@ -177,6 +177,8 @@ export interface Dictionary {
       readonly languagesLabel: string;
       readonly allBranchesLabel: string;
       readonly portraitAltPrefix: string;
+      readonly meetAllCta: string;
+      readonly meetAllTemplate: string;
       readonly errorBadge: string;
       readonly errorTitle: string;
       readonly errorDescription: string;
@@ -289,6 +291,7 @@ export interface Dictionary {
       readonly doctorsEyebrow: string;
       readonly doctorsHeadingTemplate: string;
       readonly doctorsIntro: string;
+      readonly doctorsViewAllTemplate: string;
       readonly doctorsEmptyBadge: string;
       readonly doctorsEmptyTitle: string;
       readonly doctorsEmptyDescription: string;
@@ -439,6 +442,67 @@ export interface Dictionary {
       readonly serviceErrorBadge: string;
       readonly serviceErrorTitle: string;
       readonly serviceErrorDescription: string;
+    };
+  };
+  readonly doctorsPage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+      readonly detailTitleTemplate: string;
+      readonly detailDescriptionFallbackTemplate: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbDoctors: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly index: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly directoryEyebrow: string;
+      readonly directoryHeading: string;
+      readonly branchFilterLabel: string;
+      readonly allBranchesLabel: string;
+      readonly specialtyFilterLabel: string;
+      readonly allSpecialtiesLabel: string;
+      readonly searchLabel: string;
+      readonly searchPlaceholder: string;
+      readonly clearSearchCta: string;
+      readonly countTemplate: string;
+      readonly viewProfileCta: string;
+      readonly availableAtFallback: string;
+      readonly noMatchesBadge: string;
+      readonly noMatchesTitle: string;
+      readonly noMatchesDescription: string;
+      readonly resetFiltersCta: string;
+      readonly errorBadge: string;
+      readonly errorTitle: string;
+      readonly errorDescription: string;
+      readonly emptyBadge: string;
+      readonly emptyTitle: string;
+      readonly emptyDescription: string;
+    };
+    readonly detail: {
+      readonly specialtiesLabel: string;
+      readonly branchesLabel: string;
+      readonly languagesLabel: string;
+      readonly biographyEyebrow: string;
+      readonly biographyFallback: string;
+      readonly bookingEyebrow: string;
+      readonly bookingHeadingTemplate: string;
+      readonly bookingDescription: string;
+      readonly selectBranchLabel: string;
+      readonly selectBranchAriaLabel: string;
+      readonly bookWithDoctorTemplate: string;
+      readonly whatsappCta: string;
+      readonly whatsappUnavailable: string;
+      readonly whatsappMessageTemplate: string;
+      readonly colleaguesEyebrow: string;
+      readonly colleaguesHeading: string;
+      readonly viewProfileCta: string;
+      readonly allDoctorsCta: string;
+      readonly doctorErrorBadge: string;
+      readonly doctorErrorTitle: string;
+      readonly doctorErrorDescription: string;
     };
   };
   readonly homePreview: {

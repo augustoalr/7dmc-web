@@ -19,6 +19,16 @@ export const DOCTOR_PORTRAIT_ASSETS = {
   mohamedKoutah: '/images/doctors/dr-mohamed-koutah.webp',
   samKotkat: '/images/doctors/dr-sam-kotkat.webp',
   juliana: '/images/doctors/dr-juliana.webp',
+  jamilAhmad: '/images/doctors/dr-jamil-ahmad.webp',
+  aspasiaMichalopoulou: '/images/doctors/dr-aspasia-michalopoulou.webp',
+  nycoleEcheverryAlvis: '/images/doctors/dr-nycole-echeverry-alvis.webp',
+  naseebKhudair: '/images/doctors/dr-naseeb-khudair.webp',
+  salma: '/images/doctors/dr-salma.webp',
+  mayaMarouf: '/images/doctors/dr-maya-marouf.webp',
+  greceElAsmar: '/images/doctors/grece-el-asmar.webp',
+  janice: '/images/doctors/dr-janice.webp',
+  sumaya: '/images/doctors/dr-sumaya.webp',
+  maysaNofal: '/images/doctors/ms-maysa-nofal.webp',
 } as const;
 
 export const ALL_LOCAL_IMAGE_ASSETS: readonly string[] = [

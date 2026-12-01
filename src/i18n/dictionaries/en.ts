@@ -198,6 +198,8 @@ export const enDictionary: Dictionary = {
       languagesLabel: 'Languages',
       allBranchesLabel: 'Arjan & Jumeirah',
       portraitAltPrefix: 'Clinical portrait of',
+      meetAllCta: 'Meet all specialists',
+      meetAllTemplate: 'Meet all {count} specialists',
       errorBadge: 'Unavailable',
       errorTitle: 'Unable to load medical team',
       errorDescription:
@@ -353,6 +355,7 @@ export const enDictionary: Dictionary = {
       doctorsHeadingTemplate: 'Specialists at {branch}',
       doctorsIntro:
         'DHA & MOH licensed clinicians consulting at this Dubai location.',
+      doctorsViewAllTemplate: 'View all specialists in {branch}',
       doctorsEmptyBadge: 'Updating',
       doctorsEmptyTitle: 'Specialist roster updating',
       doctorsEmptyDescription:
@@ -536,6 +539,79 @@ export const enDictionary: Dictionary = {
       serviceErrorTitle: 'Unable to load this specialty',
       serviceErrorDescription:
         'We could not retrieve details for this clinical specialty right now. Please return to the full directory or try again shortly.',
+    },
+  },
+  doctorsPage: {
+    metadata: {
+      title: 'Medical Team & Specialists in Dubai | 7 Dimensions Medical Centre',
+      description:
+        'Meet the DHA & MOH licensed physicians, dentists, dermatologists, and clinical therapists at 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai. Filter by clinic or specialty and book directly.',
+      detailTitleTemplate:
+        '{doctor} — {role} | 7 Dimensions Medical Centre Dubai',
+      detailDescriptionFallbackTemplate:
+        'Book a consultation with {doctor}, {role} at 7 Dimensions Medical Centre in Dubai.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbDoctors: 'Doctors',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    index: {
+      eyebrow: 'Medical Team · Dubai',
+      heading: 'Leading Specialists',
+      intro:
+        'DHA & MOH licensed physicians, dentists, dermatologists, and clinical therapists across Arjan and Jumeirah — dedicated to calm, unhurried care.',
+      directoryEyebrow: '01 — Specialist Directory',
+      directoryHeading: 'Browse by Clinic or Specialty',
+      branchFilterLabel: 'Clinic Branch',
+      allBranchesLabel: 'All Branches',
+      specialtyFilterLabel: 'Specialty',
+      allSpecialtiesLabel: 'All Specialties',
+      searchLabel: 'Search specialist, specialty, or language',
+      searchPlaceholder:
+        'Search by name, specialty, or language (e.g. Dr. Jamil, Dental, Arabic)',
+      clearSearchCta: 'Clear search',
+      countTemplate: 'Showing {count} of {total} specialists',
+      viewProfileCta: 'View profile',
+      availableAtFallback: 'Arjan & Jumeirah',
+      noMatchesBadge: 'No matches',
+      noMatchesTitle: 'No specialists match your current filters',
+      noMatchesDescription:
+        'Adjust your clinic branch, specialty, or search term to explore all medical specialists at 7 Dimensions Medical Centre.',
+      resetFiltersCta: 'Reset filters',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load medical team directory',
+      errorDescription:
+        'Our specialist directory is temporarily unavailable. Please refresh the page or message reception directly.',
+      emptyBadge: 'Updating',
+      emptyTitle: 'Specialist directory updating',
+      emptyDescription:
+        'Published doctor profiles for Arjan and Jumeirah will appear here shortly.',
+    },
+    detail: {
+      specialtiesLabel: 'Specialties',
+      branchesLabel: 'Consulting Clinics',
+      languagesLabel: 'Languages Spoken',
+      biographyEyebrow: 'Clinical Profile',
+      biographyFallback:
+        'DHA-licensed specialist dedicated to attentive, evidence-based patient care at 7 Dimensions Medical Centre in Dubai.',
+      bookingEyebrow: 'Direct Consultation',
+      bookingHeadingTemplate: 'Book with {doctor}',
+      bookingDescription:
+        'Select your preferred Dubai clinic to request an appointment with this specialist or open a pre-filled WhatsApp message directly with reception.',
+      selectBranchLabel: 'Preferred clinic',
+      selectBranchAriaLabel: 'Select clinic branch for this specialist',
+      bookWithDoctorTemplate: 'Book with {doctor}',
+      whatsappCta: 'WhatsApp',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      whatsappMessageTemplate:
+        'Hello 7DMC, I would like to book an appointment with {doctor} at the {branch} branch.',
+      colleaguesEyebrow: 'Related Specialists',
+      colleaguesHeading: 'Colleagues in Related Specialties',
+      viewProfileCta: 'View profile',
+      allDoctorsCta: 'Meet all specialists',
+      doctorErrorBadge: 'Unavailable',
+      doctorErrorTitle: 'Unable to load specialist profile',
+      doctorErrorDescription:
+        'We could not retrieve this doctor profile right now. Please return to the medical team directory or try again shortly.',
     },
   },
   homePreview: {

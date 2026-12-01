@@ -1,16 +1,18 @@
-import Image from 'next/image';
-import {
-  computeHotspotObjectPosition,
-  getDoctorInitials,
-} from '@/components/home/home.helpers';
+import Link from 'next/link';
+import { DoctorCard } from '@/components/doctors/DoctorCard';
+import { ArrowRightIcon } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
 import type { Doctor } from '@/lib/cms';
+import { getDoctorsByBranchHref } from '@/lib/navigation';
 import { formatCopyTemplate } from './locations.helpers';
+
+const MAX_VISIBLE_BRANCH_DOCTORS = 6;
 
 export interface BranchDoctorsSectionProps {
   readonly branchName: string;
+  readonly branchSlug: string;
   readonly doctors: readonly Doctor[];
   readonly hasError: boolean;
   readonly copy: Dictionary['locations']['detail'];
@@ -20,6 +22,7 @@ export interface BranchDoctorsSectionProps {
 
 export function BranchDoctorsSection({
   branchName,
+  branchSlug,
   doctors,
   hasError,
   copy,
@@ -29,6 +32,10 @@ export function BranchDoctorsSection({
   const heading = formatCopyTemplate(copy.doctorsHeadingTemplate, {
     branch: branchName,
   });
+  const viewAllBranchLabel = formatCopyTemplate(copy.doctorsViewAllTemplate, {
+    branch: branchName,
+  });
+  const visibleDoctors = doctors.slice(0, MAX_VISIBLE_BRANCH_DOCTORS);
 
   return (
     <section
@@ -53,7 +60,7 @@ export function BranchDoctorsSection({
             fallbackTitle={statesCopy.fallbackTitle}
             fallbackDescription={statesCopy.fallbackDescription}
           />
-        ) : doctors.length === 0 ? (
+        ) : visibleDoctors.length === 0 ? (
           <StatePanel
             variant="empty"
             headingAs="h3"
@@ -64,61 +71,28 @@ export function BranchDoctorsSection({
             fallbackDescription={statesCopy.fallbackDescription}
           />
         ) : (
-          <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {doctors.map((doctor) => {
-              const photoUrl = doctor.photo?.url ?? null;
-              const initials = getDoctorInitials(doctor.name);
-
-              return (
-                <article
+          <>
+            <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {visibleDoctors.map((doctor) => (
+                <DoctorCard
                   key={doctor.id}
-                  className="group flex min-w-0 flex-col gap-4"
-                >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden border-b border-border-subtle bg-surface-primary">
-                    {photoUrl ? (
-                      <Image
-                        src={photoUrl}
-                        alt={
-                          doctor.photo?.alt ||
-                          `${doctorsCopy.portraitAltPrefix} ${doctor.name}`
-                        }
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                        style={{
-                          objectPosition: computeHotspotObjectPosition(
-                            doctor.photo?.hotspot,
-                            '50% 10%',
-                          ),
-                        }}
-                      />
-                    ) : (
-                      <div
-                        aria-hidden="true"
-                        className="flex h-full w-full items-center justify-center bg-surface-warm font-serif text-4xl font-normal tracking-tight text-ink-primary"
-                      >
-                        {initials}
-                      </div>
-                    )}
-                  </div>
+                  doctor={doctor}
+                  portraitAltPrefix={doctorsCopy.portraitAltPrefix}
+                  showLanguages
+                />
+              ))}
+            </div>
 
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <h3 className="text-overflow-safe font-serif text-2xl font-normal leading-snug text-ink-primary">
-                      {doctor.name}
-                    </h3>
-                    <p className="text-overflow-safe text-xs font-normal tracking-[0.14em] text-ink-muted uppercase">
-                      {doctor.role}
-                    </p>
-                    {doctor.languages.length > 0 ? (
-                      <p className="text-overflow-safe pt-0.5 text-xs font-light text-ink-secondary">
-                        {doctor.languages.join(' · ')}
-                      </p>
-                    ) : null}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+            <div className="border-t border-border-subtle pt-8">
+              <Link
+                href={getDoctorsByBranchHref(branchSlug)}
+                className="group inline-flex min-h-11 items-center gap-2.5 text-xs font-medium tracking-[0.18em] text-ink-primary uppercase transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              >
+                <span>{viewAllBranchLabel}</span>
+                <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </>
         )}
       </div>
     </section>
