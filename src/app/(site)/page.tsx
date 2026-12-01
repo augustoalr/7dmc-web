@@ -7,7 +7,6 @@ import { LocationsSection } from '@/components/home/LocationsSection';
 import { OffersSection } from '@/components/home/OffersSection';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { ServicesSection } from '@/components/home/ServicesSection';
-import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
 import {
   getActiveOffers,
@@ -97,16 +96,6 @@ export default async function HomePage() {
         whatsappFallbacks={whatsappFallbacks}
       />
 
-      <LocationsSection
-        branches={branches}
-        hasError={hasBranchesError}
-        officialName={officialName}
-        whatsappMessageTemplate={home.hero.whatsappMessageTemplate}
-        copy={home.locations}
-        statesCopy={states}
-        whatsappFallbacks={whatsappFallbacks}
-      />
-
       <ServicesSection
         services={services}
         hasError={hasServicesError}
@@ -128,17 +117,23 @@ export default async function HomePage() {
         statesCopy={states}
       />
 
+      <LocationsSection
+        branches={branches}
+        hasError={hasBranchesError}
+        officialName={officialName}
+        whatsappMessageTemplate={home.hero.whatsappMessageTemplate}
+        copy={home.locations}
+        statesCopy={states}
+        whatsappFallbacks={whatsappFallbacks}
+      />
+
       <InsuranceSection
         partners={insurancePartners}
         hasError={hasInsuranceError}
         tabbyUrl={settings?.tabbyUrl ?? null}
+        isSampleMode={isSampleMode}
         copy={home.insurance}
         statesCopy={states}
-      />
-
-      <TestimonialsSection
-        isSampleMode={isSampleMode}
-        copy={home.testimonials}
       />
 
       <FinalCtaSection

@@ -8,37 +8,37 @@ export const SEMANTIC_COLOR_TOKENS = {
   surfaceSecondary: {
     cssVar: '--dmc-surface-secondary',
     tailwindToken: '--color-surface-secondary',
-    value: '#F7F8FA',
+    value: '#F8F8F8',
     group: 'surface',
   },
   surfaceMuted: {
     cssVar: '--dmc-surface-muted',
     tailwindToken: '--color-surface-muted',
-    value: '#EEF1F5',
+    value: '#F0EEEB',
     group: 'surface',
   },
   surfaceWarm: {
     cssVar: '--dmc-surface-warm',
     tailwindToken: '--color-surface-warm',
-    value: '#FAF8F5',
+    value: '#F5F2EC',
     group: 'surface',
   },
   inkPrimary: {
     cssVar: '--dmc-ink-primary',
     tailwindToken: '--color-ink-primary',
-    value: '#141923',
+    value: '#2A2A2A',
     group: 'ink',
   },
   inkSecondary: {
     cssVar: '--dmc-ink-secondary',
     tailwindToken: '--color-ink-secondary',
-    value: '#3B4559',
+    value: '#4D4D4D',
     group: 'ink',
   },
   inkMuted: {
     cssVar: '--dmc-ink-muted',
     tailwindToken: '--color-ink-muted',
-    value: '#556073',
+    value: '#595959',
     group: 'ink',
   },
   inkInverse: {
@@ -50,43 +50,43 @@ export const SEMANTIC_COLOR_TOKENS = {
   inkInverseMuted: {
     cssVar: '--dmc-ink-inverse-muted',
     tailwindToken: '--color-ink-inverse-muted',
-    value: '#CBD5E1',
+    value: '#D4CFC7',
     group: 'ink',
   },
   brandPrimary: {
     cssVar: '--dmc-brand-primary',
     tailwindToken: '--color-brand-primary',
-    value: '#102A43',
+    value: '#2A2A2A',
     group: 'brand',
   },
   brandSurface: {
     cssVar: '--dmc-brand-surface',
     tailwindToken: '--color-brand-surface',
-    value: '#0B1F33',
+    value: '#1A1A1A',
     group: 'brand',
   },
   brandAccent: {
     cssVar: '--dmc-brand-accent',
     tailwindToken: '--color-brand-accent',
-    value: '#244F75',
+    value: '#6E5B45',
     group: 'brand',
   },
   borderSubtle: {
     cssVar: '--dmc-border-subtle',
     tailwindToken: '--color-border-subtle',
-    value: '#DCE2EA',
+    value: '#E7E3DC',
     group: 'border',
   },
   borderStrong: {
     cssVar: '--dmc-border-strong',
     tailwindToken: '--color-border-strong',
-    value: '#B8C2D1',
+    value: '#CBC4B8',
     group: 'border',
   },
   borderInverse: {
     cssVar: '--dmc-border-inverse',
     tailwindToken: '--color-border-inverse',
-    value: '#2B4662',
+    value: '#3E3B37',
     group: 'border',
   },
   statusSuccess: {
@@ -218,17 +218,17 @@ export const SEMANTIC_SHADOW_TOKENS = {
   subtle: {
     cssVar: '--dmc-shadow-subtle',
     tailwindToken: '--shadow-subtle',
-    value: '0 1px 2px 0 rgb(16 42 67 / 0.05)',
+    value: '0 1px 2px 0 rgb(42 42 42 / 0.05)',
   },
   card: {
     cssVar: '--dmc-shadow-card',
     tailwindToken: '--shadow-card',
-    value: '0 8px 24px -12px rgb(16 42 67 / 0.12)',
+    value: '0 8px 24px -12px rgb(42 42 42 / 0.10)',
   },
   elevated: {
     cssVar: '--dmc-shadow-elevated',
     tailwindToken: '--shadow-elevated',
-    value: '0 16px 36px -16px rgb(16 42 67 / 0.18)',
+    value: '0 16px 36px -16px rgb(42 42 42 / 0.16)',
   },
 } as const;
 

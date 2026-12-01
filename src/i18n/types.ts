@@ -102,6 +102,7 @@ export interface Dictionary {
       readonly eyebrow: string;
       readonly headline: string;
       readonly subheadline: string;
+      readonly imageAlt: string;
       readonly trustSignals: readonly string[];
       readonly branchSelectorLabel: string;
       readonly branchSelectorAriaLabel: string;
@@ -113,6 +114,11 @@ export interface Dictionary {
       readonly whatsappCta: string;
       readonly whatsappUnavailable: string;
       readonly whatsappMessageTemplate: string;
+      readonly playFilmCta: string;
+      readonly filmModalTitle: string;
+      readonly filmModalCloseLabel: string;
+      readonly filmIframeTitle: string;
+      readonly filmUnavailable: string;
       readonly hoursFallback: string;
       readonly phoneFallback: string;
       readonly branchEmptyTitle: string;
@@ -190,10 +196,15 @@ export interface Dictionary {
       readonly heading: string;
       readonly intro: string;
       readonly partnerCoverageFallback: string;
+      readonly partnersStripAlt: string;
       readonly tabbyBadge: string;
+      readonly tabbyLogoAlt: string;
       readonly tabbyTitle: string;
       readonly tabbyDescription: string;
       readonly tabbyCta: string;
+      readonly trustQuote: string;
+      readonly trustQuoteAuthor: string;
+      readonly trustQuoteIllustrative: string;
       readonly errorBadge: string;
       readonly errorTitle: string;
       readonly errorDescription: string;
@@ -217,6 +228,7 @@ export interface Dictionary {
       readonly heading: string;
       readonly description: string;
       readonly selectBranchLabel: string;
+      readonly bookCta: string;
       readonly callCta: string;
       readonly whatsappCta: string;
       readonly whatsappUnavailable: string;
