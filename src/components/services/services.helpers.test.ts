@@ -351,18 +351,18 @@ describe('service navigation, booking intent, and contextual WhatsApp links', ()
     expect(getServicesByBranchHref('   ')).toBe('/services');
   });
 
-  it('builds non-404 booking intent hrefs with query parameters', () => {
-    expect(buildBookingIntentHref()).toBe('/#book-cta');
+  it('builds /book booking intent hrefs with query parameters', () => {
+    expect(buildBookingIntentHref()).toBe('/book');
     expect(
       buildBookingIntentHref({ service: 'dental-care', branch: 'jumeirah' }),
-    ).toBe('/?service=dental-care&branch=jumeirah#book-cta');
+    ).toBe('/book?service=dental-care&branch=jumeirah');
     expect(
       buildBookingIntentHref({
         service: '  orthopedic-clinic ',
         doctor: 'dr-mohamed-koutah',
         offer: '',
       }),
-    ).toBe('/?service=orthopedic-clinic&doctor=dr-mohamed-koutah#book-cta');
+    ).toBe('/book?service=orthopedic-clinic&doctor=dr-mohamed-koutah');
   });
 
   it('builds a contextual WhatsApp URL mentioning both specialty and branch', () => {

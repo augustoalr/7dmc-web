@@ -49,11 +49,10 @@ const LEGACY_ROOT_PAGE_REDIRECTS: readonly LegacyRedirectRule[] = [
     destination: '/locations',
     permanent: true,
   },
-  // Temporary 307 redirect until T-11 creates `/book`; switch destination to `/book` and `permanent: true` in T-11.
   {
     source: '/enquire-now',
-    destination: '/#book-cta',
-    permanent: false,
+    destination: '/book',
+    permanent: true,
   },
 ] as const;
 

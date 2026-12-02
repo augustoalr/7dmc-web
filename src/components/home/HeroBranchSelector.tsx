@@ -12,7 +12,7 @@ import {
   resolveBranchWhatsAppPhone,
   type WhatsAppEnvFallbacks,
 } from '@/lib/contact/links';
-import { SITE_ROUTES } from '@/lib/navigation';
+import { buildBookingIntentHref } from '@/lib/navigation';
 import { ClinicFilmModal } from './ClinicFilmModal';
 import { formatPrimaryHours, resolveActiveBranch } from './home.helpers';
 
@@ -145,7 +145,7 @@ export function HeroBranchSelector({
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
-            href={SITE_ROUTES.book}
+            href={buildBookingIntentHref({ branch: activeBranch.slug })}
             className="inline-flex min-h-12 items-center justify-center rounded-pill bg-brand-primary px-7 py-3 text-sm font-medium tracking-wide text-ink-inverse shadow-subtle transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
           >
             {copy.bookCta}

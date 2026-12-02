@@ -207,7 +207,7 @@ function sanitizeMailBodyValue(value: string | undefined): string {
     .trim();
 }
 
-function isValidStrictEmail(candidate: string): boolean {
+export function isValidStrictEmail(candidate: string): boolean {
   if (!candidate || candidate.length > MAX_EMAIL_LENGTH) {
     return false;
   }

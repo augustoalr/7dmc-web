@@ -6,7 +6,7 @@ import {
   resolveBranchWhatsAppPhone,
   type WhatsAppEnvFallbacks,
 } from '@/lib/contact/links';
-import { SITE_ROUTES } from '@/lib/navigation';
+import { buildBookingIntentHref, SITE_ROUTES } from '@/lib/navigation';
 import { resolveActiveBranch } from './home.helpers';
 
 export interface FinalCtaSectionProps {
@@ -55,7 +55,11 @@ export function FinalCtaSection({
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
-            href={SITE_ROUTES.locations}
+            href={
+              branches.length === 1 && defaultBranch
+                ? buildBookingIntentHref({ branch: defaultBranch.slug })
+                : SITE_ROUTES.book
+            }
             className="inline-flex min-h-12 items-center justify-center rounded-pill bg-surface-primary px-8 py-3 text-xs font-medium tracking-[0.16em] text-brand-primary uppercase transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-inverse"
           >
             {copy.bookCta}

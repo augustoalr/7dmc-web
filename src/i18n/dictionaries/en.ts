@@ -923,4 +923,148 @@ export const enDictionary: Dictionary = {
     requiredVariablesHint:
       'Add these public identifiers to .env.local for local development or to your deployment settings, then restart the server.',
   },
+  bookingPage: {
+    metadata: {
+      title: 'Book an Appointment in Dubai | 7 Dimensions Medical Centre',
+      description:
+        'Request an appointment at 7 Dimensions Medical Centre in Arjan or Jumeirah, Dubai. Select your clinic, specialty or specialist, and preferred consultation window, or continue directly on WhatsApp.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbBook: 'Book Appointment',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    eyebrow: 'Private Consultations · Dubai',
+    heading: 'Request an Appointment',
+    intro:
+      'Choose your Dubai clinic, specialty or specialist, and preferred time window. Our reception team confirms every request personally by phone or WhatsApp.',
+    errorBadge: 'Unavailable',
+    errorTitle: 'Unable to load booking directory',
+    errorDescription:
+      'We could not retrieve live clinic schedules right now. Please contact our Arjan or Jumeirah reception directly.',
+    emptyBadge: 'Updating',
+    emptyTitle: 'Clinic booking details updating',
+    emptyDescription:
+      'Active clinic branches will appear here once published. Visit our locations page for direct reception numbers.',
+    fallbackLocationsCta: 'View Dubai clinics',
+    steps: {
+      navAriaLabel: 'Appointment request steps',
+      branchNumber: '01',
+      branchLabel: 'Branch',
+      careNumber: '02',
+      careLabel: 'Care & Specialist',
+      scheduleNumber: '03',
+      scheduleLabel: 'Schedule & Contact',
+    },
+    step1: {
+      eyebrow: 'Step 01 — Clinic Location',
+      heading: 'Select your Dubai branch',
+      intro:
+        'Both clinics offer punctual appointments, direct insurance billing, and dedicated WhatsApp reception.',
+      hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
+      selectedLabel: 'Selected clinic',
+      selectLabel: 'Select clinic',
+      continueCta: 'Continue to Care & Specialist',
+    },
+    step2: {
+      eyebrow: 'Step 02 — Clinical Focus',
+      heading: 'Choose a specialty or specialist',
+      intro:
+        'Select a clinical specialty, choose a specific doctor consulting at this clinic, or keep your selected package.',
+      offerBannerLabel: 'Selected clinical offer',
+      clearOfferCta: 'Remove offer',
+      specialtyLabel: 'Clinical Specialty',
+      specialtyPlaceholder: 'Choose a specialty (or pick a doctor below)',
+      noSpecialtiesNote:
+        'All specialties can be coordinated directly by our reception desk.',
+      doctorLabel: 'Preferred Specialist (optional if specialty selected)',
+      doctorAnyOption: 'First available specialist at this branch',
+      doctorHint:
+        'Doctors shown below are currently consulting at your selected clinic.',
+      noDoctorsNote:
+        'No individual doctor matches that filter at this clinic — our care coordinator will assign the right specialist.',
+      requirementNote:
+        'Please select at least a specialty, a specialist, or an active offer to proceed.',
+      backCta: 'Back to Branch',
+      continueCta: 'Continue to Schedule',
+    },
+    step3: {
+      eyebrow: 'Step 03 — Schedule & Contact',
+      heading: 'Preferred time and contact details',
+      intro:
+        'Share your preferred date and contact details. Reception will confirm your exact consultation time.',
+      dateLabel: 'Preferred Date',
+      dateHint: 'Available from today up to 180 days ahead (Dubai time).',
+      timeSlotLabel: 'Preferred Time of Day',
+      timeSlots: {
+        morning: {
+          label: 'Morning',
+          range: '09:00 AM – 01:00 PM',
+        },
+        afternoon: {
+          label: 'Afternoon',
+          range: '01:00 PM – 05:00 PM',
+        },
+        evening: {
+          label: 'Evening',
+          range: '05:00 PM – 09:00 PM',
+        },
+      },
+      fullNameLabel: 'Full Name',
+      fullNamePlaceholder: 'e.g. Nadia Al Mansoori',
+      phoneLabel: 'Phone / WhatsApp Number',
+      phonePlaceholder: 'e.g. +971 50 123 4567',
+      emailLabel: 'Email Address',
+      emailOptionalTag: 'Optional',
+      emailPlaceholder: 'name@example.com',
+      notesLabel: 'Notes or Insurance Details',
+      notesOptionalTag: 'Optional',
+      notesPlaceholder:
+        'Share symptoms, preferred language, or insurance network if helpful (optional).',
+      notesCounterTemplate: '{count} / {max}',
+      websiteHoneypotLabel: 'Website',
+      privacyNote:
+        'Your contact details are used solely by 7DMC reception to coordinate your consultation.',
+      backCta: 'Back to Care & Specialist',
+      submitCta: 'Request Appointment',
+      submittingCta: 'Sending Request…',
+    },
+    summary: {
+      eyebrow: 'Appointment Summary',
+      heading: 'Your selected details',
+      branchLabel: 'Clinic Branch',
+      offerLabel: 'Clinical Offer',
+      specialtyLabel: 'Specialty',
+      doctorLabel: 'Specialist',
+      scheduleLabel: 'Preferred Window',
+      notSelectedYet: 'Not selected yet',
+      anySpecialist: 'First available specialist',
+      whatsappPrompt: 'Prefer WhatsApp? Send these details directly',
+      whatsappCta: 'Continue on WhatsApp',
+      whatsappUnavailable: 'WhatsApp unavailable for this clinic',
+      whatsappMessageTemplate:
+        'Hello 7DMC, I would like to request an appointment at the {branch} branch.',
+    },
+    feedback: {
+      validationHeading: 'Please check the highlighted details',
+      rateLimitedHeading: 'Too many requests right now',
+      rateLimitedMessage:
+        'You have sent several requests in a short period. Please wait a few minutes or message reception directly on WhatsApp.',
+      unconfiguredHeading: 'Online email booking is being finalized',
+      unconfiguredMessage:
+        'Online email delivery is not active in this preview environment yet. Continue on WhatsApp with all your selected details already filled in.',
+      providerErrorHeading: 'We could not deliver your request by email',
+      providerErrorMessage:
+        'Please try submitting again in a moment, or continue directly on WhatsApp without re-entering your details.',
+      networkErrorHeading: 'Connection interrupted',
+      networkErrorMessage:
+        'Please check your internet connection and try again, or continue directly on WhatsApp.',
+      continueOnWhatsAppCta: 'Continue on WhatsApp',
+      successBadge: 'Request Received',
+      successHeading: 'Your appointment request has been sent',
+      successDescription:
+        'Our reception team has received your details and will reach out shortly to confirm your exact consultation slot.',
+      referenceLabel: 'Reference Number',
+      successWhatsAppCta: 'Follow up on WhatsApp',
+      bookAnotherCta: 'Request another appointment',
+    },
+  },
 } as const;

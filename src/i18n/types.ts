@@ -700,4 +700,129 @@ export interface Dictionary {
     readonly requiredVariablesHeading: string;
     readonly requiredVariablesHint: string;
   };
+  readonly bookingPage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbBook: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly intro: string;
+    readonly errorBadge: string;
+    readonly errorTitle: string;
+    readonly errorDescription: string;
+    readonly emptyBadge: string;
+    readonly emptyTitle: string;
+    readonly emptyDescription: string;
+    readonly fallbackLocationsCta: string;
+    readonly steps: {
+      readonly navAriaLabel: string;
+      readonly branchNumber: string;
+      readonly branchLabel: string;
+      readonly careNumber: string;
+      readonly careLabel: string;
+      readonly scheduleNumber: string;
+      readonly scheduleLabel: string;
+    };
+    readonly step1: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly hoursFallback: string;
+      readonly selectedLabel: string;
+      readonly selectLabel: string;
+      readonly continueCta: string;
+    };
+    readonly step2: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly offerBannerLabel: string;
+      readonly clearOfferCta: string;
+      readonly specialtyLabel: string;
+      readonly specialtyPlaceholder: string;
+      readonly noSpecialtiesNote: string;
+      readonly doctorLabel: string;
+      readonly doctorAnyOption: string;
+      readonly doctorHint: string;
+      readonly noDoctorsNote: string;
+      readonly requirementNote: string;
+      readonly backCta: string;
+      readonly continueCta: string;
+    };
+    readonly step3: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly dateLabel: string;
+      readonly dateHint: string;
+      readonly timeSlotLabel: string;
+      readonly timeSlots: {
+        readonly morning: {
+          readonly label: string;
+          readonly range: string;
+        };
+        readonly afternoon: {
+          readonly label: string;
+          readonly range: string;
+        };
+        readonly evening: {
+          readonly label: string;
+          readonly range: string;
+        };
+      };
+      readonly fullNameLabel: string;
+      readonly fullNamePlaceholder: string;
+      readonly phoneLabel: string;
+      readonly phonePlaceholder: string;
+      readonly emailLabel: string;
+      readonly emailOptionalTag: string;
+      readonly emailPlaceholder: string;
+      readonly notesLabel: string;
+      readonly notesOptionalTag: string;
+      readonly notesPlaceholder: string;
+      readonly notesCounterTemplate: string;
+      readonly websiteHoneypotLabel: string;
+      readonly privacyNote: string;
+      readonly backCta: string;
+      readonly submitCta: string;
+      readonly submittingCta: string;
+    };
+    readonly summary: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly branchLabel: string;
+      readonly offerLabel: string;
+      readonly specialtyLabel: string;
+      readonly doctorLabel: string;
+      readonly scheduleLabel: string;
+      readonly notSelectedYet: string;
+      readonly anySpecialist: string;
+      readonly whatsappPrompt: string;
+      readonly whatsappCta: string;
+      readonly whatsappUnavailable: string;
+      readonly whatsappMessageTemplate: string;
+    };
+    readonly feedback: {
+      readonly validationHeading: string;
+      readonly rateLimitedHeading: string;
+      readonly rateLimitedMessage: string;
+      readonly unconfiguredHeading: string;
+      readonly unconfiguredMessage: string;
+      readonly providerErrorHeading: string;
+      readonly providerErrorMessage: string;
+      readonly networkErrorHeading: string;
+      readonly networkErrorMessage: string;
+      readonly continueOnWhatsAppCta: string;
+      readonly successBadge: string;
+      readonly successHeading: string;
+      readonly successDescription: string;
+      readonly referenceLabel: string;
+      readonly successWhatsAppCta: string;
+      readonly bookAnotherCta: string;
+    };
+  };
 }
