@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "next build",
+    "migrate:blog:dry-run": "node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate-blog-to-sanity.ts --dry-run",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {

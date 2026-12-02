@@ -54,7 +54,7 @@ Solo se listan **nombres de variables**, nunca valores reales.
 | `APPOINTMENTS_TO_EMAIL` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Buzón de recepción clínica que recibe las solicitudes de cita. |
 | `APPOINTMENTS_FROM_EMAIL` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Dirección remitente verificada en Resend desde la que salen los correos de citas. |
 
-> **Advertencia crítica sobre `SANITY_API_WRITE_TOKEN`:** esta variable **NUNCA** debe configurarse en Vercel (ni en Preview ni en Production). Solo se crea puntualmente en `T-10`, se coloca únicamente en `.env.local` para ejecutar el script de migración en local y se **revoca inmediatamente** en el panel de Sanity al terminar la migración.
+> **Advertencia crítica sobre `SANITY_API_WRITE_TOKEN`:** esta variable **NUNCA** debe configurarse en Vercel (ni en Preview ni en Production). Solo se crea puntualmente en `T-10`, se coloca únicamente en `.env.local` para ejecutar el script de migración en local y se **revoca inmediatamente** en el panel de Sanity al terminar la migración. Consulta el procedimiento completo de backup, ejecución y rollback en `docs/MIGRACION-BLOG.md`.
 
 ---
 
