@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-02 11:11 GST por Manager
+Última actualización: 2026-12-02 12:56 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-10 [DELICADA] — Migración de artículos de blog WordPress → Sanity (179 reales) y redirecciones SEO 301` (conversación `"T-10 migracion"`, rama `t-10-blog-migration-redirects`; prompt validado `APTO` por el Revisor tras atrapar 8 hallazgos técnicos/seguridad).
-- Bloqueado por el humano: Ninguno para desarrollar y validar el PR (`T-09` fusionada en `2a65d2d`, desplegada en Vercel con `/blog` y `/blog/[slug]`). Para ejecutar `--apply` contra Sanity real más adelante, Augusto creará su cuenta gratuita de Sanity.
-- Próxima tarea propuesta: Revisión de PR de `T-10` (con Revisor obligatorio `R-02`) y luego `T-11` `[DELICADA]` (Flujo inteligente de citas `/book` + WhatsApp contextual + `POST /api/appointments` con Resend).
+- En curso: `T-11 [DELICADA] — Flujo inteligente de citas (/book) + WhatsApp contextual + POST /api/appointments` (conversación `"T-11 citas"`, rama `t-11-booking-flow-api`; prompt validado `APTO` por el Revisor tras 9 hallazgos).
+- Bloqueado por el humano: Ninguno para desarrollar y validar el PR (`T-10` fusionada en `d5d33fd` tras aprobación del Revisor). Más adelante, para activar envíos reales por email y CMS en vivo, Augusto creará sus cuentas gratuitas de Sanity y Resend.
+- Próxima tarea propuesta: Revisión de PR de `T-11` (con Revisor obligatorio `R-02`) y luego `T-12` (Auditoría de rendimiento Lighthouse, accesibilidad, SEO técnico y cierre Demo `v0.1.0`).
 
 ## Tabla de tareas
 
@@ -22,8 +22,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-07 Equipo Médico (directorio y perfiles) | T-07 doctores | t-07-doctors-directory | — (en serie) | #22 | ✅ Fusionada | 2026-12-01 | 2026-12-01 (`c1a9d68`) | 1 | 0 | CI + Vercel verdes al 1.er intento (115 tests, 16 reales) |
 | T-08 Ofertas, Paquetes y `Careers` | T-08 ofertas | t-08-offers-careers | — (en serie) | #24 | ✅ Fusionada | 2026-12-01 | 2026-12-02 (`f35631c`) | 1 | 0 | CI + Vercel verdes al 1.er intento (128 tests, `/offers` + `/careers`) |
 | T-09 Blog (listado, filtros y artículo) | T-09 blog | t-09-blog-editorial | — (en serie) | #26 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`2a65d2d`) | 1 | 0 | CI + Vercel verdes al 1.er intento (139 tests, `/blog` + `/blog/[slug]`) |
-| T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 8 | `[DELICADA]` Prompt `APTO` por Revisor tras 8 hallazgos; 179 posts reales + 301 |
-| T-11 Flujo inteligente de citas + WhatsApp | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Depende de T-04 |
+| T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | #28 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`d5d33fd`) | 2 | 10 | `[DELICADA]` Revisor `APROBADO` en `a0a7c45`; 8 hallazgos en prompt + 2 bloqueantes en PR corregidos |
+| T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 9 | `[DELICADA]` Prompt `APTO` por Revisor tras 9 hallazgos; `/book` + `POST /api/appointments` |
 | T-12 QA rendimiento/SEO + `v0.1.0` demo | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-05..T-11 |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
@@ -43,5 +43,5 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 - Páginas legales (`Privacidad`, `Términos de Uso`, `Protección de Datos` EAU/DHA) → `T-13`, antes de pasar a producción comercial con pacientes reales.
 
 ## Métricas (actualizar al cerrar cada tarea)
-- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 3
-- CI verde al primer intento: 10 / 10 · Lecciones anotadas: 11
+- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 6
+- CI verde al primer intento: 11 / 11 · Lecciones anotadas: 12

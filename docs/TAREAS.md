@@ -139,7 +139,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] `pnpm verify` en verde.
 - **Depende de:** `T-09`
 - **Marca:** `[DELICADA]`
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-11 — Flujo inteligente de solicitud de citas + WhatsApp contextual + API de envío
 - **Historia de usuario:** Como paciente quiero solicitar cita en menos de 1 minuto eligiendo sede (Arjan o Jumeirah), especialidad o doctor y franja horaria, o continuar directamente por WhatsApp sin repetir mis datos.
