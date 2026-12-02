@@ -152,7 +152,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] Tests unitarios e integración de validación, antispam y generador WhatsApp; `pnpm verify` en verde.
 - **Depende de:** `T-04`
 - **Marca:** `[DELICADA]`
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-12 — Auditoría de rendimiento, accesibilidad, SEO técnico y cierre Demo `v0.1.0`
 - **Historia de usuario:** Como dueño del producto quiero presentar al cliente una demo pulida, veloz, accesible y con su historial de versión `v0.1.0` lista para aprobar.
