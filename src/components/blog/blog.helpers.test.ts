@@ -429,14 +429,17 @@ describe('buildArticleJsonLd and serializeJsonLd', () => {
 });
 
 describe('blog navigation, branch resolution, and sample CMS provider', () => {
-  it('exposes /blog in footer navigation while keeping primary header navigation clean', () => {
+  it('exposes /blog in primary header and footer navigation without duplicates', () => {
     expect(SITE_ROUTES.blog).toBe('/blog');
     expect(getBlogPostHref('preparing-annual-health-checkup-dubai')).toBe(
       '/blog/preparing-annual-health-checkup-dubai',
     );
     expect(getBlogPostHref('   ')).toBe('/blog');
-    expect(PRIMARY_NAV_ITEMS).toHaveLength(4);
-    expect(FOOTER_NAV_ITEMS.some((item) => item.id === 'blog')).toBe(true);
+    expect(PRIMARY_NAV_ITEMS).toHaveLength(5);
+    expect(PRIMARY_NAV_ITEMS.some((item) => item.id === 'blog')).toBe(true);
+    expect(
+      FOOTER_NAV_ITEMS.filter((item) => item.id === 'blog'),
+    ).toHaveLength(1);
   });
 
   it('normalizes category query params, resolves post branches, and builds contextual WhatsApp links', () => {
