@@ -587,6 +587,83 @@ export interface Dictionary {
       readonly emailFallbackNote: string;
     };
   };
+  readonly blogPage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+      readonly detailTitleTemplate: string;
+      readonly detailDescriptionFallbackTemplate: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbBlog: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly coverFallback: {
+      readonly eyebrow: string;
+      readonly subtitle: string;
+    };
+    readonly card: {
+      readonly readTimeTemplate: string;
+      readonly readArticleCta: string;
+      readonly allBranchesLabel: string;
+      readonly uncategorizedLabel: string;
+    };
+    readonly index: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly directoryEyebrow: string;
+      readonly directoryHeading: string;
+      readonly categoryFilterLabel: string;
+      readonly allCategoriesLabel: string;
+      readonly branchFilterLabel: string;
+      readonly allBranchesLabel: string;
+      readonly searchLabel: string;
+      readonly searchPlaceholder: string;
+      readonly clearSearchCta: string;
+      readonly countTemplate: string;
+      readonly pageIndicatorTemplate: string;
+      readonly previousPageCta: string;
+      readonly nextPageCta: string;
+      readonly paginationAriaLabel: string;
+      readonly noMatchesBadge: string;
+      readonly noMatchesTitle: string;
+      readonly noMatchesDescription: string;
+      readonly resetFiltersCta: string;
+      readonly errorBadge: string;
+      readonly errorTitle: string;
+      readonly errorDescription: string;
+      readonly emptyBadge: string;
+      readonly emptyTitle: string;
+      readonly emptyDescription: string;
+    };
+    readonly detail: {
+      readonly readTimeTemplate: string;
+      readonly publishedLabel: string;
+      readonly branchesLabel: string;
+      readonly allBranchesLabel: string;
+      readonly uncategorizedLabel: string;
+      readonly authorEyebrow: string;
+      readonly viewDoctorProfileCta: string;
+      readonly bookingEyebrow: string;
+      readonly bookingHeadingWithDoctorTemplate: string;
+      readonly bookingHeadingDefault: string;
+      readonly bookingDescription: string;
+      readonly selectBranchLabel: string;
+      readonly selectBranchAriaLabel: string;
+      readonly bookWithDoctorTemplate: string;
+      readonly bookAppointmentCta: string;
+      readonly whatsappCta: string;
+      readonly whatsappUnavailable: string;
+      readonly whatsappMessageWithAuthorTemplate: string;
+      readonly whatsappMessageDefaultTemplate: string;
+      readonly relatedEyebrow: string;
+      readonly relatedHeading: string;
+      readonly backToBlogCta: string;
+      readonly postErrorBadge: string;
+      readonly postErrorTitle: string;
+      readonly postErrorDescription: string;
+    };
+  };
   readonly homePreview: {
     readonly statusBadge: string;
     readonly headline: string;
