@@ -164,7 +164,7 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] `pnpm verify` en verde.
 - **Depende de:** `T-05`, `T-06`, `T-07`, `T-08`, `T-10`, `T-11`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
 
 ## T-13 — Preparación a Producción Comercial (Nivel de Riesgo 3): Privacidad, Términos y Go-Live
 - **Historia de usuario:** Como dueño del producto quiero garantizar el cumplimiento legal, la seguridad y el plan comercial correcto antes de apuntar el dominio real `7dmc.ae` a la nueva web.

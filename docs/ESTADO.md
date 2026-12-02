@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-02 14:22 GST por Manager
+Última actualización: 2026-12-02 14:58 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-12 — Auditoría de rendimiento, accesibilidad, SEO técnico (sitemap.xml, robots.txt, MedicalClinic JSON-LD) y cierre Demo v0.1.0` (conversación `"T-12 demo"`, rama `t-12-qa-seo-demo-v010`).
-- Bloqueado por el humano: Ninguno para desarrollar y verificar `T-12` (`T-11` fusionada en `34572ed`, `APROBADO` por el Revisor al primer intento con 179 tests). Al fusionar `T-12`, Augusto hará la prueba funcional completa de la Demo `v0.1.0` (`R-18`) para etiquetar `v0.1.0`.
-- Próxima tarea propuesta: Revisión de PR de `T-12`, prueba funcional completa de Augusto (`v0.1.0`), y posteriormente `T-13 [DELICADA]` (Producción comercial Nivel 3 + páginas legales, solo tras aprobación del cliente).
+- En curso: Ninguna tarea de código abierta (`T-01` a `T-12` 100 % fusionadas en `main`, 24 suites / 191 tests en verde; Demo `v0.1.0` desplegada en Vercel).
+- Bloqueado por el humano: Prueba funcional final de Augusto sobre la Demo `v0.1.0` en móvil/escritorio (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`) para registrar el cierre en `docs/PRUEBAS.md` y crear el tag `v0.1.0`. Después: cuentas gratuitas de Sanity/Resend (si quiere activar CMS/emails en vivo) y aprobación del cliente antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3 + páginas legales).
+- Próxima tarea propuesta: Tras el `PASÓ` de Augusto, etiquetar `v0.1.0` (y cuando el cliente apruebe el paso a producción comercial, iniciar `T-13 [DELICADA]` con validación previa del Revisor).
 
 ## Tabla de tareas
 
@@ -24,7 +24,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-09 Blog (listado, filtros y artículo) | T-09 blog | t-09-blog-editorial | — (en serie) | #26 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`2a65d2d`) | 1 | 0 | CI + Vercel verdes al 1.er intento (139 tests, `/blog` + `/blog/[slug]`) |
 | T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | #28 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`d5d33fd`) | 2 | 10 | `[DELICADA]` Revisor `APROBADO` en `a0a7c45`; 8 hallazgos en prompt + 2 bloqueantes en PR corregidos |
 | T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | #30 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`34572ed`) | 1 | 9 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`48c0266`, 179 tests, 0 bloqueantes) |
-| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 0 | `sitemap.xml`, `robots.txt`, `MedicalClinic` JSON-LD, `not-found`, QA y `CHANGELOG.md` |
+| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests, SEO, 404, `CHANGELOG.md`; falta `PASÓ` de Augusto para tag `v0.1.0`) |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -39,9 +39,9 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Documentos pendientes
 - ~~`docs/DEPLOY.md`~~ → ✅ Creado en `T-03` (PR #9, `a8985a2`).
-- `CHANGELOG.md` → `T-12`, al cerrar la versión demo `v0.1.0`.
+- ~~`CHANGELOG.md`~~ → ✅ Creado en `T-12` (PR #32, `6c30038`, Demo `v0.1.0`).
 - Páginas legales (`Privacidad`, `Términos de Uso`, `Protección de Datos` EAU/DHA) → `T-13`, antes de pasar a producción comercial con pacientes reales.
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 6
-- CI verde al primer intento: 12 / 12 · Lecciones anotadas: 13
+- CI verde al primer intento: 13 / 13 · Lecciones anotadas: 14
