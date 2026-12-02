@@ -10,6 +10,7 @@ import {
 export const BOOKING_MAX_ADVANCE_DAYS = 180;
 export const BOOKING_MAX_NAME_LENGTH = 100;
 export const BOOKING_MIN_NAME_LENGTH = 2;
+export const BOOKING_MAX_PHONE_LENGTH = 32;
 export const BOOKING_MAX_NOTES_LENGTH = 500;
 
 const DUBAI_TIME_ZONE = 'Asia/Dubai';
@@ -167,6 +168,9 @@ export function createAppointmentRequestSchema(todayDubaiIso?: string) {
         .string({ error: 'Please enter your phone or WhatsApp number.' })
         .refine((value) => !SINGLE_LINE_CONTROL_CHARS_PATTERN.test(value), {
           error: 'Phone number contains invalid characters.',
+        })
+        .refine((value) => value.length <= BOOKING_MAX_PHONE_LENGTH, {
+          error: `Phone number must be ${BOOKING_MAX_PHONE_LENGTH} characters or fewer.`,
         })
         .transform((value) => value.trim())
         .refine((value) => sanitizePhoneDigits(value) !== null, {

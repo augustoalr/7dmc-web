@@ -13,9 +13,15 @@ import {
   type WhatsAppEnvFallbacks,
 } from '@/lib/contact/links';
 import { getBlogPostHref, getDoctorHref } from '@/lib/navigation';
+import {
+  resolveSiteUrl,
+  serializeJsonLd,
+  toAbsoluteSiteAssetUrl,
+} from '@/lib/seo/helpers';
+
+export { resolveSiteUrl, serializeJsonLd, toAbsoluteSiteAssetUrl };
 
 export const BLOG_POSTS_PER_PAGE = 6;
-const DEFAULT_SITE_URL = 'https://7dmc.ae';
 const DEFAULT_COVER_ALT_FALLBACK = '7 Dimensions Medical Centre';
 const SAFE_LOCAL_IMAGE_PATH_PATTERN = /^\/images\/[a-zA-Z0-9/_\-.]+$/;
 
@@ -314,24 +320,6 @@ export function resolvePostCoverImage(
   };
 }
 
-export function resolveSiteUrl(rawSiteUrl?: string | null): string {
-  const safeUrl = sanitizeHttpsUrl(rawSiteUrl);
-  if (!safeUrl) {
-    return DEFAULT_SITE_URL;
-  }
-
-  return safeUrl.replace(/\/+$/, '');
-}
-
-export function toAbsoluteSiteAssetUrl(url: string, siteUrl: string): string {
-  const baseUrl = resolveSiteUrl(siteUrl);
-  if (url.startsWith('/')) {
-    return `${baseUrl}${url}`;
-  }
-
-  return url;
-}
-
 export function buildArticleJsonLd(
   post: Post,
   siteUrl: string,
@@ -387,15 +375,6 @@ export function buildArticleJsonLd(
       url: normalizedSiteUrl,
     },
   };
-}
-
-export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data)
-    .replace(/</g, '\\u003c')
-    .replace(/>/g, '\\u003e')
-    .replace(/&/g, '\\u0026')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
 }
 
 export function resolvePostBranches(

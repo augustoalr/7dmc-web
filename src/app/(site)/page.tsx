@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { DoctorsSection } from '@/components/home/DoctorsSection';
 import { FinalCtaSection } from '@/components/home/FinalCtaSection';
 import { HeroSection } from '@/components/home/HeroSection';
@@ -17,6 +18,17 @@ import {
   getSiteSettings,
 } from '@/lib/cms';
 import type { WhatsAppEnvFallbacks } from '@/lib/contact/links';
+import { SITE_ROUTES } from '@/lib/navigation';
+
+const defaultCopy = getDictionary(DEFAULT_LOCALE);
+
+export const metadata: Metadata = {
+  title: defaultCopy.metadata.title,
+  description: defaultCopy.metadata.description,
+  alternates: {
+    canonical: SITE_ROUTES.home,
+  },
+};
 
 export default async function HomePage() {
   const copy = getDictionary(DEFAULT_LOCALE);

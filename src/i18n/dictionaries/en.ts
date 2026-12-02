@@ -1067,4 +1067,17 @@ export const enDictionary: Dictionary = {
       bookAnotherCta: 'Request another appointment',
     },
   },
+  notFoundPage: {
+    eyebrow: '404 · Page Not Found',
+    heading: 'We could not find the page you were looking for',
+    description:
+      'The link may have moved or is no longer available. Use the quick links below to return home, explore our Dubai clinics, specialties, and medical team, or request an appointment.',
+    quickLinksHeading: 'Continue exploring',
+    quickLinksAriaLabel: 'Quick clinic navigation',
+    homeCta: 'Home',
+    bookCta: 'Book Appointment',
+    servicesCta: 'Specialties',
+    doctorsCta: 'Doctors',
+    locationsCta: 'Locations',
+  },
 } as const;
