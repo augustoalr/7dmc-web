@@ -6,7 +6,9 @@ import type { Dictionary } from '@/i18n';
 import {
   APPOINTMENT_TIME_SLOTS,
   BOOKING_MAX_ADVANCE_DAYS,
+  BOOKING_MAX_NAME_LENGTH,
   BOOKING_MAX_NOTES_LENGTH,
+  BOOKING_MAX_PHONE_LENGTH,
   addDaysToIsoDate,
   buildBookingWhatsAppUrl,
   parseAppointmentRequest,
@@ -744,7 +746,7 @@ export function BookingWizardClient({
                     type="text"
                     required
                     autoComplete="name"
-                    maxLength={100}
+                    maxLength={BOOKING_MAX_NAME_LENGTH}
                     placeholder={copy.step3.fullNamePlaceholder}
                     value={fullName}
                     aria-invalid={Boolean(fieldErrors.fullName)}
@@ -786,6 +788,7 @@ export function BookingWizardClient({
                     type="tel"
                     required
                     autoComplete="tel"
+                    maxLength={BOOKING_MAX_PHONE_LENGTH}
                     placeholder={copy.step3.phonePlaceholder}
                     value={phone}
                     aria-invalid={Boolean(fieldErrors.phone)}

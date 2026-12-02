@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Branch, Doctor, Offer, Service } from '@/lib/cms';
 import {
+  BOOKING_MAX_PHONE_LENGTH,
   addDaysToIsoDate,
   buildBookingWhatsAppUrl,
   getDubaiTodayIsoDate,
@@ -344,6 +345,18 @@ describe('Zod v4 appointment validation schema', () => {
       ).ok,
     ).toBe(false);
 
+    // Raw phone string exceeding BOOKING_MAX_PHONE_LENGTH (32 chars) even with valid digit count
+    const oversizedRawPhone = `${' '.repeat(BOOKING_MAX_PHONE_LENGTH - 10)}+971501234567`;
+    expect(oversizedRawPhone.length).toBeGreaterThan(BOOKING_MAX_PHONE_LENGTH);
+    const oversizedPhoneResult = parseAppointmentRequest(
+      createValidPayload({ phone: oversizedRawPhone }),
+      FIXED_TODAY_DUBAI,
+    );
+    expect(oversizedPhoneResult.ok).toBe(false);
+    if (!oversizedPhoneResult.ok) {
+      expect(oversizedPhoneResult.fieldErrors.phone?.length).toBeGreaterThan(0);
+    }
+
     expect(
       parseAppointmentRequest(
         createValidPayload({ fullName: 'Nadia\r\nBcc: attacker@evil.com' }),
@@ -462,6 +475,27 @@ describe('Email template escaping and header sanitization', () => {
     expect(email.html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(email.html).toContain('&lt;img src=x onerror=alert(1)&gt;');
     expect(email.html).toContain('<br />Second line');
+  });
+
+  it('drops replyTo when context.email contains CRLF header injection', () => {
+    const context: ResolvedAppointmentContext = {
+      referenceId: '7DMC-20260615-EFGH5678',
+      branchSlug: 'jumeirah',
+      branchName: 'Jumeirah',
+      serviceSlug: 'dental-care',
+      serviceTitle: 'Dental Care',
+      preferredDate: '2026-06-18',
+      timeSlot: 'afternoon',
+      fullName: 'Nadia Al Mansoori',
+      phone: '+971 50 123 4567',
+      email: 'patient@example.com\r\nBcc: evil@example.com',
+    };
+
+    const email = buildAppointmentEmail(context);
+
+    expect(email.replyTo).toBeUndefined();
+    expect(email.html).not.toContain('evil@example.com');
+    expect(email.text).not.toContain('evil@example.com');
   });
 });
 

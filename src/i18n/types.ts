@@ -825,4 +825,16 @@ export interface Dictionary {
       readonly bookAnotherCta: string;
     };
   };
+  readonly notFoundPage: {
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly description: string;
+    readonly quickLinksHeading: string;
+    readonly quickLinksAriaLabel: string;
+    readonly homeCta: string;
+    readonly bookCta: string;
+    readonly servicesCta: string;
+    readonly doctorsCta: string;
+    readonly locationsCta: string;
+  };
 }

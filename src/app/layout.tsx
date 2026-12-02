@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond, Montserrat } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { DEFAULT_LOCALE, getDictionary, getDirection } from '@/i18n';
+import { EDITORIAL_ASSETS } from '@/lib/media/assets';
+import { resolveSiteUrl, toAbsoluteSiteAssetUrl } from '@/lib/seo/helpers';
 import './globals.css';
 
 const serifFont = Cormorant_Garamond({
@@ -19,10 +21,36 @@ const sansFont = Montserrat({
 });
 
 const defaultDictionary = getDictionary(DEFAULT_LOCALE);
+const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+const defaultOgImageUrl = toAbsoluteSiteAssetUrl(
+  EDITORIAL_ASSETS.heroClinic,
+  siteUrl,
+);
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: defaultDictionary.metadata.title,
   description: defaultDictionary.metadata.description,
+  openGraph: {
+    type: 'website',
+    siteName: defaultDictionary.brand.officialName,
+    locale: 'en_AE',
+    url: siteUrl,
+    title: defaultDictionary.metadata.title,
+    description: defaultDictionary.metadata.description,
+    images: [
+      {
+        url: defaultOgImageUrl,
+        alt: defaultDictionary.home.hero.imageAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: defaultDictionary.metadata.title,
+    description: defaultDictionary.metadata.description,
+    images: [defaultOgImageUrl],
+  },
 };
 
 export interface RootLayoutProps {
