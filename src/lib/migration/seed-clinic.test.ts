@@ -1,0 +1,664 @@
+import { createHash } from 'node:crypto';
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  EXCLUDED_SAMPLE_OFFER_ID,
+  SEED_SAMPLE_WORD_PATTERN,
+  buildClinicSeedPlan,
+  normalizeSeedIdentifier,
+  parseSeedCliArgs,
+  resolveAndValidateLocalImageFile,
+  runClinicSeed,
+  validateSeedDocuments,
+  type SanitySeedClient,
+  type SanitySeedTransaction,
+  type SeedFinalDocument,
+} from './seed-clinic.ts';
+
+const ORIGINAL_WRITE_TOKEN = process.env.SANITY_API_WRITE_TOKEN;
+
+afterEach(() => {
+  if (ORIGINAL_WRITE_TOKEN === undefined) {
+    delete process.env.SANITY_API_WRITE_TOKEN;
+  } else {
+    process.env.SANITY_API_WRITE_TOKEN = ORIGINAL_WRITE_TOKEN;
+  }
+});
+
+function collectAllStringsAndKeys(value: unknown, bucket: string[]): void {
+  if (typeof value === 'string') {
+    bucket.push(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) {
+      collectAllStringsAndKeys(item, bucket);
+    }
+    return;
+  }
+  if (typeof value === 'object' && value !== null) {
+    for (const [key, nested] of Object.entries(value)) {
+      bucket.push(key);
+      collectAllStringsAndKeys(nested, bucket);
+    }
+  }
+}
+
+describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', () => {
+  it('builds exactly 54 deterministic documents passing validateSeedDocuments with zero sample text or null fields', async () => {
+    const plan = buildClinicSeedPlan();
+
+    expect(plan.siteSettings._id).toBe('siteSettings');
+    expect(plan.branches).toHaveLength(2);
+    expect(plan.services).toHaveLength(17);
+    expect(plan.doctors).toHaveLength(16);
+    expect(plan.offers).toHaveLength(3);
+    expect(plan.insurancePartners).toHaveLength(15);
+
+    const total =
+      1 +
+      plan.branches.length +
+      plan.services.length +
+      plan.doctors.length +
+      plan.offers.length +
+      plan.insurancePartners.length;
+    expect(total).toBe(54);
+
+    // Expired sample offer must be excluded
+    expect(
+      plan.offers.some(
+        (offer) =>
+          offer._id.includes('expired') ||
+          offer.slug.current === 'archived-winter-consultation-package' ||
+          offer._id === EXCLUDED_SAMPLE_OFFER_ID,
+      ),
+    ).toBe(false);
+
+    // All 54 documents pass schema + reference + anti-sample validation
+    const validation = validateSeedDocuments(plan);
+    expect(validation.errors).toEqual([]);
+    expect(validation.ok).toBe(true);
+
+    // siteSettings omits dhaLicense and mohLicense completely
+    const settingsRecord = plan.siteSettings as unknown as Record<string, unknown>;
+    expect('dhaLicense' in settingsRecord).toBe(false);
+    expect('mohLicense' in settingsRecord).toBe(false);
+
+    // Offers omit endsAt when absent (never null) and have clean editorial priceBadge
+    const dentalOffer = plan.offers.find(
+      (offer) => offer.slug.current === 'dental-checkup-polishing-package',
+    );
+    expect(dentalOffer).toBeDefined();
+    expect(dentalOffer?.priceBadge).toBe('Dental Check-Up Package');
+    expect('endsAt' in (dentalOffer as unknown as Record<string, unknown>)).toBe(
+      false,
+    );
+
+    for (const offer of plan.offers) {
+      const rec = offer as unknown as Record<string, unknown>;
+      expect(rec.endsAt).not.toBeNull();
+      expect(rec.startsAt).not.toBeNull();
+    }
+
+    // All 16 doctors have a valid sanity.imageHotspot object (never null)
+    for (const doctor of plan.doctors) {
+      expect(doctor.photoPlan.hotspot).not.toBeNull();
+      expect(doctor.photoPlan.hotspot._type).toBe('sanity.imageHotspot');
+      expect(doctor.photoPlan.alt.trim().length).toBeGreaterThanOrEqual(3);
+    }
+
+    // All 15 insurance partners have unique normalized IDs and omit logo
+    const insuranceIds = new Set(plan.insurancePartners.map((p) => p._id));
+    expect(insuranceIds.size).toBe(15);
+    for (const partner of plan.insurancePartners) {
+      expect(partner._id).toMatch(/^seed-insurance-[a-z0-9-]+$/);
+      expect('logo' in (partner as unknown as Record<string, unknown>)).toBe(
+        false,
+      );
+    }
+
+    // Every local image file for services (17) and doctors (16) exists under public/images/
+    const repoRoot = process.cwd();
+    for (const service of plan.services) {
+      expect(service.mainImagePlan.alt.trim().length).toBeGreaterThanOrEqual(3);
+      const resolved = await resolveAndValidateLocalImageFile(
+        service.mainImagePlan.localAssetPath,
+        repoRoot,
+      );
+      expect(resolved.relativePath.startsWith('public/images/')).toBe(true);
+    }
+    for (const doctor of plan.doctors) {
+      const resolved = await resolveAndValidateLocalImageFile(
+        doctor.photoPlan.localAssetPath,
+        repoRoot,
+      );
+      expect(resolved.relativePath.startsWith('public/images/doctors/')).toBe(
+        true,
+      );
+      expect(resolved.contentType).toBe('image/webp');
+    }
+
+    // Strict anti-sample assertion across every text value, _key, and property across all 54 docs
+    const allStrings: string[] = [];
+    collectAllStringsAndKeys(plan, allStrings);
+    const sampleMatches = allStrings.filter((entry) =>
+      SEED_SAMPLE_WORD_PATTERN.test(entry),
+    );
+    expect(sampleMatches).toEqual([]);
+  });
+
+  it('rejects path traversal, SVG images, and missing files in resolveAndValidateLocalImageFile', async () => {
+    const repoRoot = process.cwd();
+
+    await expect(
+      resolveAndValidateLocalImageFile('/images/../../package.json', repoRoot),
+    ).rejects.toThrow(/path traversal/i);
+
+    await expect(
+      resolveAndValidateLocalImageFile('/images/brand/7dmc-logo.svg', repoRoot),
+    ).rejects.toThrow(/Unsupported local image extension/i);
+
+    await expect(
+      resolveAndValidateLocalImageFile(
+        '/images/editorial/does-not-exist.jpg',
+        repoRoot,
+      ),
+    ).rejects.toThrow(/not found on disk/i);
+
+    await expect(
+      resolveAndValidateLocalImageFile('src/app/layout.tsx', repoRoot),
+    ).rejects.toThrow(/must be located under public\/images\//i);
+  });
+
+  it('normalizes insurance identifiers cleanly and rejects invalid CLI flags', () => {
+    expect(normalizeSeedIdentifier('GIG Gulf (AXA)')).toBe('gig-gulf-axa');
+    expect(normalizeSeedIdentifier('Sukoon (Oman Insurance)')).toBe(
+      'sukoon-oman-insurance',
+    );
+
+    expect(parseSeedCliArgs([])).toEqual({
+      mode: 'dry-run',
+      confirmBackup: false,
+      confirmRollback: false,
+    });
+    expect(parseSeedCliArgs(['--apply', '--confirm-backup'])).toEqual({
+      mode: 'apply',
+      confirmBackup: true,
+      confirmRollback: false,
+    });
+    expect(() => parseSeedCliArgs(['--unknown'])).toThrow(/Unknown seed CLI/);
+    expect(() => parseSeedCliArgs(['--apply', '--rollback'])).toThrow(
+      /only one execution mode/,
+    );
+  });
+});
+
+describe('Clinic seed runner: apply order, SHA-1 deduplication, and safe reverse rollback', () => {
+  it('commits documents in strict strong-reference order, deduplicates assets by sha1hash across re-runs, and rolls back safely in reverse order', async () => {
+    const storedDocs = new Map<string, Record<string, unknown>>();
+    const assetSha1ToId = new Map<string, string>();
+    const operationLog: string[] = [];
+    const executedQueries: string[] = [];
+    let uploadCounter = 0;
+
+    // Seed pre-existing manual documents that MUST NEVER be touched by rollback:
+    // 1. Manual docs with misleading names containing "seed"
+    storedDocs.set('custom-seed-branch', {
+      _id: 'custom-seed-branch',
+      _type: 'branch',
+      name: 'Manual Branch',
+    });
+    storedDocs.set('manual-doctor', {
+      _id: 'manual-doctor',
+      _type: 'doctor',
+      name: 'Manual Doctor',
+      branches: [{ _type: 'reference', _ref: 'seed-branch-arjan' }],
+    });
+    // 2. Manual blog post referencing a seeded Arjan-only doctor (so rollback skips that doctor,
+    // its Arjan-only service, and Arjan branch, while cleanly deleting Jumeirah branch in reverse order)
+    storedDocs.set('manual-blog-post-1', {
+      _id: 'manual-blog-post-1',
+      _type: 'post',
+      author: { _type: 'reference', _ref: 'seed-doctor-dr-janice' },
+    });
+
+    const isReferencedByAnyStoredDoc = (targetId: string): boolean => {
+      for (const [docId, doc] of storedDocs.entries()) {
+        if (docId === targetId) {
+          continue;
+        }
+        const serialized = JSON.stringify(doc);
+        if (serialized.includes(`"_ref":"${targetId}"`)) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    const fakeSanityClient: SanitySeedClient = {
+      async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        executedQueries.push(query);
+
+        if (
+          query.includes('_type == "sanity.imageAsset"') &&
+          query.includes('sha1hash == $sha1')
+        ) {
+          const sha1 = typeof params?.sha1 === 'string' ? params.sha1 : '';
+          return (assetSha1ToId.get(sha1) ?? null) as unknown as T;
+        }
+
+        const startsWithMatch = query.match(
+          /\*\[_type == "([a-zA-Z0-9_]+)" && string::startsWith\(_id, "([a-z0-9-]+)"\)( && count\(\*\[references\(\^\._id\)\]\) == 0)?\]\._id/,
+        );
+
+        if (startsWithMatch) {
+          const docType = startsWithMatch[1];
+          const prefix = startsWithMatch[2] ?? '';
+          const requireZeroRefs = Boolean(startsWithMatch[3]);
+
+          const matchedIds = Array.from(storedDocs.values())
+            .filter((doc) => {
+              const id = typeof doc._id === 'string' ? doc._id : '';
+              const type = typeof doc._type === 'string' ? doc._type : '';
+              if (type !== docType || !id.startsWith(prefix)) {
+                return false;
+              }
+              if (requireZeroRefs && isReferencedByAnyStoredDoc(id)) {
+                return false;
+              }
+              return true;
+            })
+            .map((doc) => String(doc._id));
+
+          return matchedIds as unknown as T;
+        }
+
+        return [] as unknown as T;
+      },
+      transaction(): SanitySeedTransaction {
+        const queuedOps: {
+          readonly kind: 'upsert' | 'delete';
+          readonly doc?: SeedFinalDocument;
+          readonly id: string;
+        }[] = [];
+
+        const tx: SanitySeedTransaction = {
+          createOrReplace(doc) {
+            queuedOps.push({ kind: 'upsert', doc, id: doc._id });
+            return tx;
+          },
+          delete(documentId) {
+            queuedOps.push({ kind: 'delete', id: documentId });
+            return tx;
+          },
+          async commit() {
+            for (const op of queuedOps) {
+              if (op.kind === 'upsert' && op.doc) {
+                operationLog.push(`upsert:${op.doc._type}:${op.id}`);
+                storedDocs.set(
+                  op.id,
+                  op.doc as unknown as Record<string, unknown>,
+                );
+              } else if (op.kind === 'delete') {
+                const existing = storedDocs.get(op.id);
+                const existingType =
+                  typeof existing?._type === 'string'
+                    ? existing._type
+                    : 'unknown';
+                operationLog.push(`delete:${existingType}:${op.id}`);
+                storedDocs.delete(op.id);
+              }
+            }
+          },
+        };
+
+        return tx;
+      },
+      assets: {
+        async upload(_assetType, body, options) {
+          uploadCounter += 1;
+          const sha1 = createHash('sha1').update(body).digest('hex');
+          const id = `image-seed-asset-${uploadCounter}`;
+          assetSha1ToId.set(sha1, id);
+          operationLog.push(`upload:${options?.filename ?? 'unknown'}`);
+          return { _id: id };
+        },
+      },
+    };
+
+    // 1. First --apply run: uploads 19 unique images (3 service editorial + 16 doctors), reuses 14 in-memory
+    const firstApply = await runClinicSeed({
+      mode: 'apply',
+      confirmBackup: true,
+      sanityClient: fakeSanityClient,
+    });
+
+    expect(firstApply.mode).toBe('apply');
+    expect(firstApply.counts).toEqual({
+      siteSettings: 1,
+      branches: 2,
+      services: 17,
+      doctors: 16,
+      offers: 3,
+      insurancePartners: 15,
+      total: 54,
+    });
+    expect(firstApply.uniqueLocalImagesCount).toBe(19);
+    expect(firstApply.uploadedAssetsCount).toBe(19);
+    expect(firstApply.reusedAssetsCount).toBe(14);
+
+    // Verify strict strong-reference commit order:
+    // siteSettings -> branch -> service -> doctor -> offer -> insurancePartner
+    const upsertTypesInOrder = operationLog
+      .filter((entry) => entry.startsWith('upsert:'))
+      .map((entry) => entry.split(':')[1]);
+
+    const stageOrder = [
+      'siteSettings',
+      'branch',
+      'service',
+      'doctor',
+      'offer',
+      'insurancePartner',
+    ] as const;
+
+    let previousLastIndex = -1;
+    for (const stage of stageOrder) {
+      const firstIdx = upsertTypesInOrder.indexOf(stage);
+      const lastIdx = upsertTypesInOrder.lastIndexOf(stage);
+      expect(firstIdx).toBeGreaterThan(previousLastIndex);
+      expect(lastIdx).toBeGreaterThanOrEqual(firstIdx);
+      previousLastIndex = lastIdx;
+    }
+
+    // 2. Second --apply run (idempotency check): 0 uploads, all 33 image refs reused via sha1hash query + cache
+    operationLog.length = 0;
+    const secondApply = await runClinicSeed({
+      mode: 'apply',
+      confirmBackup: true,
+      sanityClient: fakeSanityClient,
+    });
+    expect(secondApply.uploadedAssetsCount).toBe(0);
+    expect(secondApply.reusedAssetsCount).toBe(33);
+    expect(operationLog.some((entry) => entry.startsWith('upload:'))).toBe(false);
+
+    // 3. Rollback in strict reverse order using string::startsWith + zero references
+    operationLog.length = 0;
+    executedQueries.length = 0;
+
+    const rollbackSummary = await runClinicSeed({
+      mode: 'rollback',
+      confirmRollback: true,
+      sanityClient: fakeSanityClient,
+    });
+
+    // Zero `_id match` queries allowed
+    expect(executedQueries.some((q) => q.includes('_id match'))).toBe(false);
+
+    const expectedRollbackQueries = [
+      '*[_type == "offer" && string::startsWith(_id, "seed-offer-") && count(*[references(^._id)]) == 0]._id',
+      '*[_type == "insurancePartner" && string::startsWith(_id, "seed-insurance-") && count(*[references(^._id)]) == 0]._id',
+      '*[_type == "doctor" && string::startsWith(_id, "seed-doctor-") && count(*[references(^._id)]) == 0]._id',
+      '*[_type == "service" && string::startsWith(_id, "seed-service-") && count(*[references(^._id)]) == 0]._id',
+      '*[_type == "branch" && string::startsWith(_id, "seed-branch-") && count(*[references(^._id)]) == 0]._id',
+    ];
+    for (const expectedQuery of expectedRollbackQueries) {
+      expect(executedQueries).toContain(expectedQuery);
+    }
+
+    // Verify strict reverse delete order across types
+    const deletedTypesInOrder = operationLog
+      .filter((entry) => entry.startsWith('delete:'))
+      .map((entry) => entry.split(':')[1]);
+
+    const reverseStageOrder = [
+      'offer',
+      'insurancePartner',
+      'doctor',
+      'service',
+      'branch',
+    ] as const;
+
+    let prevDeleteLastIdx = -1;
+    for (const stage of reverseStageOrder) {
+      const firstIdx = deletedTypesInOrder.indexOf(stage);
+      const lastIdx = deletedTypesInOrder.lastIndexOf(stage);
+      expect(firstIdx).toBeGreaterThan(prevDeleteLastIdx);
+      expect(lastIdx).toBeGreaterThanOrEqual(firstIdx);
+      prevDeleteLastIdx = lastIdx;
+    }
+
+    // Verify counts:
+    // - All 3 offers deleted
+    // - All 15 insurancePartners deleted
+    // - 15 of 16 doctors deleted (dr-janice skipped because manual-blog-post-1 references it)
+    // - 16 of 17 services deleted (chiropractic-treatment skipped because dr-janice references it)
+    // - 1 of 2 branches deleted (jumeirah deleted cleanly; arjan skipped because manual-doctor + dr-janice + chiropractic-treatment reference it)
+    expect(rollbackSummary.deletedCounts).toEqual({
+      offers: 3,
+      insurancePartners: 15,
+      doctors: 15,
+      services: 16,
+      branches: 1,
+    });
+    expect(rollbackSummary.skippedReferencedCounts).toEqual({
+      offers: 0,
+      insurancePartners: 0,
+      doctors: 1,
+      services: 1,
+      branches: 1,
+    });
+
+    // siteSettings and manual docs are NEVER deleted
+    expect(storedDocs.has('siteSettings')).toBe(true);
+    expect(storedDocs.has('custom-seed-branch')).toBe(true);
+    expect(storedDocs.has('manual-doctor')).toBe(true);
+    expect(storedDocs.has('manual-blog-post-1')).toBe(true);
+    expect(storedDocs.has('seed-doctor-dr-janice')).toBe(true);
+    expect(storedDocs.has('seed-service-chiropractic-treatment')).toBe(true);
+    expect(storedDocs.has('seed-branch-arjan')).toBe(true);
+    expect(storedDocs.has('seed-branch-jumeirah')).toBe(false);
+  });
+
+  it('deletes all 53 prefixed seed docs when no external references exist while preserving siteSettings', async () => {
+    const storedDocs = new Map<string, Record<string, unknown>>();
+    const assetSha1ToId = new Map<string, string>();
+    let uploadCounter = 0;
+
+    const isReferenced = (targetId: string): boolean => {
+      for (const [docId, doc] of storedDocs.entries()) {
+        if (docId !== targetId && JSON.stringify(doc).includes(`"_ref":"${targetId}"`)) {
+          return true;
+        }
+      }
+      return false;
+    };
+
+    const client: SanitySeedClient = {
+      async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        if (query.includes('sha1hash == $sha1')) {
+          return (assetSha1ToId.get(String(params?.sha1 ?? '')) ?? null) as unknown as T;
+        }
+        const match = query.match(
+          /\*\[_type == "([a-zA-Z0-9_]+)" && string::startsWith\(_id, "([a-z0-9-]+)"\)( && count\(\*\[references\(\^\._id\)\]\) == 0)?\]\._id/,
+        );
+        if (match) {
+          const [, docType, prefix = '', zeroRefs] = match;
+          return Array.from(storedDocs.values())
+            .filter((doc) => {
+              const id = String(doc._id ?? '');
+              if (doc._type !== docType || !id.startsWith(prefix)) {
+                return false;
+              }
+              return !zeroRefs || !isReferenced(id);
+            })
+            .map((doc) => String(doc._id)) as unknown as T;
+        }
+        return [] as unknown as T;
+      },
+      transaction(): SanitySeedTransaction {
+        const ops: { kind: 'upsert' | 'delete'; doc?: SeedFinalDocument; id: string }[] = [];
+        const tx: SanitySeedTransaction = {
+          createOrReplace(doc) {
+            ops.push({ kind: 'upsert', doc, id: doc._id });
+            return tx;
+          },
+          delete(id) {
+            ops.push({ kind: 'delete', id });
+            return tx;
+          },
+          async commit() {
+            for (const op of ops) {
+              if (op.kind === 'upsert' && op.doc) {
+                storedDocs.set(op.id, op.doc as unknown as Record<string, unknown>);
+              } else {
+                storedDocs.delete(op.id);
+              }
+            }
+          },
+        };
+        return tx;
+      },
+      assets: {
+        async upload(_type, body) {
+          uploadCounter += 1;
+          const sha1 = createHash('sha1').update(body).digest('hex');
+          const id = `image-clean-${uploadCounter}`;
+          assetSha1ToId.set(sha1, id);
+          return { _id: id };
+        },
+      },
+    };
+
+    await runClinicSeed({
+      mode: 'apply',
+      confirmBackup: true,
+      sanityClient: client,
+    });
+    expect(storedDocs.size).toBe(54);
+
+    const rollback = await runClinicSeed({
+      mode: 'rollback',
+      confirmRollback: true,
+      sanityClient: client,
+    });
+
+    expect(rollback.deletedCounts).toEqual({
+      offers: 3,
+      insurancePartners: 15,
+      doctors: 16,
+      services: 17,
+      branches: 2,
+    });
+    expect(rollback.skippedReferencedCounts).toEqual({
+      offers: 0,
+      insurancePartners: 0,
+      doctors: 0,
+      services: 0,
+      branches: 0,
+    });
+    expect(Array.from(storedDocs.keys())).toEqual(['siteSettings']);
+  });
+});
+
+describe('Clinic seed security guards (R-11, R-16)', () => {
+  it('never leaks SANITY_API_WRITE_TOKEN in dry-run logs, summaries, or thrown errors', async () => {
+    const testSecret = 'sk-test-seed-secret-999';
+    process.env.SANITY_API_WRITE_TOKEN = testSecret;
+
+    const logs: string[] = [];
+    const dryRunSummary = await runClinicSeed({
+      mode: 'dry-run',
+      logger: {
+        info: (msg) => logs.push(msg),
+        warn: (msg) => logs.push(msg),
+      },
+    });
+
+    expect(dryRunSummary.mode).toBe('dry-run');
+    expect(dryRunSummary.counts.total).toBe(54);
+    expect(dryRunSummary.uniqueLocalImagesCount).toBe(19);
+
+    const combinedDryRunOutput = `${logs.join('\n')}\n${JSON.stringify(dryRunSummary)}`;
+    expect(combinedDryRunOutput).not.toContain(testSecret);
+
+    const failingClient: SanitySeedClient = {
+      async fetch() {
+        throw new Error(
+          `401 Unauthorized — Authorization: Bearer ${testSecret}`,
+        );
+      },
+      transaction() {
+        throw new Error(`Transaction failed with Bearer ${testSecret}`);
+      },
+      assets: {
+        async upload() {
+          throw new Error(`Upload failed with Authorization: Bearer ${testSecret}`);
+        },
+      },
+    };
+
+    try {
+      await runClinicSeed({
+        mode: 'apply',
+        confirmBackup: true,
+        sanityClient: failingClient,
+      });
+      expect.fail('Expected runClinicSeed to throw on failingClient');
+    } catch (thrown) {
+      const errorText = String(thrown);
+      expect(errorText).not.toContain(testSecret);
+      expect(errorText).toContain('[REDACTED]');
+    }
+
+    try {
+      await runClinicSeed({
+        mode: 'rollback',
+        confirmRollback: true,
+        sanityClient: failingClient,
+      });
+      expect.fail('Expected rollback to throw on failingClient');
+    } catch (thrown) {
+      const errorText = String(thrown);
+      expect(errorText).not.toContain(testSecret);
+      expect(errorText).toContain('[REDACTED]');
+    }
+  });
+
+  it('aborts --apply without --confirm-backup and --rollback without --confirm-rollback with zero Sanity calls', async () => {
+    let touchedSanity = false;
+    const guardClient: SanitySeedClient = {
+      async fetch() {
+        touchedSanity = true;
+        return [] as never;
+      },
+      transaction() {
+        touchedSanity = true;
+        throw new Error('must not touch transaction');
+      },
+      assets: {
+        async upload() {
+          touchedSanity = true;
+          throw new Error('must not touch upload');
+        },
+      },
+    };
+
+    await expect(
+      runClinicSeed({
+        mode: 'apply',
+        confirmBackup: false,
+        sanityClient: guardClient,
+      }),
+    ).rejects.toThrow(/--confirm-backup/);
+
+    await expect(
+      runClinicSeed({
+        mode: 'rollback',
+        confirmRollback: false,
+        sanityClient: guardClient,
+      }),
+    ).rejects.toThrow(/--confirm-rollback/);
+
+    expect(touchedSanity).toBe(false);
+  });
+});
