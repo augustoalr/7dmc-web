@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-02 12:56 GST por Manager
+Última actualización: 2026-12-02 14:22 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-11 [DELICADA] — Flujo inteligente de citas (/book) + WhatsApp contextual + POST /api/appointments` (conversación `"T-11 citas"`, rama `t-11-booking-flow-api`; prompt validado `APTO` por el Revisor tras 9 hallazgos).
-- Bloqueado por el humano: Ninguno para desarrollar y validar el PR (`T-10` fusionada en `d5d33fd` tras aprobación del Revisor). Más adelante, para activar envíos reales por email y CMS en vivo, Augusto creará sus cuentas gratuitas de Sanity y Resend.
-- Próxima tarea propuesta: Revisión de PR de `T-11` (con Revisor obligatorio `R-02`) y luego `T-12` (Auditoría de rendimiento Lighthouse, accesibilidad, SEO técnico y cierre Demo `v0.1.0`).
+- En curso: `T-12 — Auditoría de rendimiento, accesibilidad, SEO técnico (sitemap.xml, robots.txt, MedicalClinic JSON-LD) y cierre Demo v0.1.0` (conversación `"T-12 demo"`, rama `t-12-qa-seo-demo-v010`).
+- Bloqueado por el humano: Ninguno para desarrollar y verificar `T-12` (`T-11` fusionada en `34572ed`, `APROBADO` por el Revisor al primer intento con 179 tests). Al fusionar `T-12`, Augusto hará la prueba funcional completa de la Demo `v0.1.0` (`R-18`) para etiquetar `v0.1.0`.
+- Próxima tarea propuesta: Revisión de PR de `T-12`, prueba funcional completa de Augusto (`v0.1.0`), y posteriormente `T-13 [DELICADA]` (Producción comercial Nivel 3 + páginas legales, solo tras aprobación del cliente).
 
 ## Tabla de tareas
 
@@ -23,8 +23,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-08 Ofertas, Paquetes y `Careers` | T-08 ofertas | t-08-offers-careers | — (en serie) | #24 | ✅ Fusionada | 2026-12-01 | 2026-12-02 (`f35631c`) | 1 | 0 | CI + Vercel verdes al 1.er intento (128 tests, `/offers` + `/careers`) |
 | T-09 Blog (listado, filtros y artículo) | T-09 blog | t-09-blog-editorial | — (en serie) | #26 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`2a65d2d`) | 1 | 0 | CI + Vercel verdes al 1.er intento (139 tests, `/blog` + `/blog/[slug]`) |
 | T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | #28 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`d5d33fd`) | 2 | 10 | `[DELICADA]` Revisor `APROBADO` en `a0a7c45`; 8 hallazgos en prompt + 2 bloqueantes en PR corregidos |
-| T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 9 | `[DELICADA]` Prompt `APTO` por Revisor tras 9 hallazgos; `/book` + `POST /api/appointments` |
-| T-12 QA rendimiento/SEO + `v0.1.0` demo | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | Depende de T-05..T-11 |
+| T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | #30 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`34572ed`) | 1 | 9 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`48c0266`, 179 tests, 0 bloqueantes) |
+| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 0 | `sitemap.xml`, `robots.txt`, `MedicalClinic` JSON-LD, `not-found`, QA y `CHANGELOG.md` |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -44,4 +44,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 6
-- CI verde al primer intento: 11 / 11 · Lecciones anotadas: 12
+- CI verde al primer intento: 12 / 12 · Lecciones anotadas: 13
