@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-02 18:28 GST por Manager
+Última actualización: 2026-12-02 19:38 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna tarea de código abierta (`T-01` a `T-12B` 100 % fusionadas en `main`, 25 suites / 199 tests en verde).
-- Bloqueado por el humano: Ejecución local de carga inicial en Sanity por Augusto (`seed-clinic` de 54 documentos + `migrate-blog` de 179 artículos con su `SANITY_API_WRITE_TOKEN` temporal en `.env.local`) y prueba en vivo de `/studio`, `/blog` y `/book` con Resend.
-- Próxima tarea propuesta: Tras comprobar `/studio`, `/blog` y `/book` en vivo con datos reales de Sanity y recibir OK del cliente de 7DMC, iniciar `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
+- En curso: Ninguna tarea abierta (**Demo conectada 100 % en vivo a Sanity CMS + Resend validada `PASÓ` por Augusto**: 54 fichas de la clínica + 180 artículos reales del blog + 198 imágenes en Sanity CDN, `/studio` editable y `/book` enviando correos reales).
+- Bloqueado por el humano: Presentación de la demo al cliente de 7DMC y su aprobación comercial antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales, dominio `7dmc.ae`, plan comercial y rotación obligatoria de `RESEND_API_KEY`).
+- Próxima tarea propuesta: Tras el OK del cliente de 7DMC (o ajustes de contenido/diseño que pida), iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -25,7 +25,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | #28 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`d5d33fd`) | 2 | 10 | `[DELICADA]` Revisor `APROBADO` en `a0a7c45`; 8 hallazgos en prompt + 2 bloqueantes en PR corregidos |
 | T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | #30 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`34572ed`) | 1 | 9 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`48c0266`, 179 tests, 0 bloqueantes) |
 | T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests); prueba final Augusto `PASÓ` (`R-18`) → tag `v0.1.0` (+ enlace `BLOG` en Header PR #35 `cc1e822`) |
-| T-12B Carga inicial (*seed*) clínica Sanity | T-12B seed | t-12b-sanity-clinic-seed | — (en serie) | #37 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`282fd8b`) | 1 | 5 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`bbb5837`, 199 tests, 54 docs + `logo` opcional) |
+| T-12B Carga inicial (*seed*) clínica Sanity | T-12B seed | t-12b-sanity-clinic-seed | — (en serie) | #37 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`282fd8b`) | 1 | 5 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`bbb5837`, 199 tests); 253 docs + 198 imágenes cargados en Sanity + prueba en vivo `PASÓ` (`R-18`) |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
