@@ -55,6 +55,7 @@ export const enDictionary: Dictionary = {
       doctors: 'Doctors',
       insurance: 'Insurance',
       offers: 'Offers',
+      blog: 'Blog',
       careers: 'Careers',
     },
     bookAppointmentCta: 'Book Appointment',
@@ -745,6 +746,94 @@ export const enDictionary: Dictionary = {
       emailBody:
         'Dear 7DMC Recruitment Team,\n\nI would like to express my interest in joining 7 Dimensions Medical Centre in Dubai.\n\n- Specialty / Role:\n- DHA / MOH License Status:\n- Preferred Branch (Arjan / Jumeirah / Either):\n\nPlease find my updated CV attached in PDF format.\n\nKind regards,',
       emailFallbackNote: 'Please send your updated CV directly to info@7dmc.ae.',
+    },
+  },
+  blogPage: {
+    metadata: {
+      title: 'Medical Journal & Health Guides in Dubai | 7 Dimensions Medical Centre',
+      description:
+        'Read evidence-based medical, dental, dermatology, and family wellness articles authored by DHA & MOH licensed specialists at 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai.',
+      detailTitleTemplate: '{title} | 7DMC Medical Journal',
+      detailDescriptionFallbackTemplate:
+        'Read {title} — clinical guidance from 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbBlog: 'Blog',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    coverFallback: {
+      eyebrow: '7DMC Medical Journal',
+      subtitle: 'Clinical Notes · Dubai',
+    },
+    card: {
+      readTimeTemplate: '{minutes} min read',
+      readArticleCta: 'Read article',
+      allBranchesLabel: 'Arjan & Jumeirah',
+      uncategorizedLabel: 'Clinical Notes',
+    },
+    index: {
+      eyebrow: 'Medical Journal · Dubai',
+      heading: 'Clinical Notes & Patient Guides',
+      intro:
+        'Evidence-based articles from our DHA & MOH licensed physicians, dentists, and dermatologists across Arjan and Jumeirah.',
+      directoryEyebrow: '01 — Editorial Archive',
+      directoryHeading: 'Explore Articles',
+      categoryFilterLabel: 'Topic',
+      allCategoriesLabel: 'All Topics',
+      branchFilterLabel: 'Clinic Branch',
+      allBranchesLabel: 'All Branches',
+      searchLabel: 'Search articles',
+      searchPlaceholder:
+        'Search by topic, title, or specialist (e.g. check-up, Invisalign, skin)',
+      clearSearchCta: 'Clear search',
+      countTemplate: 'Showing {count} of {total} articles',
+      pageIndicatorTemplate: 'Page {current} of {total}',
+      previousPageCta: 'Previous',
+      nextPageCta: 'Next',
+      paginationAriaLabel: 'Blog pagination',
+      noMatchesBadge: 'No matches',
+      noMatchesTitle: 'No articles match your current filters',
+      noMatchesDescription:
+        'Adjust your topic, clinic branch, or search term to explore all published patient guides from 7 Dimensions Medical Centre.',
+      resetFiltersCta: 'Reset filters',
+      errorBadge: 'Unavailable',
+      errorTitle: 'Unable to load blog articles',
+      errorDescription:
+        'Our medical journal is temporarily unavailable. Please refresh shortly or contact reception directly.',
+      emptyBadge: 'Journal Updating',
+      emptyTitle: 'No articles published yet',
+      emptyDescription:
+        'Clinical articles and preventive guides from our Dubai specialists will appear here once published.',
+    },
+    detail: {
+      readTimeTemplate: '{minutes} min read',
+      publishedLabel: 'Published',
+      branchesLabel: 'Clinics',
+      allBranchesLabel: 'Arjan & Jumeirah',
+      uncategorizedLabel: 'Clinical Notes',
+      authorEyebrow: 'Written & Reviewed By',
+      viewDoctorProfileCta: 'View specialist profile',
+      bookingEyebrow: 'Private Consultation',
+      bookingHeadingWithDoctorTemplate: 'Consult with {doctor}',
+      bookingHeadingDefault: 'Speak with our clinical team',
+      bookingDescription:
+        'Have questions related to this article? Request a private consultation at our Arjan or Jumeirah clinic, or message reception directly on WhatsApp.',
+      selectBranchLabel: 'Preferred clinic',
+      selectBranchAriaLabel: 'Select clinic branch for consultation',
+      bookWithDoctorTemplate: 'Book with {doctor}',
+      bookAppointmentCta: 'Book Appointment',
+      whatsappCta: 'WhatsApp Reception',
+      whatsappUnavailable: 'WhatsApp unavailable',
+      whatsappMessageWithAuthorTemplate:
+        'Hello 7DMC, I read "{title}" and would like to book a consultation with {doctor} at the {branch} branch.',
+      whatsappMessageDefaultTemplate:
+        'Hello 7DMC, I read "{title}" and would like to book a consultation at the {branch} branch.',
+      relatedEyebrow: 'Continue Reading',
+      relatedHeading: 'Related Articles',
+      backToBlogCta: 'Back to all articles',
+      postErrorBadge: 'Unavailable',
+      postErrorTitle: 'Unable to load this article',
+      postErrorDescription:
+        'We could not retrieve this article right now. Please return to the blog archive or try again shortly.',
     },
   },
   homePreview: {

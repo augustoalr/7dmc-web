@@ -4,6 +4,7 @@ export const SITE_ROUTES = {
   services: '/services',
   doctors: '/doctors',
   offers: '/offers',
+  blog: '/blog',
   insurance: '/insurance',
   careers: '/careers',
   testimonials: '/#testimonials',
@@ -73,6 +74,15 @@ export function getDoctorsByServiceHref(serviceSlug: string): string {
   return `${SITE_ROUTES.doctors}?service=${encodeURIComponent(normalized)}`;
 }
 
+export function getBlogPostHref(slug: string): string {
+  const normalized = slug.trim();
+  if (!normalized) {
+    return SITE_ROUTES.blog;
+  }
+
+  return `${SITE_ROUTES.blog}/${encodeURIComponent(normalized)}`;
+}
+
 /**
  * Prepares booking intent parameters without triggering a 404 before /book lands in T-11.
  * In T-11, update the base path below from `/` + `#book-cta` to `/book`.
@@ -105,7 +115,7 @@ export function buildBookingIntentHref(
 
 export type PrimaryNavKey = 'locations' | 'services' | 'doctors' | 'insurance';
 
-export type FooterNavKey = PrimaryNavKey | 'offers' | 'careers';
+export type FooterNavKey = PrimaryNavKey | 'offers' | 'blog' | 'careers';
 
 export interface PrimaryNavItem {
   readonly id: PrimaryNavKey;
@@ -127,5 +137,6 @@ export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
 export const FOOTER_NAV_ITEMS: readonly FooterNavItem[] = [
   ...PRIMARY_NAV_ITEMS,
   { id: 'offers', href: SITE_ROUTES.offers },
+  { id: 'blog', href: SITE_ROUTES.blog },
   { id: 'careers', href: SITE_ROUTES.careers },
 ] as const;
