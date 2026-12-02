@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-02 15:20 GST por Manager
+Última actualización: 2026-12-02 17:32 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna tarea de código abierta (**Demo `v0.1.0` cerrada y validada `PASÓ` por Augusto**, `T-01` a `T-12` 100 % fusionadas en `main`, 24 suites / 191 tests en verde, tag `v0.1.0` publicado).
-- Bloqueado por el humano: Decisión de producto de Augusto sobre subir `Blog` al menú superior (recomendado como 5.º enlace) y, más adelante, cuentas gratuitas de Sanity/Resend + aprobación del cliente antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3 + páginas legales).
-- Próxima tarea propuesta: Si Augusto aprueba subir `Blog` al menú superior, aplicar ese ajuste ligero; y cuando el cliente apruebe el paso a producción comercial, iniciar `T-13 [DELICADA]` con validación previa del Revisor.
+- En curso: `T-12B [DELICADA] — Script idempotente de carga inicial (seed) de la clínica 7DMC en Sanity CMS` (conversación `"T-12B seed"`, rama `t-12b-sanity-clinic-seed`; prompt validado `APTO` por el Revisor tras 5 hallazgos).
+- Bloqueado por el humano: Ninguno para desarrollar `T-12B` (cuentas gratuitas de Sanity y Resend ya creadas y conectadas por Augusto; al fusionar `T-12B`, Augusto ejecutará los comandos locales de carga inicial + migración de los 179 artículos).
+- Próxima tarea propuesta: Revisión de PR de `T-12B` (con Revisor obligatorio `R-02`), carga real en Sanity (54 docs clínica + 179 artículos blog) y verificación en vivo de `/studio`, `/blog` y `/book`.
 
 ## Tabla de tareas
 
@@ -24,7 +24,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-09 Blog (listado, filtros y artículo) | T-09 blog | t-09-blog-editorial | — (en serie) | #26 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`2a65d2d`) | 1 | 0 | CI + Vercel verdes al 1.er intento (139 tests, `/blog` + `/blog/[slug]`) |
 | T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | #28 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`d5d33fd`) | 2 | 10 | `[DELICADA]` Revisor `APROBADO` en `a0a7c45`; 8 hallazgos en prompt + 2 bloqueantes en PR corregidos |
 | T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | #30 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`34572ed`) | 1 | 9 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`48c0266`, 179 tests, 0 bloqueantes) |
-| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests); prueba final Augusto `PASÓ` (`R-18`) → tag `v0.1.0` |
+| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests); prueba final Augusto `PASÓ` (`R-18`) → tag `v0.1.0` (+ enlace `BLOG` en Header PR #35 `cc1e822`) |
+| T-12B Carga inicial (*seed*) clínica Sanity | T-12B seed | t-12b-sanity-clinic-seed | — (en serie) | — | 🛠️ En curso | 2026-12-02 | — | 0 | 5 | `[DELICADA]` Prompt `APTO` por Revisor tras 5 hallazgos; 54 docs reales + `logo` opcional |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -32,10 +33,11 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 ## Pendiente del humano
 - [x] Fase D en GitHub completada (repositorio `augustoalr/7dmc-web`, CI `verify` y protección de `main` verificados).
 - [x] Conectar `augustoalr/7dmc-web` en cuenta gratuita de **Vercel** (Hobby solo demo) y probar la URL en móvil (`T-03`, `PASÓ`).
-- [ ] Crear cuentas gratuitas externas restantes cuando toque: **Sanity** (para cargar fotos/contenido real en `/studio`) y **Resend** (`T-11`).
+- [x] Crear cuentas gratuitas externas de **Sanity** y **Resend** y configurar variables en Vercel (listo 2026-12-02).
+- [ ] **Rotación pendiente (`R-11`):** rotar `RESEND_API_KEY` de demo (expuesta en chat 2026-12-02) **antes** de pasar a producción comercial (`T-13`).
 
 ## Problemas abiertos conocidos
-- Ninguno todavía (repositorio recién inicializado).
+- **`RESEND_API_KEY` de demo expuesta en chat (2026-12-02, `R-11`):** Augusto decidió mantenerla temporalmente en modo demo sandbox; **bloqueante obligatorio rotarla antes de `T-13` (producción comercial Nivel 3)**.
 
 ## Documentos pendientes
 - ~~`docs/DEPLOY.md`~~ → ✅ Creado en `T-03` (PR #9, `a8985a2`).
@@ -43,5 +45,5 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 - Páginas legales (`Privacidad`, `Términos de Uso`, `Protección de Datos` EAU/DHA) → `T-13`, antes de pasar a producción comercial con pacientes reales.
 
 ## Métricas (actualizar al cerrar cada tarea)
-- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 6
-- CI verde al primer intento: 13 / 13 · Lecciones anotadas: 14
+- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 7
+- CI verde al primer intento: 14 / 14 · Lecciones anotadas: 14
