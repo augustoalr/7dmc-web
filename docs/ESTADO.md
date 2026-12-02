@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-02 14:58 GST por Manager
+Última actualización: 2026-12-02 15:20 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna tarea de código abierta (`T-01` a `T-12` 100 % fusionadas en `main`, 24 suites / 191 tests en verde; Demo `v0.1.0` desplegada en Vercel).
-- Bloqueado por el humano: Prueba funcional final de Augusto sobre la Demo `v0.1.0` en móvil/escritorio (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`) para registrar el cierre en `docs/PRUEBAS.md` y crear el tag `v0.1.0`. Después: cuentas gratuitas de Sanity/Resend (si quiere activar CMS/emails en vivo) y aprobación del cliente antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3 + páginas legales).
-- Próxima tarea propuesta: Tras el `PASÓ` de Augusto, etiquetar `v0.1.0` (y cuando el cliente apruebe el paso a producción comercial, iniciar `T-13 [DELICADA]` con validación previa del Revisor).
+- En curso: Ninguna tarea de código abierta (**Demo `v0.1.0` cerrada y validada `PASÓ` por Augusto**, `T-01` a `T-12` 100 % fusionadas en `main`, 24 suites / 191 tests en verde, tag `v0.1.0` publicado).
+- Bloqueado por el humano: Decisión de producto de Augusto sobre subir `Blog` al menú superior (recomendado como 5.º enlace) y, más adelante, cuentas gratuitas de Sanity/Resend + aprobación del cliente antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3 + páginas legales).
+- Próxima tarea propuesta: Si Augusto aprueba subir `Blog` al menú superior, aplicar ese ajuste ligero; y cuando el cliente apruebe el paso a producción comercial, iniciar `T-13 [DELICADA]` con validación previa del Revisor.
 
 ## Tabla de tareas
 
@@ -24,7 +24,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-09 Blog (listado, filtros y artículo) | T-09 blog | t-09-blog-editorial | — (en serie) | #26 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`2a65d2d`) | 1 | 0 | CI + Vercel verdes al 1.er intento (139 tests, `/blog` + `/blog/[slug]`) |
 | T-10 Migración de artículos + 301 SEO | T-10 migracion | t-10-blog-migration-redirects | — (en serie) | #28 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`d5d33fd`) | 2 | 10 | `[DELICADA]` Revisor `APROBADO` en `a0a7c45`; 8 hallazgos en prompt + 2 bloqueantes en PR corregidos |
 | T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | #30 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`34572ed`) | 1 | 9 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`48c0266`, 179 tests, 0 bloqueantes) |
-| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests, SEO, 404, `CHANGELOG.md`; falta `PASÓ` de Augusto para tag `v0.1.0`) |
+| T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests); prueba final Augusto `PASÓ` (`R-18`) → tag `v0.1.0` |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`

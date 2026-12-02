@@ -35,11 +35,11 @@
 
 ## Checklist de prueba final Demo `v0.1.0` (Augusto)
 Validar en **móvil real (`~390px`)** y **escritorio (`1440px`)** sobre la URL de Vercel Preview:
-- [ ] **1. Portada y navegación móvil:** Hero *Quiet Luxury* carga en el primer pantallazo sin pantalla en blanco ni solapamientos; selector `Arjan | Jumeirah`, menú móvil y modal `Play Clinic Film` funcionan con fluidez.
-- [ ] **2. Sedes, Aseguradoras, Especialidades y Equipo:** Explorar `/locations/arjan` y `/locations/jumeirah` (mapa bajo demanda y teléfonos), buscar en `/insurance`, filtrar `/services` (17) y `/doctors` (16) sin imágenes rotas ni rostros cortados.
-- [ ] **3. Ofertas, Careers y Blog:** Comprobar `/offers`, `/careers` (enlace `mailto:` limpio), `/blog` (buscador, filtros, paginación y lectura de artículo sin portadas rotas) y una URL inexistente (muestra la página editorial `404` con accesos rápidos).
-- [ ] **4. Flujo de cita `/book` + WhatsApp contextual:** Completar los 3 pasos eligiendo sede, especialidad/doctor y fecha/franja; comprobar validación de campos, confirmación o aviso honesto en preview y que el botón de WhatsApp abre el número de la sede elegida con los datos pre-rellenados.
-- [ ] **5. SEO técnico, redirecciones y `/studio`:** Verificar `/robots.txt`, `/sitemap.xml`, redirección `301` de `/enquire-now` → `/book` y `/blogs` → `/blog`, y acceso/aviso limpio en `/studio`.
+- [x] **1. Portada y navegación móvil:** Hero *Quiet Luxury* carga en el primer pantallazo sin pantalla en blanco ni solapamientos; selector `Arjan | Jumeirah`, menú móvil y modal `Play Clinic Film` funcionan con fluidez.
+- [x] **2. Sedes, Aseguradoras, Especialidades y Equipo:** Explorar `/locations/arjan` y `/locations/jumeirah` (mapa bajo demanda y teléfonos), buscar en `/insurance`, filtrar `/services` (17) y `/doctors` (16) sin imágenes rotas ni rostros cortados.
+- [x] **3. Ofertas, Careers y Blog:** Comprobar `/offers`, `/careers` (enlace `mailto:` limpio), `/blog` (buscador, filtros, paginación y lectura de artículo sin portadas rotas) y una URL inexistente (muestra la página editorial `404` con accesos rápidos).
+- [x] **4. Flujo de cita `/book` + WhatsApp contextual:** Completar los 3 pasos eligiendo sede, especialidad/doctor y fecha/franja; comprobar validación de campos, confirmación o aviso honesto en preview y que el botón de WhatsApp abre el número de la sede elegida con los datos pre-rellenados.
+- [x] **5. SEO técnico, redirecciones y `/studio`:** Verificar `/robots.txt`, `/sitemap.xml`, redirección `301` de `/enquire-now` → `/book` y `/blogs` → `/blog`, y acceso/aviso limpio en `/studio`.
 
 ## Registro de pruebas manuales
 
@@ -48,4 +48,4 @@ Validar en **móvil real (`~390px`)** y **escritorio (`1440px`)** sobre la URL d
 | 2026-12-01 | T-03 | Deploy automático en Vercel + abrir `/`, `/api/health` y `/studio` en móvil real | Carga sin errores 5xx, `Sample data` visible, `/api/health` responde `{"status":"ok","cmsConfigured":false}`, `/studio` muestra aviso limpio | Verificado por Augusto en Vercel móvil | `PASÓ` |
 | 2026-12-01 | T-04 | Prueba funcional de la Home en móvil real (Vercel) | Carga sin pantallas blancas, selector de sede y menú móvil operativos | Funcionalmente `PASÓ`; Augusto pidió pausa de producto para rediseñar hacia estilo lujoso Propuesta A (`T-04B`) con activos reales de `7dmc.ae` | `PASÓ` |
 | 2026-12-01 | T-04B | Prueba visual y funcional del rediseño *Quiet Luxury* (Propuesta A) en móvil real | Logo original, Hero full-bleed luminoso, selector Arjan/Jumeirah sin cajas, modal `Play Clinic Film`, 6 médicos reales y Home limpia | Aprobado visual y funcionalmente por Augusto en Vercel móvil | `PASÓ` |
-| 2026-12-02 | T-12 | Validación integral Demo `v0.1.0` (los 5 flujos críticos en móvil `~390px` y escritorio + `/robots.txt`, `/sitemap.xml` y 404 editorial) | Todos los flujos críticos, SEO técnico y experiencia visual aprobados sin errores en Vercel Preview | — | `Pendiente de prueba de Augusto` |
+| 2026-12-02 | T-12 | Validación integral Demo `v0.1.0` (los 5 flujos críticos en móvil `~390px` y escritorio + `/robots.txt`, `/sitemap.xml` y 404 editorial) | Todos los flujos críticos, SEO técnico y experiencia visual aprobados sin errores en Vercel Preview | Aprobado por Augusto en Vercel (`v0.1.0`); preguntó si subir el enlace del Blog al menú superior | `PASÓ` |
