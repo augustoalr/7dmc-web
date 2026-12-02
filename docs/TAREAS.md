@@ -127,9 +127,9 @@ Reglas: tareas pequeñas (1–2 días como máximo). Marca `[DELICADA]` si toca 
   - [ ] `pnpm verify` en verde.
 - **Depende de:** `T-04`
 - **Marca:** —
-- **Estado:** ⏳
+- **Estado:** ✅
 
-## T-10 — Migración de todos los artículos del blog actual (~17–20) y redirecciones SEO `301`
+## T-10 — Migración de todos los artículos del blog actual (179 reales auditados) y redirecciones SEO `301`
 - **Historia de usuario:** Como dueño del producto quiero migrar todos los artículos existentes de `7dmc.ae` y redirigir las URLs antiguas para no perder ni una visita de Google al cambiar de plataforma.
 - **Objetivo:** Escribir un script idempotente y auditable para migrar los ~17–20 artículos reales de `https://7dmc.ae/blogs/` a Sanity (limpiando HTML sucio de Elementor, recuperando portadas y añadiendo `alt` descriptivos), y configurar redirecciones `301` en `next.config` desde todas las rutas antiguas de WordPress (`/blogs/`, `/enquire-now/`, `/medical-services/...`, `/doctor-profile/`, etc.).
 - **Criterios de aceptación:**
