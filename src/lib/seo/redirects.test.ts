@@ -167,7 +167,18 @@ describe('next.config.ts SEO redirects integrity and safety', () => {
     });
   });
 
-  it('resolves audited ASCII blog slugs and the Arabic post 2091 (both encoded and decoded)', () => {
+  it('resolves audited ASCII blog slugs and the Arabic post 2091 (both encoded and decoded)', async () => {
+    const configuredRedirects = await nextConfig.redirects?.();
+    const arabicRule = configuredRedirects?.find(
+      (rule) => rule.destination === `/blog/${LEGACY_ARABIC_POST_REDIRECT.destinationSlug}`,
+    );
+    expect(arabicRule).toEqual({
+      source: `/${LEGACY_ARABIC_POST_REDIRECT.encodedSlug}`,
+      destination: `/blog/${LEGACY_ARABIC_POST_REDIRECT.destinationSlug}`,
+      permanent: true,
+    });
+    expect(arabicRule?.source).toMatch(/^\/[a-z0-9%-]+$/);
+
     expect(resolveLegacyRedirect('/invisalign-in-dubai')).toMatchObject({
       destination: '/blog/invisalign-in-dubai',
       permanent: true,

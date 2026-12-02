@@ -24,6 +24,10 @@ export interface SafeFetchOptions {
   readonly maxRedirectHops?: number;
   readonly timeoutMs?: number;
   readonly accept?: string;
+  readonly validateContentType?: (
+    contentType: string | null,
+    url: string,
+  ) => void;
 }
 
 export interface StreamedFetchResult {
@@ -154,12 +158,24 @@ export async function safeFetchWordPressResource(
       );
     }
 
+    const contentType = response.headers.get('content-type');
+    if (options.validateContentType) {
+      try {
+        options.validateContentType(contentType, currentUrl);
+      } catch (validationError) {
+        if (response.body) {
+          await response.body.cancel().catch(() => undefined);
+        }
+        throw validationError;
+      }
+    }
+
     const buffer = await readResponseWithByteLimit(response, maxBytes);
 
     return {
       url: currentUrl,
       status: response.status,
-      contentType: response.headers.get('content-type'),
+      contentType,
       headers: response.headers,
       buffer,
     };
@@ -197,6 +213,13 @@ export async function downloadWordPressImage(
   const result = await safeFetchWordPressResource(rawImageUrl, {
     ...options,
     accept: 'image/avif,image/webp,image/png,image/jpeg,image/gif,*/*;q=0.1',
+    validateContentType: (contentType, url) => {
+      if (!parseAllowedImageMimeType(contentType)) {
+        throw new Error(
+          `Rejected image MIME type "${contentType ?? 'unknown'}" from ${url}.`,
+        );
+      }
+    },
   });
 
   const mimeType = parseAllowedImageMimeType(result.contentType);

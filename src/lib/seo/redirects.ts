@@ -143,10 +143,11 @@ export function buildLegacyRedirects(): LegacyRedirectRule[] {
     }),
   );
 
-  // Next.js matches redirects against decoded UTF-8 pathnames using path-to-regexp.
-  // Using the decoded UTF-8 slug handles both percent-encoded and Unicode URL requests cleanly.
+  // Next.js 16 matches redirect sources against percent-encoded pathnames via path-to-regexp
+  // (case-insensitive by default), so using the ASCII percent-encoded slug matches /%d9%85...,
+  // /%D9%85..., and Unicode incoming requests without returning 404.
   const arabicPostRedirect: LegacyRedirectRule = {
-    source: `/${LEGACY_ARABIC_POST_REDIRECT.decodedSlug}`,
+    source: `/${LEGACY_ARABIC_POST_REDIRECT.encodedSlug}`,
     destination: `/blog/${LEGACY_ARABIC_POST_REDIRECT.destinationSlug}`,
     permanent: true,
   };
@@ -192,7 +193,7 @@ export function resolveLegacyRedirect(
   const rules = buildLegacyRedirects();
 
   for (const rule of rules) {
-    if (rule.source === normalized) {
+    if (normalizePathnameForLookup(rule.source) === normalized) {
       return {
         source: rule.source,
         destination: rule.destination,

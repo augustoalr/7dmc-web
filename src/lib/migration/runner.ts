@@ -291,9 +291,9 @@ export async function runBlogMigration(
           return created.client;
         })();
 
-      // Step 1 (reverse referential order): delete migrated posts first.
+      // Step 1 (reverse referential order): delete migrated posts first using exact prefix match.
       const postIds = await client.fetch<readonly string[]>(
-        '*[_type == "post" && _id match "post-wp-*"]._id',
+        '*[_type == "post" && string::startsWith(_id, "post-wp-")]._id',
       );
       for (const batch of chunkArray(postIds, COMMIT_BATCH_SIZE)) {
         const tx = client.transaction();
@@ -303,12 +303,12 @@ export async function runBlogMigration(
         await tx.commit();
       }
 
-      // Step 2: query migrated categories and delete ONLY those with zero remaining references.
+      // Step 2: query migrated categories by exact prefix and delete ONLY those with zero remaining references.
       const allMigratedCategoryIds = await client.fetch<readonly string[]>(
-        '*[_type == "blogCategory" && _id match "blogCategory-*"]._id',
+        '*[_type == "blogCategory" && string::startsWith(_id, "blogCategory-")]._id',
       );
       const unreferencedCategoryIds = await client.fetch<readonly string[]>(
-        '*[_type == "blogCategory" && _id match "blogCategory-*" && count(*[references(^._id)]) == 0]._id',
+        '*[_type == "blogCategory" && string::startsWith(_id, "blogCategory-") && count(*[references(^._id)]) == 0]._id',
       );
 
       for (const batch of chunkArray(unreferencedCategoryIds, COMMIT_BATCH_SIZE)) {

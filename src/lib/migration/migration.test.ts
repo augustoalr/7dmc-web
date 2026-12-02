@@ -180,6 +180,17 @@ describe('HTML/Elementor to Portable Text converter', () => {
     expect(shortFallbackExcerpt.length).toBeGreaterThanOrEqual(10);
     expect(shortFallbackExcerpt.length).toBeLessThanOrEqual(320);
   });
+
+  it('ignores data-href attributes on Elementor anchors and reads only the real href attribute', () => {
+    const html =
+      '<p>Read <a data-href="https://evil.example/track" href="https://7dmc.ae/services/dental-care">Dental Care</a> and <a data-href="https://evil.example/only-data">Plain Label</a>.</p>';
+    const blocks = convertWordPressHtmlToPortableText(html, 'Fallback excerpt text.');
+
+    expect(blocks).toHaveLength(1);
+    expect(blocks[0]?.markDefs).toHaveLength(1);
+    expect(blocks[0]?.markDefs[0]?.href).toBe('https://7dmc.ae/services/dental-care');
+    expect(JSON.stringify(blocks)).not.toContain('evil.example');
+  });
 });
 
 describe('SSRF guard, streaming byte limit, and raster MIME allowlist', () => {
@@ -251,10 +262,24 @@ describe('SSRF guard, streaming byte limit, and raster MIME allowlist', () => {
     expect(parseAllowedImageMimeType('image/svg+xml')).toBeNull();
     expect(parseAllowedImageMimeType('text/html; charset=utf-8')).toBeNull();
 
+    let svgPullCount = 0;
+    let svgCancelled = false;
     const svgFetch: FetchLike = async () =>
-      createChunkedResponse(
-        [Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>')],
-        'image/svg+xml',
+      new Response(
+        new ReadableStream<Uint8Array>(
+          {
+            pull(controller) {
+              svgPullCount += 1;
+              controller.enqueue(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>'));
+              controller.close();
+            },
+            cancel() {
+              svgCancelled = true;
+            },
+          },
+          { highWaterMark: 0 },
+        ),
+        { status: 200, headers: { 'content-type': 'image/svg+xml' } },
       );
 
     await expect(
@@ -262,6 +287,9 @@ describe('SSRF guard, streaming byte limit, and raster MIME allowlist', () => {
         fetchImpl: svgFetch,
       }),
     ).rejects.toThrow(/Rejected image MIME type/i);
+    // Content-Type must be rejected and stream cancelled BEFORE consuming body chunks
+    expect(svgPullCount).toBe(0);
+    expect(svgCancelled).toBe(true);
 
     const htmlFetch: FetchLike = async () =>
       createChunkedResponse([Buffer.from('<html>not an image</html>')], 'text/html');
@@ -279,6 +307,7 @@ describe('Schema mapping, commit/rollback order, fallback deduplication, and ide
     categories: [
       { id: 1, name: 'Uncategorized', slug: 'uncategorized' },
       { id: 24, name: 'Dental &amp; Care', slug: 'dental' },
+      { id: 25, name: 'Women’s Health', slug: 'womens-health' },
       {
         id: 34,
         name: 'المدونات',
@@ -358,6 +387,30 @@ describe('Schema mapping, commit/rollback order, fallback deduplication, and ide
     expect(arabicDraft?.slug.current).toBe(ARABIC_LEGACY_POST_SLUG);
     expect(arabicDraft?.category._ref).toBe(ARABIC_CATEGORY_ID);
 
+    // English category with typographic apostrophe must NOT be misclassified as arabic-journal
+    const typographicCategoryPlan = buildMigrationPlan({
+      categories: sampleDataset.categories,
+      posts: [
+        {
+          id: 103,
+          slug: 'womens-preventive-care',
+          date_gmt: '2025-03-10T10:00:00',
+          title: { rendered: 'Women’s Preventive Care in Dubai' },
+          excerpt: { rendered: '<p>Preventive guidance tailored for women.</p>' },
+          content: { rendered: '<p>Comprehensive clinical consultations in Dubai.</p>' },
+          categories: [25],
+        },
+      ],
+    });
+    expect(typographicCategoryPlan.postDrafts[0]?.category._ref).toBe(
+      'blogCategory-womens-health',
+    );
+    expect(
+      typographicCategoryPlan.categories.some(
+        (cat) => cat._id === 'blogCategory-womens-health' && cat.name === 'Women’s Health',
+      ),
+    ).toBe(true);
+
     // Explicitly verify validator rejects slugs > 128 chars
     const invalidSlugPost = {
       ...plan.postDrafts[0]!,
@@ -375,25 +428,57 @@ describe('Schema mapping, commit/rollback order, fallback deduplication, and ide
     writeFileSync(fixturePath, JSON.stringify(sampleDataset), 'utf8');
 
     const operationLog: string[] = [];
+    const executedQueries: string[] = [];
     const uploadedFilenames: string[] = [];
     const storedDocs = new Map<string, SanityBlogCategoryDocument | SanityPostDocument>();
     const assetsBySha1 = new Map<string, string>();
     let uploadCounter = 0;
 
+    // Seed non-migrated documents that share tokens ("wp", "post", "blogCategory")
+    // to verify exact string::startsWith() rollback never touches manual docs.
+    storedDocs.set('custom-wp-post-9', {
+      _id: 'custom-wp-post-9',
+      _type: 'post',
+      title: 'Manual Editorial Article',
+      slug: { _type: 'slug', current: 'manual-editorial-article' },
+      coverImage: {
+        _type: 'image',
+        asset: { _type: 'reference', _ref: 'image-manual-1' },
+        alt: 'Manual editorial cover',
+      },
+      excerpt: 'Manual editorial article created directly in Sanity Studio.',
+      body: [],
+      category: { _type: 'reference', _ref: 'manual-blogCategory' },
+      publishedAt: '2025-01-01T00:00:00.000Z',
+      readTimeMinutes: 2,
+      seo: { metaTitle: 'Manual', metaDescription: 'Manual' },
+    });
+    storedDocs.set('manual-blogCategory', {
+      _id: 'manual-blogCategory',
+      _type: 'blogCategory',
+      name: 'Manual Category',
+      slug: { _type: 'slug', current: 'manual-category' },
+      description: 'Created manually in Studio.',
+    });
+
     const fakeSanityClient: SanityMigrationClient = {
       async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        executedQueries.push(query);
         if (query.includes('sanity.imageAsset') && typeof params?.sha1 === 'string') {
           return (assetsBySha1.get(params.sha1) ?? null) as T;
         }
         if (query.includes('coverImage.asset._ref')) {
           return [] as unknown as T;
         }
-        if (query === '*[_type == "post" && _id match "post-wp-*"]._id') {
+        if (query === '*[_type == "post" && string::startsWith(_id, "post-wp-")]._id') {
           return Array.from(storedDocs.values())
             .filter((doc) => doc._type === 'post' && doc._id.startsWith('post-wp-'))
             .map((doc) => doc._id) as unknown as T;
         }
-        if (query === '*[_type == "blogCategory" && _id match "blogCategory-*"]._id') {
+        if (
+          query ===
+          '*[_type == "blogCategory" && string::startsWith(_id, "blogCategory-")]._id'
+        ) {
           return Array.from(storedDocs.values())
             .filter(
               (doc) =>
@@ -401,7 +486,10 @@ describe('Schema mapping, commit/rollback order, fallback deduplication, and ide
             )
             .map((doc) => doc._id) as unknown as T;
         }
-        if (query.includes('count(*[references(^._id)]) == 0')) {
+        if (
+          query ===
+          '*[_type == "blogCategory" && string::startsWith(_id, "blogCategory-") && count(*[references(^._id)]) == 0]._id'
+        ) {
           // Simulate that `blogCategory-dental` is still referenced by a manual non-migrated post
           const referencedByManualPost = new Set(['blogCategory-dental']);
           return Array.from(storedDocs.values())
@@ -498,16 +586,31 @@ describe('Schema mapping, commit/rollback order, fallback deduplication, and ide
 
       // Now verify rollback deletes ALL post-wp-* BEFORE unreferenced blogCategory-*
       operationLog.length = 0;
+      executedQueries.length = 0;
       const rollbackSummary = await runBlogMigration({
         mode: 'rollback',
         confirmRollback: true,
         sanityClient: fakeSanityClient,
       });
 
+      expect(executedQueries).toContain(
+        '*[_type == "post" && string::startsWith(_id, "post-wp-")]._id',
+      );
+      expect(executedQueries).toContain(
+        '*[_type == "blogCategory" && string::startsWith(_id, "blogCategory-")]._id',
+      );
+      expect(executedQueries).toContain(
+        '*[_type == "blogCategory" && string::startsWith(_id, "blogCategory-") && count(*[references(^._id)]) == 0]._id',
+      );
+      expect(executedQueries.some((q) => q.includes('_id match'))).toBe(false);
+
       expect(rollbackSummary.deletedPostsCount).toBe(3);
       expect(rollbackSummary.deletedCategoriesCount).toBe(2);
       expect(rollbackSummary.skippedReferencedCategoriesCount).toBe(1);
       expect(storedDocs.has('blogCategory-dental')).toBe(true);
+      // Manual non-migrated documents sharing tokens are NEVER deleted
+      expect(storedDocs.has('custom-wp-post-9')).toBe(true);
+      expect(storedDocs.has('manual-blogCategory')).toBe(true);
 
       const lastPostDeleteIndex = operationLog.reduce(
         (acc, entry, idx) => (entry.startsWith('delete:post:') ? idx : acc),

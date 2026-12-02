@@ -45,6 +45,7 @@ export const MAX_MIGRATED_SLUG_LENGTH = 96;
 export const MAX_REVALIDATE_SLUG_LENGTH = 128;
 
 const DEFAULT_FALLBACK_PUBLISHED_AT = '2024-01-01T00:00:00.000Z';
+const ARABIC_SCRIPT_PATTERN = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
 function safeDecodeUriComponent(value: string): string {
   try {
@@ -159,7 +160,11 @@ export function mapWordPressCategories(
       continue;
     }
 
-    if (hasNonAsciiCharacters(decodedSlug) || hasNonAsciiCharacters(cleanName)) {
+    if (
+      ARABIC_SCRIPT_PATTERN.test(decodedSlug) ||
+      ARABIC_SCRIPT_PATTERN.test(cleanName) ||
+      hasNonAsciiCharacters(decodedSlug)
+    ) {
       if (!categoriesById.has(ARABIC_CATEGORY_ID)) {
         categoriesById.set(ARABIC_CATEGORY_ID, {
           _id: ARABIC_CATEGORY_ID,

@@ -215,17 +215,17 @@ interface ActiveBlockBuffer {
 }
 
 function extractHrefAttribute(rawAttributes: string): string | null {
-  const doubleQuoted = /\bhref\s*=\s*"([^"]*)"/i.exec(rawAttributes);
+  const doubleQuoted = /(?:^|\s)href\s*=\s*"([^"]*)"/i.exec(rawAttributes);
   if (doubleQuoted?.[1] !== undefined) {
     return decodeHtmlEntities(doubleQuoted[1]);
   }
 
-  const singleQuoted = /\bhref\s*=\s*'([^']*)'/i.exec(rawAttributes);
+  const singleQuoted = /(?:^|\s)href\s*=\s*'([^']*)'/i.exec(rawAttributes);
   if (singleQuoted?.[1] !== undefined) {
     return decodeHtmlEntities(singleQuoted[1]);
   }
 
-  const unquoted = /\bhref\s*=\s*([^\s"'=<>`]+)/i.exec(rawAttributes);
+  const unquoted = /(?:^|\s)href\s*=\s*([^\s"'=<>`]+)/i.exec(rawAttributes);
   if (unquoted?.[1] !== undefined) {
     return decodeHtmlEntities(unquoted[1]);
   }

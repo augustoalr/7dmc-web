@@ -57,6 +57,35 @@ function collectSourceFiles(directory: string): string[] {
   return results;
 }
 
+function hasUseClientDirective(source: string): boolean {
+  let cursor = 0;
+  while (cursor < source.length) {
+    const rest = source.slice(cursor);
+    const whitespaceMatch = /^\s+/.exec(rest);
+    if (whitespaceMatch) {
+      cursor += whitespaceMatch[0].length;
+      continue;
+    }
+
+    if (rest.startsWith('//')) {
+      const nextNewline = rest.indexOf('\n');
+      cursor = nextNewline === -1 ? source.length : cursor + nextNewline + 1;
+      continue;
+    }
+
+    if (rest.startsWith('/*')) {
+      const endComment = rest.indexOf('*/');
+      cursor = endComment === -1 ? source.length : cursor + endComment + 2;
+      continue;
+    }
+
+    break;
+  }
+
+  const remaining = source.slice(cursor);
+  return /^(['"])use client\1\s*(?:;|$|\r?\n)/.test(remaining);
+}
+
 afterEach(() => {
   restoreEnv();
 });
@@ -169,19 +198,19 @@ describe('Sanity server-only write token isolation (R-11, R-16)', () => {
       ).not.toContain('SANITY_API_WRITE_TOKEN');
     }
 
+    expect(
+      hasUseClientDirective(
+        '/* header comment */\n// line comment\n"use client";\nexport const x = 1;',
+      ),
+    ).toBe(true);
+    expect(
+      hasUseClientDirective('// server file\nexport const x = "use client";'),
+    ).toBe(false);
+
     const allSrcFiles = collectSourceFiles(path.join(REPO_ROOT, 'src'));
-    const clientComponentFiles = allSrcFiles.filter((filePath) => {
-      const firstNonEmptyLine = readFileSync(filePath, 'utf8')
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .find((line) => line.length > 0);
-      return (
-        firstNonEmptyLine === "'use client';" ||
-        firstNonEmptyLine === '"use client";' ||
-        firstNonEmptyLine === "'use client'" ||
-        firstNonEmptyLine === '"use client"'
-      );
-    });
+    const clientComponentFiles = allSrcFiles.filter((filePath) =>
+      hasUseClientDirective(readFileSync(filePath, 'utf8')),
+    );
 
     expect(clientComponentFiles.length).toBeGreaterThan(0);
 
