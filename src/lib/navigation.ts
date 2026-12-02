@@ -8,7 +8,7 @@ export const SITE_ROUTES = {
   insurance: '/insurance',
   careers: '/careers',
   testimonials: '/#testimonials',
-  book: '/#book-cta',
+  book: '/book',
 } as const;
 
 export type SiteRouteKey = keyof typeof SITE_ROUTES;
@@ -84,8 +84,7 @@ export function getBlogPostHref(slug: string): string {
 }
 
 /**
- * Prepares booking intent parameters without triggering a 404 before /book lands in T-11.
- * In T-11, update the base path below from `/` + `#book-cta` to `/book`.
+ * Builds the contextual `/book` URL pre-populating branch, specialty, doctor, and/or offer.
  */
 export function buildBookingIntentHref(
   params: BookingIntentParams = {},
@@ -110,7 +109,7 @@ export function buildBookingIntentHref(
     return SITE_ROUTES.book;
   }
 
-  return `/?${query}#book-cta`;
+  return `${SITE_ROUTES.book}?${query}`;
 }
 
 export type PrimaryNavKey = 'locations' | 'services' | 'doctors' | 'insurance';

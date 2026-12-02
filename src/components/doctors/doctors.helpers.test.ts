@@ -293,7 +293,7 @@ describe('doctor navigation routes and contextual WhatsApp links', () => {
         service: 'obstetrics-gynecology',
       }),
     ).toBe(
-      '/?service=obstetrics-gynecology&branch=jumeirah&doctor=dr-jamil-ahmad#book-cta',
+      '/book?service=obstetrics-gynecology&branch=jumeirah&doctor=dr-jamil-ahmad',
     );
   });
 

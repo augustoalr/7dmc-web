@@ -23,6 +23,7 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  serverExternalPackages: ['resend'],
   images: {
     remotePatterns: [
       {

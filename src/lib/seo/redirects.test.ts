@@ -77,7 +77,7 @@ describe('next.config.ts SEO redirects integrity and safety', () => {
     }
   });
 
-  it('redirects legacy root pages with 301 and /enquire-now with temporary 307', () => {
+  it('redirects legacy root pages and /enquire-now with permanent 301', () => {
     const permanentCases: ReadonlyArray<readonly [string, string]> = [
       ['/blogs', '/blog'],
       ['/blogs/', '/blog'],
@@ -103,12 +103,12 @@ describe('next.config.ts SEO redirects integrity and safety', () => {
     }
 
     expect(resolveLegacyRedirect('/enquire-now')).toMatchObject({
-      destination: '/#book-cta',
-      permanent: false,
+      destination: '/book',
+      permanent: true,
     });
     expect(resolveLegacyRedirect('/enquire-now/')).toMatchObject({
-      destination: '/#book-cta',
-      permanent: false,
+      destination: '/book',
+      permanent: true,
     });
   });
 
