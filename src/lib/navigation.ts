@@ -112,9 +112,14 @@ export function buildBookingIntentHref(
   return `${SITE_ROUTES.book}?${query}`;
 }
 
-export type PrimaryNavKey = 'locations' | 'services' | 'doctors' | 'insurance';
+export type PrimaryNavKey =
+  | 'locations'
+  | 'services'
+  | 'doctors'
+  | 'insurance'
+  | 'blog';
 
-export type FooterNavKey = PrimaryNavKey | 'offers' | 'blog' | 'careers';
+export type FooterNavKey = PrimaryNavKey | 'offers' | 'careers';
 
 export interface PrimaryNavItem {
   readonly id: PrimaryNavKey;
@@ -131,11 +136,11 @@ export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
   { id: 'services', href: SITE_ROUTES.services },
   { id: 'doctors', href: SITE_ROUTES.doctors },
   { id: 'insurance', href: SITE_ROUTES.insurance },
+  { id: 'blog', href: SITE_ROUTES.blog },
 ] as const;
 
 export const FOOTER_NAV_ITEMS: readonly FooterNavItem[] = [
   ...PRIMARY_NAV_ITEMS,
   { id: 'offers', href: SITE_ROUTES.offers },
-  { id: 'blog', href: SITE_ROUTES.blog },
   { id: 'careers', href: SITE_ROUTES.careers },
 ] as const;
