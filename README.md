@@ -41,6 +41,7 @@ Ejecuta `lint`, comprobación de tipos (`typecheck`), tests unitarios y `build`.
 - `docs/TAREAS.md` — Backlog ordenado (`T-01` a `T-13`).
 - `docs/PRUEBAS.md` — Estrategia de QA, flujos críticos y presupuesto de rendimiento.
 - `docs/DEPLOY.md` — Entornos, configuración en Vercel/Sanity, matriz de variables, verificación post-deploy y rollback.
+- `docs/MIGRACION-BLOG.md` — Runbook operativo de migración WordPress → Sanity (`T-10`), backup obligatorio, rollback y redirecciones SEO `301`.
 - `docs/FOTOGRAFIA.md` — Guía de sesión fotográfica (*Shot List* *Quiet Luxury Editorial*) para replicar las tomas editoriales en Arjan y Jumeirah.
 - `docs/APRENDIZAJE.md` — Cuaderno de aprendizaje guiado (`Modo profesor: SÍ`).
 - `SECURITY.md` — Inventario de secretos (solo nombres) y política de seguridad.

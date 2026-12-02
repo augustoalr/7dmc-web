@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createSanityConfig } from './config';
 import {
@@ -6,10 +9,14 @@ import {
   getSanityPublicEnv,
   isSanityConfigured,
 } from './env';
+import { getSanityWriteToken } from './env.server';
+
+const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
 const ORIGINAL_ENV = {
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  writeToken: process.env.SANITY_API_WRITE_TOKEN,
 };
 
 function restoreEnv() {
@@ -24,6 +31,30 @@ function restoreEnv() {
   } else {
     process.env.NEXT_PUBLIC_SANITY_DATASET = ORIGINAL_ENV.dataset;
   }
+
+  if (ORIGINAL_ENV.writeToken === undefined) {
+    delete process.env.SANITY_API_WRITE_TOKEN;
+  } else {
+    process.env.SANITY_API_WRITE_TOKEN = ORIGINAL_ENV.writeToken;
+  }
+}
+
+function collectSourceFiles(directory: string): string[] {
+  const results: string[] = [];
+  for (const entry of readdirSync(directory)) {
+    const fullPath = path.join(directory, entry);
+    const stats = statSync(fullPath);
+    if (stats.isDirectory()) {
+      results.push(...collectSourceFiles(fullPath));
+    } else if (
+      (fullPath.endsWith('.ts') || fullPath.endsWith('.tsx')) &&
+      !fullPath.endsWith('.test.ts') &&
+      !fullPath.endsWith('.test.tsx')
+    ) {
+      results.push(fullPath);
+    }
+  }
+  return results;
 }
 
 afterEach(() => {
@@ -107,5 +138,62 @@ describe('Sanity public environment configuration', () => {
       dataset: 'production',
       basePath: '/studio',
     });
+  });
+});
+
+describe('Sanity server-only write token isolation (R-11, R-16)', () => {
+  it('reads and trims SANITY_API_WRITE_TOKEN via getSanityWriteToken()', () => {
+    delete process.env.SANITY_API_WRITE_TOKEN;
+    expect(getSanityWriteToken()).toBeUndefined();
+
+    process.env.SANITY_API_WRITE_TOKEN = '   ';
+    expect(getSanityWriteToken()).toBeUndefined();
+
+    process.env.SANITY_API_WRITE_TOKEN = '  sk-local-migration-token  ';
+    expect(getSanityWriteToken()).toBe('sk-local-migration-token');
+  });
+
+  it('guarantees no file in src/app/studio or any Client Component imports env.server or references SANITY_API_WRITE_TOKEN', () => {
+    const studioDir = path.join(REPO_ROOT, 'src', 'app', 'studio');
+    const studioFiles = collectSourceFiles(studioDir);
+    expect(studioFiles.length).toBeGreaterThan(0);
+
+    for (const filePath of studioFiles) {
+      const content = readFileSync(filePath, 'utf8');
+      expect(content, `${filePath} must not import env.server`).not.toMatch(
+        /env\.server/,
+      );
+      expect(
+        content,
+        `${filePath} must not reference SANITY_API_WRITE_TOKEN`,
+      ).not.toContain('SANITY_API_WRITE_TOKEN');
+    }
+
+    const allSrcFiles = collectSourceFiles(path.join(REPO_ROOT, 'src'));
+    const clientComponentFiles = allSrcFiles.filter((filePath) => {
+      const firstNonEmptyLine = readFileSync(filePath, 'utf8')
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .find((line) => line.length > 0);
+      return (
+        firstNonEmptyLine === "'use client';" ||
+        firstNonEmptyLine === '"use client";' ||
+        firstNonEmptyLine === "'use client'" ||
+        firstNonEmptyLine === '"use client"'
+      );
+    });
+
+    expect(clientComponentFiles.length).toBeGreaterThan(0);
+
+    for (const filePath of clientComponentFiles) {
+      const content = readFileSync(filePath, 'utf8');
+      expect(content, `Client component ${filePath} must not import env.server`).not.toMatch(
+        /env\.server/,
+      );
+      expect(
+        content,
+        `Client component ${filePath} must not reference SANITY_API_WRITE_TOKEN`,
+      ).not.toContain('SANITY_API_WRITE_TOKEN');
+    }
   });
 });

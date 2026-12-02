@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { buildLegacyRedirects } from './src/lib/seo/redirects';
 
 const SECURITY_HEADERS = [
   {
@@ -37,6 +38,9 @@ const nextConfig: NextConfig = {
         headers: SECURITY_HEADERS.map((header) => ({ ...header })),
       },
     ];
+  },
+  async redirects() {
+    return buildLegacyRedirects();
   },
 };
 
