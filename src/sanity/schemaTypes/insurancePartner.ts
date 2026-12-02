@@ -1,5 +1,5 @@
 import { defineField, defineType } from 'sanity';
-import { validateRequiredImageWithAlt } from './validation';
+import { validateOptionalImageWithAlt } from './validation';
 
 export const insurancePartnerType = defineType({
   name: 'insurancePartner',
@@ -28,7 +28,7 @@ export const insurancePartnerType = defineType({
           validation: (rule) => rule.required().min(3),
         }),
       ],
-      validation: (rule) => rule.required().custom(validateRequiredImageWithAlt),
+      validation: (rule) => rule.custom(validateOptionalImageWithAlt),
     }),
     defineField({
       name: 'coverageTier',

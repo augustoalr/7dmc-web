@@ -105,3 +105,61 @@ pnpm exec sanity datasets import backup-pre-t10-YYYYMMDD.tar.gz -p <PROJECT_ID> 
    - `/invisalign-in-dubai` → `/blog/invisalign-in-dubai` (`301`)
    - `/enquire-now` → `/#book-cta` (`307` temporal hasta `T-11`)
 4. **Revoca inmediatamente `SANITY_API_WRITE_TOKEN`** en **Sanity Manage → API → Tokens** y elimínalo de `.env.local`.
+
+---
+
+## 7. Carga inicial completa de la clínica (`seed:clinic`)
+
+El script idempotente `scripts/seed-clinic-to-sanity.ts` (`T-12B [DELICADA]`) carga el catálogo base completo de 7DMC en Sanity CMS (**54 documentos deterministas**: `1` `siteSettings`, `2` `branch`, `17` `service`, `16` `doctor`, `3` `offer` vigentes y `15` `insurancePartner` sin repetir la tira de logos), subiendo y deduplicando por `sha1hash` las imágenes locales de `public/images/` y limpiando cualquier texto de muestra (`sample`).
+
+### Paso 1 — Backup obligatorio previo (`R-18`)
+
+Antes de ejecutar `--apply`, exporta el dataset actual con el CLI local fijado en el lockfile:
+
+```bash
+pnpm exec sanity datasets export production backup-pre-seed-YYYYMMDD.tar.gz -p <PROJECT_ID>
+```
+
+### Paso 2 — Simulación sin escritura (`--dry-run`)
+
+Comprueba localmente (sin escribir en Sanity) tanto el seed clínico como la migración del blog:
+
+```bash
+pnpm seed:clinic:dry-run
+pnpm migrate:blog:dry-run
+```
+
+Verifica que `seed:clinic:dry-run` informa `54` documentos validados, `19` imágenes locales únicas comprobadas en disco y `0` errores.
+
+### Paso 3 — Aplicar en orden estricto (`seed` → `blog`)
+
+Con `.env.local` configurado temporalmente en local (`NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET=production` y `SANITY_API_WRITE_TOKEN`, **nunca en Vercel**) y el backup del paso 1 guardado:
+
+```bash
+node --env-file-if-exists=.env.local --experimental-strip-types scripts/seed-clinic-to-sanity.ts --apply --confirm-backup
+node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate-blog-to-sanity.ts --apply --confirm-backup
+```
+
+Orden interno garantizado de referencias fuertes en `seed:clinic`:
+`siteSettings` → `branch` → `service` → `doctor` → `offer` → `insurancePartner` (lotes de 20 con `createOrReplace`).
+
+### Paso 4 — Rollback completo en orden inverso
+
+Si necesitas deshacer tanto el blog como la carga inicial, ejecuta siempre los borrados en orden inverso y restaura el backup al final:
+
+```bash
+node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate-blog-to-sanity.ts --rollback --confirm-rollback
+node --env-file-if-exists=.env.local --experimental-strip-types scripts/seed-clinic-to-sanity.ts --rollback --confirm-rollback
+pnpm exec sanity datasets import backup-pre-seed-YYYYMMDD.tar.gz -p <PROJECT_ID> -d production --replace
+```
+
+El rollback de `seed:clinic` elimina únicamente documentos con prefijo `seed-*` y cero referencias activas (`count(*[references(^._id)]) == 0`) en orden inverso (`seed-offer-*` → `seed-insurance-*` → `seed-doctor-*` → `seed-service-*` → `seed-branch-*`), preservando `siteSettings` (que se restaura con `datasets import --replace`).
+
+### Paso 5 — Revisión editorial obligatoria para Augusto (`R-10`, `R-11`)
+
+Al terminar la carga inicial en Sanity:
+
+1. Abre `/studio` y **reemplaza los teléfonos y WhatsApp de marcador de posición** en `Site Settings` y en las sedes **Arjan** y **Jumeirah** (sustituyendo `+971 4 000 0001`, `+971 4 000 0002`, `+971500000001` y `+971500000002` por los números reales de 7DMC).
+2. En `/studio → Site Settings`, rellena los números reales de licencia **`DHA License`** y **`MOH License`** (el seed los omite a propósito para no publicar datos ficticios).
+3. Opcionalmente, sube los logos individuales de aseguradoras en `/studio → Insurance Partner` (cada logo requiere texto alternativo `alt` de al menos 3 caracteres; mientras estén vacíos, la web muestra la tira compuesta oficial).
+4. **Revoca inmediatamente `SANITY_API_WRITE_TOKEN`** en **Sanity Manage → API → Tokens** y bórralo de tu `.env.local`.

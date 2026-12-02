@@ -122,7 +122,7 @@ export function validateSlugFormat(
 export function validateRequiredImageWithAlt(
   value: { asset?: { _ref?: string }; alt?: string } | undefined,
 ): CustomValidatorResult {
-  if (!value?.asset?._ref) {
+  if (!value?.asset?._ref?.trim()) {
     return 'An image asset is required.';
   }
 
@@ -132,6 +132,26 @@ export function validateRequiredImageWithAlt(
   }
 
   return true;
+}
+
+export function validateOptionalImageWithAlt(
+  value: { asset?: { _ref?: string } | null; alt?: string } | null | undefined,
+): CustomValidatorResult {
+  if (value === undefined || value === null) {
+    return true;
+  }
+
+  const hasAssetObject = value.asset !== undefined && value.asset !== null;
+  const hasAlt = typeof value.alt === 'string' && value.alt.trim().length > 0;
+
+  if (!hasAssetObject && !hasAlt) {
+    return true;
+  }
+
+  return validateRequiredImageWithAlt({
+    asset: value.asset ?? undefined,
+    alt: value.alt,
+  });
 }
 
 export function applyHttpsUrlRule(rule: UrlRule): UrlRule {

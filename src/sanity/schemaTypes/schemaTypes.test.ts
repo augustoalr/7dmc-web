@@ -2,7 +2,11 @@ import type { ArrayDefinition, FieldDefinition, ObjectDefinition } from 'sanity'
 import { describe, expect, it } from 'vitest';
 import { CMS_QUERIES } from '@/lib/cms/queries';
 import { SCHEMA_DOCUMENT_TYPES, schemaTypes } from './index';
-import { validateOfferDateRange } from './validation';
+import {
+  validateOfferDateRange,
+  validateOptionalImageWithAlt,
+  validateRequiredImageWithAlt,
+} from './validation';
 
 type DocumentWithFields = {
   readonly name: string;
@@ -88,6 +92,50 @@ describe('Sanity schema types', () => {
     );
     expect(embeddedAlt).toBeDefined();
     expect(embeddedAlt?.validation).toBeDefined();
+  });
+
+  it('allows empty optional images via validateOptionalImageWithAlt while enforcing asset and alt >= 3 when provided', () => {
+    expect(validateOptionalImageWithAlt(undefined)).toBe(true);
+    expect(validateOptionalImageWithAlt(null)).toBe(true);
+    expect(validateOptionalImageWithAlt({})).toBe(true);
+    expect(validateOptionalImageWithAlt({ alt: '   ' })).toBe(true);
+
+    expect(
+      validateOptionalImageWithAlt({ alt: 'Daman Insurance logo' }),
+    ).toBeTypeOf('string');
+    expect(validateOptionalImageWithAlt({ asset: {} })).toBeTypeOf('string');
+    expect(
+      validateOptionalImageWithAlt({
+        asset: { _ref: 'image-abc123-200x80-png' },
+      }),
+    ).toBeTypeOf('string');
+    expect(
+      validateOptionalImageWithAlt({
+        asset: { _ref: 'image-abc123-200x80-png' },
+        alt: 'ab',
+      }),
+    ).toBeTypeOf('string');
+    expect(
+      validateOptionalImageWithAlt({
+        asset: { _ref: 'image-abc123-200x80-png' },
+        alt: 'Daman Insurance logo',
+      }),
+    ).toBe(true);
+
+    // Required image validation remains strict for service, doctor, and post
+    expect(validateRequiredImageWithAlt(undefined)).toBeTypeOf('string');
+    expect(
+      validateRequiredImageWithAlt({
+        asset: { _ref: 'image-abc123-200x80-png' },
+        alt: 'ok',
+      }),
+    ).toBeTypeOf('string');
+    expect(
+      validateRequiredImageWithAlt({
+        asset: { _ref: 'image-abc123-200x80-png' },
+        alt: 'Valid alt text',
+      }),
+    ).toBe(true);
   });
 
   it('validates offer date ranges so endsAt cannot precede startsAt', () => {

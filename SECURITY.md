@@ -8,7 +8,7 @@
 | Variable | Para qué | Dónde vive | Entorno | Última rotación |
 |---|---|---|---|---|
 | `SANITY_API_READ_TOKEN` | Lectura de borradores/previews desde servidor (opcional) | Panel Sanity / Vercel | preview / prod (opcional) | Pendiente creación (`T-03`, opcional) |
-| `SANITY_API_WRITE_TOKEN` | Script puntual de migración de artículos (`T-10`) | Solo local `.env.local` (nunca en Vercel; revocar al terminar migración) | local / migración | Pendiente creación (`T-10`) |
+| `SANITY_API_WRITE_TOKEN` | Scripts puntuales de carga inicial clínica (`T-12B`) y migración de artículos (`T-10`) | Solo local `.env.local` (nunca en Vercel; revocar al terminar) | local / migración | Pendiente creación (`T-10` / `T-12B`) |
 | `SANITY_REVALIDATE_SECRET` | Validar webhooks HMAC de Sanity hacia `/api/revalidate` | Panel Sanity / Vercel | preview / prod | Pendiente creación (`T-03`) |
 | `RESEND_API_KEY` | Envío de solicitudes de cita por email desde servidor (`POST /api/appointments`) | Panel Resend / Vercel | preview / prod | Pendiente creación (`T-11`) |
 | `APPOINTMENTS_TO_EMAIL` | Buzón de recepción donde llegan las solicitudes de cita | Panel Vercel | preview / prod | Pendiente creación (`T-11`) |

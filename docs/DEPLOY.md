@@ -48,13 +48,13 @@ Solo se listan **nombres de variables**, nunca valores reales.
 | `NEXT_PUBLIC_WHATSAPP_ARJAN` | Pública (navegador) | Obligatoria al activar CTAs de WhatsApp | `T-04` / `T-11` | Preview, Production *(y `.env.local` en Local)* | Número de WhatsApp público de la sede Arjan (formato internacional sin símbolos). |
 | `NEXT_PUBLIC_WHATSAPP_JUMEIRAH` | Pública (navegador) | Obligatoria al activar CTAs de WhatsApp | `T-04` / `T-11` | Preview, Production *(y `.env.local` en Local)* | Número de WhatsApp público de la sede Jumeirah (formato internacional sin símbolos). |
 | `SANITY_API_READ_TOKEN` | Privada (solo servidor) | **Opcional** | `T-03` *(solo si se usa dataset privado o borradores)* | Preview, Production *(solo si aplica)* | Token de solo lectura en servidor para borradores/previews. Si el dataset es público, puede dejarse sin definir. |
-| `SANITY_API_WRITE_TOKEN` | Privada (solo servidor) | Puntual solo en migración | `T-10` | **NUNCA en Vercel** *(solo `.env.local` temporal)* | Escritura puntual para migrar los artículos actuales a Sanity. |
+| `SANITY_API_WRITE_TOKEN` | Privada (solo servidor) | Puntual solo en seed / migración | `T-10` / `T-12B` | **NUNCA en Vercel** *(solo `.env.local` temporal)* | Escritura puntual para carga inicial clínica (`T-12B`) y migración de artículos (`T-10`) en Sanity. |
 | `SANITY_REVALIDATE_SECRET` | Privada (solo servidor) | Obligatoria para revalidación instantánea | `T-03` | Preview, Production | Secreto compartido HMAC para verificar firmas del webhook de Sanity en `POST /api/revalidate`. |
 | `RESEND_API_KEY` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Clave de API de Resend usada exclusivamente en servidor (`POST /api/appointments`). |
 | `APPOINTMENTS_TO_EMAIL` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Buzón de recepción clínica que recibe las solicitudes de cita. |
 | `APPOINTMENTS_FROM_EMAIL` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Dirección remitente verificada en Resend desde la que salen los correos de citas. |
 
-> **Advertencia crítica sobre `SANITY_API_WRITE_TOKEN`:** esta variable **NUNCA** debe configurarse en Vercel (ni en Preview ni en Production). Solo se crea puntualmente en `T-10`, se coloca únicamente en `.env.local` para ejecutar el script de migración en local y se **revoca inmediatamente** en el panel de Sanity al terminar la migración. Consulta el procedimiento completo de backup, ejecución y rollback en `docs/MIGRACION-BLOG.md`.
+> **Advertencia crítica sobre `SANITY_API_WRITE_TOKEN`:** esta variable **NUNCA** debe configurarse en Vercel (ni en Preview ni en Production). Solo se crea puntualmente para `T-10` / `T-12B`, se coloca únicamente en `.env.local` para ejecutar los scripts de carga inicial (*seed*) y migración en local y se **revoca inmediatamente** en el panel de Sanity al terminar. Consulta el procedimiento completo de backup, ejecución y rollback en `docs/MIGRACION-BLOG.md`.
 
 ---
 
