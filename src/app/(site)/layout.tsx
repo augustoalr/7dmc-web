@@ -89,7 +89,7 @@ export default async function SiteLayout({ children }: SiteLayoutProps) {
         copy={{
           regionAriaLabel: copy.navigation.floatingActionsAriaLabel,
           bookCta: copy.navigation.bookAppointmentCta,
-          whatsappCta: copy.navigation.whatsappCta,
+          bookShortCta: copy.navigation.floatingBookShortCta,
           whatsappAriaLabel: copy.navigation.floatingWhatsappAriaLabel,
           chooseBranchHeading: copy.navigation.floatingChooseBranchHeading,
           chooseBranchPrompt: copy.navigation.floatingChooseBranchPrompt,
