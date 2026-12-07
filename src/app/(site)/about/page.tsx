@@ -8,6 +8,7 @@ import {
 } from '@/components/home/home.helpers';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { ArrowRightIcon } from '@/components/ui/Icons';
+import { ParallaxFrame } from '@/components/ui/ParallaxFrame';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
@@ -131,14 +132,16 @@ export default async function AboutPage() {
 
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
               <div className="relative aspect-[4/3] w-full overflow-hidden border border-border-subtle bg-surface-muted">
-                <Image
-                  src={EDITORIAL_ASSETS.heroClinic}
-                  alt={aboutPage.hero.imageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
+                <ParallaxFrame mode="frame" maxOffsetPx={16}>
+                  <Image
+                    src={EDITORIAL_ASSETS.heroClinic}
+                    alt={aboutPage.hero.imageAlt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </ParallaxFrame>
               </div>
 
               <div className="flex flex-col gap-1 border-t border-border-subtle pt-4">

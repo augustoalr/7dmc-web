@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Dictionary } from '@/i18n';
+import type { ServiceCategory } from '@/lib/cms';
 import { BRAND_ASSETS } from '@/lib/media/assets';
 import {
   FOOTER_NAV_ITEMS,
@@ -8,13 +9,21 @@ import {
   SITE_ROUTES,
 } from '@/lib/navigation';
 import { MobileNav } from './MobileNav';
+import type { MobileNavSpecialtyItem } from './mobileNav.helpers';
 
 export interface SiteHeaderProps {
   readonly officialName: string;
   readonly navigation: Dictionary['navigation'];
+  readonly specialties?: readonly MobileNavSpecialtyItem[];
+  readonly categoryLabels: Readonly<Record<ServiceCategory, string>>;
 }
 
-export function SiteHeader({ officialName, navigation }: SiteHeaderProps) {
+export function SiteHeader({
+  officialName,
+  navigation,
+  specialties = [],
+  categoryLabels,
+}: SiteHeaderProps) {
   const navItems = PRIMARY_NAV_ITEMS.map((item) => ({
     id: item.id,
     href: item.href,
@@ -70,11 +79,20 @@ export function SiteHeader({ officialName, navigation }: SiteHeaderProps) {
 
           <MobileNav
             items={mobileNavItems}
+            specialties={specialties}
+            categoryLabels={categoryLabels}
+            servicesHref={SITE_ROUTES.services}
             bookHref={SITE_ROUTES.book}
             bookLabel={navigation.bookAppointmentCta}
             openMenuLabel={navigation.mobileMenuOpenLabel}
             closeMenuLabel={navigation.mobileMenuCloseLabel}
             navAriaLabel={navigation.mobileNavAriaLabel}
+            specialtiesExpandLabel={navigation.mobileSpecialtiesExpandLabel}
+            specialtiesCollapseLabel={navigation.mobileSpecialtiesCollapseLabel}
+            viewAllSpecialtiesTemplate={
+              navigation.mobileSpecialtiesViewAllTemplate
+            }
+            viewAllSpecialtiesCta={navigation.mobileSpecialtiesViewAllCta}
           />
         </div>
       </div>

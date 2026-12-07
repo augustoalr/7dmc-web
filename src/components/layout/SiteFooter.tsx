@@ -33,7 +33,7 @@ export function SiteFooter({ settings, branches, copy }: SiteFooterProps) {
 
   return (
     <footer className="border-t border-border-inverse bg-brand-surface text-ink-inverse">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-16">
+      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter pt-16 pb-24 md:pb-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="flex min-w-0 flex-col gap-4 md:col-span-4">
             <Link

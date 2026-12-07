@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { formatCopyTemplate } from '@/components/locations/locations.helpers';
 import { ArrowRightIcon } from '@/components/ui/Icons';
+import { ParallaxFrame } from '@/components/ui/ParallaxFrame';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
@@ -87,18 +88,20 @@ export function ServicesSection({
                       className="relative block aspect-[4/3] w-full overflow-hidden bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                     >
                       {imageUrl ? (
-                        <Image
-                          src={imageUrl}
-                          alt={service.mainImage?.alt || service.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 33vw"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          style={{
-                            objectPosition: computeHotspotObjectPosition(
-                              service.mainImage?.hotspot,
-                            ),
-                          }}
-                        />
+                        <ParallaxFrame mode="frame" maxOffsetPx={14}>
+                          <Image
+                            src={imageUrl}
+                            alt={service.mainImage?.alt || service.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 33vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            style={{
+                              objectPosition: computeHotspotObjectPosition(
+                                service.mainImage?.hotspot,
+                              ),
+                            }}
+                          />
+                        </ParallaxFrame>
                       ) : (
                         <div
                           aria-hidden="true"
