@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-07 11:56 GST por Manager
+Última actualización: 2026-12-07 12:26 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-12C — Página About Us (/about), carrusel automático de doctores en Home y animaciones editoriales al hacer scroll` (conversación `"T-12C mejoras"`, rama `t-12c-about-carousel-scroll`).
-- Bloqueado por el humano: Ninguno para desarrollar `T-12C` (tras fusionar `T-12C`, Augusto revisa en móvil/escritorio y presenta al cliente antes de abrir `T-13 [DELICADA]`).
-- Próxima tarea propuesta: Revisión de PR de `T-12C`, prueba funcional de Augusto en Vercel y, tras OK comercial del cliente de 7DMC, iniciar `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
+- En curso: Ninguna tarea abierta (`T-01` a `T-12C` 100 % fusionadas en `main`, 26 suites / 206 tests en verde; demo conectada en vivo a Sanity CMS + Resend con `/about`, carrusel automático de doctores y `ScrollReveal`).
+- Bloqueado por el humano: Prueba rápida de Augusto sobre `T-12C` en Vercel (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`) y aprobación comercial del cliente de 7DMC antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
+- Próxima tarea propuesta: Tras el `PASÓ` de Augusto en `T-12C` y el OK del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -26,7 +26,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-11 Flujo inteligente de citas + WhatsApp | T-11 citas | t-11-booking-flow-api | — (en serie) | #30 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`34572ed`) | 1 | 9 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`48c0266`, 179 tests, 0 bloqueantes) |
 | T-12 QA rendimiento/SEO + `v0.1.0` demo | T-12 demo | t-12-qa-seo-demo-v010 | — (en serie) | #32 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`6c30038`) | 1 | 0 | CI + Vercel verdes al 1.er intento (191 tests); prueba final Augusto `PASÓ` (`R-18`) → tag `v0.1.0` (+ enlace `BLOG` en Header PR #35 `cc1e822`) |
 | T-12B Carga inicial (*seed*) clínica Sanity | T-12B seed | t-12b-sanity-clinic-seed | — (en serie) | #37 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`282fd8b`) | 1 | 5 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`bbb5837`, 199 tests); 253 docs + 198 imágenes cargados en Sanity + prueba en vivo `PASÓ` (`R-18`) |
-| T-12C About Us, carrusel doctores y scroll | T-12C mejoras | t-12c-about-carousel-scroll | — (en serie) | — | 🛠️ En curso | 2026-12-07 | — | 0 | 0 | `/about` con contenido real `7dmc.ae`, carrusel auto-scroll de doctores y `ScrollReveal` |
+| T-12C About Us, carrusel doctores y scroll | T-12C mejoras | t-12c-about-carousel-scroll | — (en serie) | #41 | ✅ Fusionada | 2026-12-07 | 2026-12-07 (`7e16ae4`) | 1 | 0 | CI + Vercel verdes al 1.er intento (206 tests); `/about`, carrusel automático y `ScrollReveal` |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -47,4 +47,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 7
-- CI verde al primer intento: 15 / 15 · Lecciones anotadas: 15
+- CI verde al primer intento: 16 / 16 · Lecciones anotadas: 16
