@@ -7,6 +7,7 @@ import {
 } from '@/components/home/home.helpers';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { MailIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
 import { getBranches, getSiteSettings } from '@/lib/cms';
@@ -129,14 +130,18 @@ export default async function CareersPage() {
         className="bg-surface-primary"
       >
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-16 sm:gap-16 sm:py-24">
-          <SectionHeading
-            id="careers-areas-heading"
-            eyebrow={careersPage.areas.eyebrow}
-            title={careersPage.areas.heading}
-            description={careersPage.areas.intro}
-          />
+          <ScrollReveal>
+            <SectionHeading
+              id="careers-areas-heading"
+              eyebrow={careersPage.areas.eyebrow}
+              title={careersPage.areas.heading}
+              description={careersPage.areas.intro}
+            />
+          </ScrollReveal>
 
-          <CareerAreaList items={careersPage.areas.items} />
+          <ScrollReveal delayMs={100}>
+            <CareerAreaList items={careersPage.areas.items} />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -144,7 +149,10 @@ export default async function CareersPage() {
         aria-labelledby="careers-apply-heading"
         className="border-t border-border-subtle bg-surface-warm"
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-gutter py-16 sm:py-24 lg:grid-cols-12 lg:items-start lg:gap-12">
+        <ScrollReveal
+          delayMs={80}
+          className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-gutter py-16 sm:py-24 lg:grid-cols-12 lg:items-start lg:gap-12"
+        >
           <div className="flex min-w-0 flex-col gap-6 lg:col-span-7">
             <SectionHeading
               id="careers-apply-heading"
@@ -206,7 +214,7 @@ export default async function CareersPage() {
               </p>
             )}
           </div>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

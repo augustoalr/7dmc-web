@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRightIcon, ExternalLinkIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
@@ -40,12 +41,14 @@ export function LocationsSection({
       className="scroll-mt-24 bg-surface-secondary"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-20 sm:gap-16 sm:py-28">
-        <SectionHeading
-          id="locations-heading"
-          eyebrow={copy.eyebrow}
-          title={copy.heading}
-          description={copy.intro}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            id="locations-heading"
+            eyebrow={copy.eyebrow}
+            title={copy.heading}
+            description={copy.intro}
+          />
+        </ScrollReveal>
 
         {hasError ? (
           <StatePanel
@@ -98,8 +101,10 @@ export function LocationsSection({
                   : 'py-10 md:ps-12 lg:ps-16';
 
               return (
-                <article
+                <ScrollReveal
                   key={branch.id}
+                  as="article"
+                  delayMs={index * 120}
                   className={`flex min-w-0 flex-col justify-between gap-8 ${columnPadding}`}
                 >
                   <div className="flex min-w-0 flex-col gap-6">
@@ -187,7 +192,7 @@ export function LocationsSection({
                       </Link>
                     </div>
                   </div>
-                </article>
+                </ScrollReveal>
               );
             })}
           </div>

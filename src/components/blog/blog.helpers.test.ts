@@ -435,8 +435,12 @@ describe('blog navigation, branch resolution, and sample CMS provider', () => {
       '/blog/preparing-annual-health-checkup-dubai',
     );
     expect(getBlogPostHref('   ')).toBe('/blog');
-    expect(PRIMARY_NAV_ITEMS).toHaveLength(5);
+    expect(PRIMARY_NAV_ITEMS).toHaveLength(6);
+    expect(PRIMARY_NAV_ITEMS.some((item) => item.id === 'about')).toBe(true);
     expect(PRIMARY_NAV_ITEMS.some((item) => item.id === 'blog')).toBe(true);
+    expect(
+      FOOTER_NAV_ITEMS.filter((item) => item.id === 'about'),
+    ).toHaveLength(1);
     expect(
       FOOTER_NAV_ITEMS.filter((item) => item.id === 'blog'),
     ).toHaveLength(1);

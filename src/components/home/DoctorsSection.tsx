@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { DoctorCard } from '@/components/doctors/DoctorCard';
 import { formatCopyTemplate } from '@/components/locations/locations.helpers';
 import { ArrowRightIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
 import type { Doctor } from '@/lib/cms';
 import { SITE_ROUTES } from '@/lib/navigation';
+import { DoctorsCarouselClient } from './DoctorsCarouselClient';
 
 export interface DoctorsSectionProps {
   readonly doctors: readonly Doctor[];
@@ -21,10 +22,10 @@ export function DoctorsSection({
   copy,
   statesCopy,
 }: DoctorsSectionProps) {
-  const visibleDoctors = doctors.slice(0, 6);
+  const activeDoctors = doctors.filter((doctor) => doctor.active !== false);
   const meetAllLabel =
-    doctors.length > 0
-      ? formatCopyTemplate(copy.meetAllTemplate, { count: doctors.length })
+    activeDoctors.length > 0
+      ? formatCopyTemplate(copy.meetAllTemplate, { count: activeDoctors.length })
       : copy.meetAllCta;
 
   return (
@@ -34,12 +35,14 @@ export function DoctorsSection({
       className="scroll-mt-24 bg-surface-primary"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-20 sm:gap-16 sm:py-28">
-        <SectionHeading
-          id="doctors-heading"
-          eyebrow={copy.eyebrow}
-          title={copy.heading}
-          description={copy.intro}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            id="doctors-heading"
+            eyebrow={copy.eyebrow}
+            title={copy.heading}
+            description={copy.intro}
+          />
+        </ScrollReveal>
 
         {hasError ? (
           <StatePanel
@@ -51,7 +54,7 @@ export function DoctorsSection({
             fallbackTitle={statesCopy.fallbackTitle}
             fallbackDescription={statesCopy.fallbackDescription}
           />
-        ) : visibleDoctors.length === 0 ? (
+        ) : activeDoctors.length === 0 ? (
           <StatePanel
             variant="empty"
             headingAs="h3"
@@ -63,15 +66,13 @@ export function DoctorsSection({
           />
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleDoctors.map((doctor) => (
-                <DoctorCard
-                  key={doctor.id}
-                  doctor={doctor}
-                  portraitAltPrefix={copy.portraitAltPrefix}
-                />
-              ))}
-            </div>
+            <ScrollReveal delayMs={100}>
+              <DoctorsCarouselClient
+                doctors={activeDoctors}
+                portraitAltPrefix={copy.portraitAltPrefix}
+                copy={copy}
+              />
+            </ScrollReveal>
 
             <div className="border-t border-border-subtle pt-8">
               <Link

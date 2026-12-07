@@ -47,6 +47,13 @@ export interface CareerAreaItemCopy {
   readonly requirementNote: string;
 }
 
+export interface AboutValueItemCopy {
+  readonly id: string;
+  readonly index: string;
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface Dictionary {
   readonly brand: {
     readonly officialName: string;
@@ -187,6 +194,14 @@ export interface Dictionary {
       readonly portraitAltPrefix: string;
       readonly meetAllCta: string;
       readonly meetAllTemplate: string;
+      readonly carouselAriaLabel: string;
+      readonly previousAriaLabel: string;
+      readonly nextAriaLabel: string;
+      readonly pauseLabel: string;
+      readonly resumeLabel: string;
+      readonly pauseAriaLabel: string;
+      readonly resumeAriaLabel: string;
+      readonly slideStatusTemplate: string;
       readonly errorBadge: string;
       readonly errorTitle: string;
       readonly errorDescription: string;
@@ -251,6 +266,58 @@ export interface Dictionary {
       readonly whatsappUnavailable: string;
       readonly hoursFallback: string;
       readonly fallbackReceptionNote: string;
+    };
+  };
+  readonly aboutPage: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+    };
+    readonly breadcrumbHome: string;
+    readonly breadcrumbAbout: string;
+    readonly breadcrumbAriaLabel: string;
+    readonly hero: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly story: string;
+      readonly imageAlt: string;
+      readonly purposeLabel: string;
+      readonly purposeQuote: string;
+    };
+    readonly values: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly items: readonly [
+        AboutValueItemCopy,
+        AboutValueItemCopy,
+        AboutValueItemCopy,
+      ];
+    };
+    readonly visionMission: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly visionLabel: string;
+      readonly visionText: string;
+      readonly missionLabel: string;
+      readonly missionText: string;
+    };
+    readonly snapshot: {
+      readonly eyebrow: string;
+      readonly heading: string;
+      readonly intro: string;
+      readonly branchesLabel: string;
+      readonly branchesFallback: string;
+      readonly specialtiesLabel: string;
+      readonly specialtiesNote: string;
+      readonly doctorsLabel: string;
+      readonly doctorsNote: string;
+      readonly licensingLabel: string;
+      readonly licensingBadge: string;
+      readonly licensingFallback: string;
+      readonly exploreServicesCta: string;
+      readonly meetDoctorsCta: string;
+      readonly bookAppointmentCta: string;
     };
   };
   readonly locations: {

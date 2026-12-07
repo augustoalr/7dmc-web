@@ -5,6 +5,7 @@ import { hasSampleSource } from '@/components/home/home.helpers';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { OffersDirectoryClient } from '@/components/offers/OffersDirectoryClient';
 import { normalizeBranchFilter } from '@/components/services/services.helpers';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
@@ -103,11 +104,13 @@ export default async function OffersPage({ searchParams }: OffersPageProps) {
         className="bg-surface-primary"
       >
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-16 sm:gap-14 sm:py-24">
-          <SectionHeading
-            id="offers-directory-heading"
-            eyebrow={offersPage.directory.eyebrow}
-            title={offersPage.directory.heading}
-          />
+          <ScrollReveal>
+            <SectionHeading
+              id="offers-directory-heading"
+              eyebrow={offersPage.directory.eyebrow}
+              title={offersPage.directory.heading}
+            />
+          </ScrollReveal>
 
           {hasOffersError ? (
             <StatePanel
@@ -146,15 +149,17 @@ export default async function OffersPage({ searchParams }: OffersPageProps) {
               }
             />
           ) : (
-            <OffersDirectoryClient
-              key={initialBranch}
-              offers={offers}
-              branches={branches}
-              initialBranch={initialBranch}
-              copy={offersPage.directory}
-              statesCopy={states}
-              whatsappFallbacks={whatsappFallbacks}
-            />
+            <ScrollReveal delayMs={100}>
+              <OffersDirectoryClient
+                key={initialBranch}
+                offers={offers}
+                branches={branches}
+                initialBranch={initialBranch}
+                copy={offersPage.directory}
+                statesCopy={states}
+                whatsappFallbacks={whatsappFallbacks}
+              />
+            </ScrollReveal>
           )}
         </div>
       </section>

@@ -5,6 +5,7 @@ import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { sortActiveInsurancePartners } from '@/components/insurance/insurance.helpers';
 import { InsuranceDirectoryClient } from '@/components/insurance/InsuranceDirectoryClient';
 import { InsuranceTabbyVerificationSection } from '@/components/insurance/InsuranceTabbyVerificationSection';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
@@ -106,11 +107,13 @@ export default async function InsurancePage() {
         className="bg-surface-primary"
       >
         <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-16 sm:gap-14 sm:py-24">
-          <SectionHeading
-            id="insurance-directory-heading"
-            eyebrow={insurancePage.directory.eyebrow}
-            title={insurancePage.directory.heading}
-          />
+          <ScrollReveal>
+            <SectionHeading
+              id="insurance-directory-heading"
+              eyebrow={insurancePage.directory.eyebrow}
+              title={insurancePage.directory.heading}
+            />
+          </ScrollReveal>
 
           {hasPartnersError ? (
             <StatePanel
@@ -133,22 +136,26 @@ export default async function InsurancePage() {
               fallbackDescription={states.fallbackDescription}
             />
           ) : (
-            <InsuranceDirectoryClient
-              partners={partners}
-              copy={insurancePage.directory}
-              statesCopy={states}
-            />
+            <ScrollReveal delayMs={100}>
+              <InsuranceDirectoryClient
+                partners={partners}
+                copy={insurancePage.directory}
+                statesCopy={states}
+              />
+            </ScrollReveal>
           )}
         </div>
       </section>
 
-      <InsuranceTabbyVerificationSection
-        tabbyUrl={settings?.tabbyUrl ?? null}
-        branches={branches}
-        tabbyCopy={insurancePage.tabby}
-        verificationCopy={insurancePage.verification}
-        whatsappFallbacks={whatsappFallbacks}
-      />
+      <ScrollReveal delayMs={80}>
+        <InsuranceTabbyVerificationSection
+          tabbyUrl={settings?.tabbyUrl ?? null}
+          branches={branches}
+          tabbyCopy={insurancePage.tabby}
+          verificationCopy={insurancePage.verification}
+          whatsappFallbacks={whatsappFallbacks}
+        />
+      </ScrollReveal>
     </>
   );
 }

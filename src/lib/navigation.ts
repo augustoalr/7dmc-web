@@ -1,5 +1,6 @@
 export const SITE_ROUTES = {
   home: '/',
+  about: '/about',
   locations: '/locations',
   services: '/services',
   doctors: '/doctors',
@@ -113,6 +114,7 @@ export function buildBookingIntentHref(
 }
 
 export type PrimaryNavKey =
+  | 'about'
   | 'locations'
   | 'services'
   | 'doctors'
@@ -132,6 +134,7 @@ export interface FooterNavItem {
 }
 
 export const PRIMARY_NAV_ITEMS: readonly PrimaryNavItem[] = [
+  { id: 'about', href: SITE_ROUTES.about },
   { id: 'locations', href: SITE_ROUTES.locations },
   { id: 'services', href: SITE_ROUTES.services },
   { id: 'doctors', href: SITE_ROUTES.doctors },
