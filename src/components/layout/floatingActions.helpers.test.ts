@@ -1,4 +1,9 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import BookLoading from '@/app/(site)/book/loading';
+import { WhatsAppIcon } from '@/components/ui/Icons';
+import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
 import type { Branch } from '@/lib/cms';
 import {
   DEFAULT_FLOATING_SCROLL_THRESHOLD_PX,
@@ -119,6 +124,27 @@ describe('floating clinic actions helpers', () => {
       );
 
       expect(resolved.map((branch) => branch.slug)).toEqual(['arjan']);
+    });
+  });
+
+  describe('WhatsAppIcon & /book instant loading UI', () => {
+    it('renders WhatsAppIcon with the recognizable bubble + handset paths and aria-hidden', () => {
+      const markup = renderToStaticMarkup(createElement(WhatsAppIcon));
+      const pathCount = (markup.match(/<path\b/g) ?? []).length;
+
+      expect(markup).toContain('aria-hidden="true"');
+      expect(markup).toContain('fill="currentColor"');
+      expect(pathCount).toBe(2);
+    });
+
+    it('renders /book loading skeleton with accessible status attributes and i18n label', () => {
+      const { bookingPage } = getDictionary(DEFAULT_LOCALE);
+      const markup = renderToStaticMarkup(createElement(BookLoading));
+
+      expect(markup).toContain('role="status"');
+      expect(markup).toContain('aria-live="polite"');
+      expect(markup).toContain('aria-busy="true"');
+      expect(markup).toContain(bookingPage.loadingSrLabel);
     });
   });
 });

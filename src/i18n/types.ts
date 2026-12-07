@@ -86,6 +86,7 @@ export interface Dictionary {
     readonly mobileSpecialtiesViewAllCta: string;
     readonly items: Readonly<Record<FooterNavKey, string>>;
     readonly bookAppointmentCta: string;
+    readonly floatingBookShortCta: string;
     readonly whatsappCta: string;
     readonly floatingActionsAriaLabel: string;
     readonly floatingWhatsappAriaLabel: string;
@@ -793,6 +794,7 @@ export interface Dictionary {
     readonly eyebrow: string;
     readonly heading: string;
     readonly intro: string;
+    readonly loadingSrLabel: string;
     readonly errorBadge: string;
     readonly errorTitle: string;
     readonly errorDescription: string;

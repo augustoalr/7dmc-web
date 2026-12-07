@@ -6,7 +6,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 import {
   ArrowRightIcon,
   CalendarIcon,
-  ChevronDownIcon,
   CloseIcon,
   WhatsAppIcon,
 } from '@/components/ui/Icons';
@@ -23,7 +22,7 @@ import {
 export interface FloatingClinicActionsCopy {
   readonly regionAriaLabel: string;
   readonly bookCta: string;
-  readonly whatsappCta: string;
+  readonly bookShortCta: string;
   readonly whatsappAriaLabel: string;
   readonly chooseBranchHeading: string;
   readonly chooseBranchPrompt: string;
@@ -78,7 +77,7 @@ function BranchSelectorPopover({
           type="button"
           aria-label={closeLabel}
           onClick={onClose}
-          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-pill text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+          className="inline-flex h-7 w-7 shrink-0 touch-manipulation items-center justify-center rounded-pill text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
         >
           <CloseIcon className="h-3.5 w-3.5" />
         </button>
@@ -92,7 +91,7 @@ function BranchSelectorPopover({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="group flex min-h-11 items-center justify-between gap-3 rounded-control border border-border-subtle/80 bg-surface-secondary/60 px-3.5 py-2 text-xs font-medium tracking-[0.14em] text-ink-primary uppercase transition-colors hover:border-brand-primary hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              className="group flex min-h-11 touch-manipulation items-center justify-between gap-3 rounded-control border border-border-subtle/80 bg-surface-secondary/60 px-3.5 py-2 text-xs font-medium tracking-[0.14em] text-ink-primary uppercase transition-colors hover:border-brand-primary hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
             >
               <span className="inline-flex min-w-0 items-center gap-2">
                 <WhatsAppIcon className="h-4 w-4 shrink-0 text-brand-accent" />
@@ -119,8 +118,7 @@ export function FloatingClinicActions({
   const [isRevealed, setIsRevealed] = useState(false);
   const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mobilePopoverId = useId();
-  const desktopPopoverId = useId();
+  const popoverId = useId();
 
   const isRouteAllowed = shouldShowFloatingActions(pathname);
   const isBranchMenuOpen = isRouteAllowed && isRevealed && openMenuPath === pathname;
@@ -215,132 +213,73 @@ export function FloatingClinicActions({
     setOpenMenuPath(null);
   }
 
+  const whatsAppButtonClasses =
+    'inline-flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-pill border border-brand-primary bg-surface-primary text-brand-primary shadow-elevated transition-[background-color,color,transform] duration-150 hover:bg-brand-primary hover:text-ink-inverse active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:h-12 md:w-12 md:border-border-inverse/30 md:bg-brand-primary md:text-ink-inverse md:hover:bg-brand-surface md:hover:text-ink-inverse';
+
   return (
-    <div ref={containerRef}>
-      {/* Mobile sticky Quiet Luxury bottom action bar */}
-      <div
-        role="region"
-        aria-label={copy.regionAriaLabel}
-        aria-hidden={!isRevealed}
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-border-subtle/80 bg-surface-primary/95 px-gutter pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-elevated backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none md:hidden ${
-          isRevealed
-            ? 'visible translate-y-0 opacity-100'
-            : 'invisible pointer-events-none translate-y-full opacity-0'
-        }`}
-      >
-        {isBranchMenuOpen && hasMultipleWhatsAppBranches ? (
-          <BranchSelectorPopover
-            id={mobilePopoverId}
-            branches={whatsAppBranches}
-            heading={copy.chooseBranchHeading}
-            prompt={copy.chooseBranchPrompt}
-            closeLabel={copy.closeSelectorLabel}
-            onClose={handleCloseBranchMenu}
-            className="absolute inset-x-gutter bottom-[calc(100%+0.5rem)]"
-          />
-        ) : null}
-
-        <div className="mx-auto flex max-w-6xl items-center gap-2.5">
-          <Link
-            href={bookHref}
-            tabIndex={isRevealed ? undefined : -1}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-pill bg-brand-primary px-4 py-2 text-xs font-medium tracking-[0.14em] text-ink-inverse uppercase transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-          >
-            <CalendarIcon className="h-4 w-4 shrink-0" />
-            <span className="truncate">{copy.bookCta}</span>
-          </Link>
-
-          {singleWhatsAppBranch ? (
-            <a
-              href={singleWhatsAppBranch.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={isRevealed ? undefined : -1}
-              aria-label={copy.whatsappAriaLabel}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-pill border border-brand-primary bg-surface-primary px-4 py-2 text-xs font-medium tracking-[0.14em] text-brand-primary uppercase transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-            >
-              <WhatsAppIcon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{copy.whatsappCta}</span>
-            </a>
-          ) : hasMultipleWhatsAppBranches ? (
-            <button
-              type="button"
-              tabIndex={isRevealed ? undefined : -1}
-              aria-expanded={isBranchMenuOpen}
-              aria-controls={mobilePopoverId}
-              aria-label={copy.whatsappAriaLabel}
-              onClick={handleToggleBranchMenu}
-              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-pill border border-brand-primary bg-surface-primary px-4 py-2 text-xs font-medium tracking-[0.14em] text-brand-primary uppercase transition-colors hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-            >
-              <WhatsAppIcon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{copy.whatsappCta}</span>
-              <ChevronDownIcon
-                className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
-                  isBranchMenuOpen ? 'rotate-180' : 'rotate-0'
-                }`}
-              />
-            </button>
-          ) : null}
-        </div>
-      </div>
-
-      {/* Desktop sober WhatsApp pill only (Book CTA lives in sticky Header) */}
-      {whatsAppBranches.length > 0 ? (
-        <div
-          role="region"
-          aria-label={copy.whatsappAriaLabel}
-          aria-hidden={!isRevealed}
-          className={`fixed end-6 bottom-6 z-40 hidden flex-col items-end gap-2.5 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none md:flex ${
-            isRevealed
-              ? 'visible translate-y-0 opacity-100'
-              : 'invisible pointer-events-none translate-y-3 opacity-0'
-          }`}
-        >
-          {isBranchMenuOpen && hasMultipleWhatsAppBranches ? (
-            <BranchSelectorPopover
-              id={desktopPopoverId}
-              branches={whatsAppBranches}
-              heading={copy.chooseBranchHeading}
-              prompt={copy.chooseBranchPrompt}
-              closeLabel={copy.closeSelectorLabel}
-              onClose={handleCloseBranchMenu}
-              className="w-64"
-            />
-          ) : null}
-
-          {singleWhatsAppBranch ? (
-            <a
-              href={singleWhatsAppBranch.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={isRevealed ? undefined : -1}
-              aria-label={copy.whatsappAriaLabel}
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-border-inverse/30 bg-brand-primary px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-inverse uppercase shadow-elevated transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-            >
-              <WhatsAppIcon className="h-4 w-4 shrink-0" />
-              <span>{copy.whatsappCta}</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              tabIndex={isRevealed ? undefined : -1}
-              aria-expanded={isBranchMenuOpen}
-              aria-controls={desktopPopoverId}
-              aria-label={copy.whatsappAriaLabel}
-              onClick={handleToggleBranchMenu}
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-pill border border-border-inverse/30 bg-brand-primary px-5 py-2.5 text-xs font-medium tracking-[0.16em] text-ink-inverse uppercase shadow-elevated transition-colors hover:bg-brand-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-            >
-              <WhatsAppIcon className="h-4 w-4 shrink-0" />
-              <span>{copy.whatsappCta}</span>
-              <ChevronDownIcon
-                className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${
-                  isBranchMenuOpen ? 'rotate-180' : 'rotate-0'
-                }`}
-              />
-            </button>
-          )}
-        </div>
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label={copy.regionAriaLabel}
+      aria-hidden={!isRevealed}
+      className={`fixed end-4 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-40 transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none sm:end-6 sm:bottom-6 ${
+        whatsAppBranches.length === 0 ? 'md:hidden' : ''
+      } ${
+        isRevealed
+          ? 'visible translate-y-0 opacity-100'
+          : 'invisible pointer-events-none translate-y-3 opacity-0'
+      }`}
+    >
+      {isBranchMenuOpen && hasMultipleWhatsAppBranches ? (
+        <BranchSelectorPopover
+          id={popoverId}
+          branches={whatsAppBranches}
+          heading={copy.chooseBranchHeading}
+          prompt={copy.chooseBranchPrompt}
+          closeLabel={copy.closeSelectorLabel}
+          onClose={handleCloseBranchMenu}
+          className="absolute end-0 bottom-[calc(100%+0.625rem)] w-64 max-w-[calc(100vw-2rem)]"
+        />
       ) : null}
+
+      <div className="flex items-center gap-2">
+        <Link
+          href={bookHref}
+          prefetch={true}
+          tabIndex={isRevealed ? undefined : -1}
+          aria-label={copy.bookCta}
+          onClick={handleCloseBranchMenu}
+          className="inline-flex h-11 shrink-0 touch-manipulation items-center justify-center gap-2 rounded-pill bg-brand-primary px-4 text-xs font-medium tracking-[0.14em] text-ink-inverse uppercase shadow-elevated transition-[background-color,transform] duration-150 hover:bg-brand-surface active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:hidden"
+        >
+          <CalendarIcon className="h-3.5 w-3.5 shrink-0" />
+          <span>{copy.bookShortCta}</span>
+        </Link>
+
+        {singleWhatsAppBranch ? (
+          <a
+            href={singleWhatsAppBranch.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={isRevealed ? undefined : -1}
+            aria-label={copy.whatsappAriaLabel}
+            className={whatsAppButtonClasses}
+          >
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+          </a>
+        ) : hasMultipleWhatsAppBranches ? (
+          <button
+            type="button"
+            tabIndex={isRevealed ? undefined : -1}
+            aria-expanded={isBranchMenuOpen}
+            aria-controls={popoverId}
+            aria-label={copy.whatsappAriaLabel}
+            onClick={handleToggleBranchMenu}
+            className={whatsAppButtonClasses}
+          >
+            <WhatsAppIcon className="h-5 w-5 shrink-0" />
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

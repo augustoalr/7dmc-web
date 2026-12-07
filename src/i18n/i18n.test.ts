@@ -40,6 +40,8 @@ describe('getDictionary', () => {
     const serialized = JSON.stringify(dictionary);
     expect(serialized).not.toContain('Jumeriah');
     expect(serialized).not.toContain('Mircale');
+    expect(dictionary.navigation.floatingBookShortCta).toBe('Book');
+    expect(dictionary.bookingPage.loadingSrLabel.length).toBeGreaterThan(0);
   });
 
   it('falls back safely to English when Arabic is requested before translation exists', () => {

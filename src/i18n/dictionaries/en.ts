@@ -64,6 +64,7 @@ export const enDictionary: Dictionary = {
       careers: 'Careers',
     },
     bookAppointmentCta: 'Book Appointment',
+    floatingBookShortCta: 'Book',
     whatsappCta: 'WhatsApp',
     floatingActionsAriaLabel: 'Quick clinic actions',
     floatingWhatsappAriaLabel: 'Chat with clinic reception on WhatsApp',
@@ -1038,6 +1039,7 @@ export const enDictionary: Dictionary = {
     heading: 'Request an Appointment',
     intro:
       'Choose your Dubai clinic, specialty or specialist, and preferred time window. Our reception team confirms every request personally by phone or WhatsApp.',
+    loadingSrLabel: 'Loading appointment booking page',
     errorBadge: 'Unavailable',
     errorTitle: 'Unable to load booking directory',
     errorDescription:
