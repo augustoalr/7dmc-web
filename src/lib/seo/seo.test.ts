@@ -53,7 +53,7 @@ describe('robots()', () => {
 });
 
 describe('sitemap()', () => {
-  it('includes all 9 static routes, 2 branches, 17 specialties, 16 doctors, and blog posts with zero duplicates or private paths', async () => {
+  it('includes all 10 static routes, 2 branches, 17 specialties, 16 doctors, and blog posts with zero duplicates or private paths', async () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
     delete process.env.NEXT_PUBLIC_SANITY_DATASET;
@@ -68,8 +68,9 @@ describe('sitemap()', () => {
       urls.some((url) => url.includes('/studio') || url.includes('/api/')),
     ).toBe(false);
 
-    // 9 static public routes
-    expect(STATIC_PUBLIC_SITEMAP_ROUTES).toHaveLength(9);
+    // 10 static public routes (including /about)
+    expect(STATIC_PUBLIC_SITEMAP_ROUTES).toHaveLength(10);
+    expect(uniqueUrls.has('https://7dmc.ae/about')).toBe(true);
     for (const staticRoute of STATIC_PUBLIC_SITEMAP_ROUTES) {
       const expectedUrl =
         staticRoute.path === '/'

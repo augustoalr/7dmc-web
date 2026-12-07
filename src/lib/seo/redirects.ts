@@ -46,7 +46,7 @@ const LEGACY_ROOT_PAGE_REDIRECTS: readonly LegacyRedirectRule[] = [
   },
   {
     source: '/about-7-dimensions-medical-centre',
-    destination: '/locations',
+    destination: '/about',
     permanent: true,
   },
   {

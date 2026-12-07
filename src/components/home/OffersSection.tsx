@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRightIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
@@ -31,12 +32,14 @@ export function OffersSection({
       className="scroll-mt-24 border-y border-border-subtle bg-surface-warm"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-gutter py-16 sm:py-20">
-        <SectionHeading
-          id="offers-heading"
-          eyebrow={copy.eyebrow}
-          title={copy.heading}
-          description={copy.intro}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            id="offers-heading"
+            eyebrow={copy.eyebrow}
+            title={copy.heading}
+            description={copy.intro}
+          />
+        </ScrollReveal>
 
         {hasError ? (
           <StatePanel
@@ -49,7 +52,8 @@ export function OffersSection({
             fallbackDescription={statesCopy.fallbackDescription}
           />
         ) : (
-          <div className="divide-y divide-border-subtle border-y border-border-subtle">
+          <ScrollReveal delayMs={100}>
+            <div className="divide-y divide-border-subtle border-y border-border-subtle">
             {offers.map((offer) => {
               const branchLabel = formatBranchNames(
                 offer.branches,
@@ -97,7 +101,8 @@ export function OffersSection({
                 </article>
               );
             })}
-          </div>
+            </div>
+          </ScrollReveal>
         )}
 
         {!hasError ? (

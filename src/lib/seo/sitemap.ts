@@ -25,6 +25,7 @@ export const STATIC_PUBLIC_SITEMAP_ROUTES: ReadonlyArray<{
   readonly priority: number;
 }> = [
   { path: SITE_ROUTES.home, changeFrequency: 'weekly', priority: 1.0 },
+  { path: SITE_ROUTES.about, changeFrequency: 'monthly', priority: 0.85 },
   { path: SITE_ROUTES.locations, changeFrequency: 'monthly', priority: 0.9 },
   { path: SITE_ROUTES.services, changeFrequency: 'weekly', priority: 0.9 },
   { path: SITE_ROUTES.doctors, changeFrequency: 'weekly', priority: 0.9 },

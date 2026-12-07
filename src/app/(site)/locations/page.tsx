@@ -4,6 +4,7 @@ import { hasSampleSource } from '@/components/home/home.helpers';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { BranchOverviewCard } from '@/components/locations/BranchOverviewCard';
 import { ArrowRightIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { StatePanel } from '@/components/ui/StatePanel';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
 import { getBranches, getSiteSettings } from '@/lib/cms';
@@ -135,15 +136,16 @@ export default async function LocationsPage() {
           ) : (
             <div className="flex flex-col">
               {branches.map((branch, index) => (
-                <BranchOverviewCard
-                  key={branch.id}
-                  branch={branch}
-                  index={index}
-                  officialName={officialName}
-                  whatsappMessageTemplate={home.hero.whatsappMessageTemplate}
-                  copy={locations}
-                  whatsappFallbacks={whatsappFallbacks}
-                />
+                <ScrollReveal key={branch.id} delayMs={index * 100}>
+                  <BranchOverviewCard
+                    branch={branch}
+                    index={index}
+                    officialName={officialName}
+                    whatsappMessageTemplate={home.hero.whatsappMessageTemplate}
+                    copy={locations}
+                    whatsappFallbacks={whatsappFallbacks}
+                  />
+                </ScrollReveal>
               ))}
             </div>
           )}
@@ -151,7 +153,10 @@ export default async function LocationsPage() {
       </section>
 
       <section className="border-t border-border-subtle bg-surface-secondary">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-gutter py-16 sm:py-24 md:flex-row md:items-end">
+        <ScrollReveal
+          delayMs={80}
+          className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-gutter py-16 sm:py-24 md:flex-row md:items-end"
+        >
           <div className="flex max-w-2xl flex-col gap-3">
             <p className="text-xs font-medium tracking-[0.2em] text-brand-accent uppercase">
               {locations.index.insuranceCrossLinkEyebrow}
@@ -171,7 +176,7 @@ export default async function LocationsPage() {
             <span>{locations.index.insuranceCrossLinkCta}</span>
             <ArrowRightIcon className="h-3.5 w-3.5 shrink-0" />
           </Link>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

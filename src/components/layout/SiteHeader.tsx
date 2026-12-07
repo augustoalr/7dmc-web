@@ -47,7 +47,7 @@ export function SiteHeader({ officialName, navigation }: SiteHeaderProps) {
 
         <nav
           aria-label={navigation.primaryNavAriaLabel}
-          className="hidden items-center gap-6 md:flex lg:gap-8"
+          className="hidden items-center gap-5 md:flex lg:gap-7"
         >
           {navItems.map((item) => (
             <Link

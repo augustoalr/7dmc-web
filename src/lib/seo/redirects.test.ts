@@ -8,6 +8,7 @@ import { buildLegacyRedirects, resolveLegacyRedirect } from './redirects';
 
 const ACTIVE_APP_ROUTES = [
   '/',
+  '/about',
   '/locations',
   '/services',
   '/doctors',
@@ -92,7 +93,7 @@ describe('next.config.ts SEO redirects integrity and safety', () => {
       ['/gynecology-service', '/services/obstetrics-gynecology'],
       ['/dental-implant', '/services/dental-care'],
       ['/metal-tooth-aligner', '/services/dental-care'],
-      ['/about-7-dimensions-medical-centre', '/locations'],
+      ['/about-7-dimensions-medical-centre', '/about'],
     ];
 
     for (const [legacyPath, expectedDestination] of permanentCases) {

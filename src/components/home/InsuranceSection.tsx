@@ -6,6 +6,7 @@ import {
 } from '@/components/insurance/insurance.helpers';
 import { formatCopyTemplate } from '@/components/locations/locations.helpers';
 import { ArrowRightIcon, ExternalLinkIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
@@ -55,14 +56,17 @@ export function InsuranceSection({
       className="scroll-mt-24 bg-surface-primary"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-20 sm:gap-16 sm:py-28">
-        <SectionHeading
-          id="insurance-heading"
-          eyebrow={copy.eyebrow}
-          title={copy.heading}
-          description={copy.intro}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            id="insurance-heading"
+            eyebrow={copy.eyebrow}
+            title={copy.heading}
+            description={copy.intro}
+          />
+        </ScrollReveal>
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+        <ScrollReveal delayMs={100}>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="flex min-w-0 flex-col gap-8 lg:col-span-7">
             {hasError ? (
               <StatePanel
@@ -177,9 +181,11 @@ export function InsuranceSection({
               </div>
             ) : null}
           </aside>
-        </div>
+          </div>
+        </ScrollReveal>
 
-        <figure className="mx-auto flex max-w-3xl flex-col items-center gap-4 border-t border-border-subtle pt-14 text-center">
+        <ScrollReveal delayMs={120}>
+          <figure className="mx-auto flex max-w-3xl flex-col items-center gap-4 border-t border-border-subtle pt-14 text-center">
           <blockquote className="text-overflow-safe font-serif text-2xl font-normal italic leading-snug text-ink-primary sm:text-3xl">
             “{copy.trustQuote}”
           </blockquote>
@@ -191,7 +197,8 @@ export function InsuranceSection({
               </span>
             ) : null}
           </figcaption>
-        </figure>
+          </figure>
+        </ScrollReveal>
       </div>
     </section>
   );

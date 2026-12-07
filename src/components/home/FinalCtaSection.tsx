@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import type { Dictionary } from '@/i18n';
 import type { Branch } from '@/lib/cms';
 import {
@@ -37,7 +38,10 @@ export function FinalCtaSection({
       aria-labelledby="final-cta-heading"
       className="scroll-mt-24 bg-brand-primary text-ink-inverse"
     >
-      <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 px-gutter py-24 text-center sm:py-32">
+      <ScrollReveal
+        delayMs={80}
+        className="mx-auto flex max-w-4xl flex-col items-center gap-8 px-gutter py-24 text-center sm:py-32"
+      >
         <p className="text-overflow-safe text-xs font-medium tracking-[0.22em] text-ink-inverse-muted uppercase">
           {copy.eyebrow}
         </p>
@@ -83,7 +87,7 @@ export function FinalCtaSection({
             </span>
           )}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

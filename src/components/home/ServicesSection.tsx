@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { formatCopyTemplate } from '@/components/locations/locations.helpers';
 import { ArrowRightIcon } from '@/components/ui/Icons';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
@@ -38,12 +39,14 @@ export function ServicesSection({
       className="scroll-mt-24 bg-surface-secondary"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-20 sm:gap-16 sm:py-28">
-        <SectionHeading
-          id="services-heading"
-          eyebrow={copy.eyebrow}
-          title={copy.heading}
-          description={copy.intro}
-        />
+        <ScrollReveal>
+          <SectionHeading
+            id="services-heading"
+            eyebrow={copy.eyebrow}
+            title={copy.heading}
+            description={copy.intro}
+          />
+        </ScrollReveal>
 
         {hasError ? (
           <StatePanel
@@ -68,13 +71,15 @@ export function ServicesSection({
         ) : (
           <>
             <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">
-              {featuredServices.map((service) => {
+              {featuredServices.map((service, index) => {
                 const imageUrl = service.mainImage?.url ?? null;
                 const serviceHref = getServiceHref(service.slug);
 
                 return (
-                  <article
+                  <ScrollReveal
                     key={service.id}
+                    as="article"
+                    delayMs={index * 100}
                     className="group flex min-w-0 flex-col gap-5"
                   >
                     <Link
@@ -128,7 +133,7 @@ export function ServicesSection({
                         </Link>
                       </div>
                     </div>
-                  </article>
+                  </ScrollReveal>
                 );
               })}
             </div>

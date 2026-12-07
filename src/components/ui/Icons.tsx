@@ -109,6 +109,24 @@ export function ClockIcon({ className = 'h-4 w-4' }: IconProps) {
   );
 }
 
+export function ArrowLeftIcon({ className = 'h-4 w-4' }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <line x1="19" y1="12" x2="5" y2="12" />
+      <polyline points="12 19 5 12 12 5" />
+    </svg>
+  );
+}
+
 export function ArrowRightIcon({ className = 'h-4 w-4' }: IconProps) {
   return (
     <svg
@@ -253,6 +271,20 @@ export function QuoteIcon({ className = 'h-5 w-5' }: IconProps) {
     >
       <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 3-1 4-4 5v3Z" />
       <path d="M14 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 1.25.75 2 2 2h3c0 3-1 4-4 5v3Z" />
+    </svg>
+  );
+}
+
+export function PauseIcon({ className = 'h-3.5 w-3.5' }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+    >
+      <rect x="6" y="4.5" width="4" height="15" rx="1" />
+      <rect x="14" y="4.5" width="4" height="15" rx="1" />
     </svg>
   );
 }

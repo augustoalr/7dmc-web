@@ -50,6 +50,7 @@ export const enDictionary: Dictionary = {
     mobileMenuCloseLabel: 'Close navigation menu',
     mobileNavAriaLabel: 'Mobile navigation',
     items: {
+      about: 'About',
       locations: 'Locations',
       services: 'Specialties',
       doctors: 'Doctors',
@@ -203,6 +204,14 @@ export const enDictionary: Dictionary = {
       portraitAltPrefix: 'Clinical portrait of',
       meetAllCta: 'Meet all specialists',
       meetAllTemplate: 'Meet all {count} specialists',
+      carouselAriaLabel: 'Medical specialists carousel',
+      previousAriaLabel: 'Previous specialist',
+      nextAriaLabel: 'Next specialist',
+      pauseLabel: 'Pause',
+      resumeLabel: 'Resume',
+      pauseAriaLabel: 'Pause automatic specialist carousel',
+      resumeAriaLabel: 'Resume automatic specialist carousel',
+      slideStatusTemplate: 'Showing specialist {current} of {total}',
       errorBadge: 'Unavailable',
       errorTitle: 'Unable to load medical team',
       errorDescription:
@@ -301,6 +310,83 @@ export const enDictionary: Dictionary = {
       hoursFallback: 'Daily · 09:00 AM – 09:00 PM',
       fallbackReceptionNote:
         'Branch contact lines will appear here as soon as clinic details are published.',
+    },
+  },
+  aboutPage: {
+    metadata: {
+      title: 'About Us | 7 Dimensions Medical Centre Dubai',
+      description:
+        'Discover 7 Dimensions Medical Centre in Arjan and Jumeirah, Dubai — our purpose, core values of Safety, Quality, and On-Time Performance, and our vision and mission.',
+    },
+    breadcrumbHome: 'Home',
+    breadcrumbAbout: 'About Us',
+    breadcrumbAriaLabel: 'Breadcrumb',
+    hero: {
+      eyebrow: 'About 7 Dimensions Medical Centre',
+      heading: 'A Healthier You. In Every Dimension.',
+      story:
+        'At Seven Dimensions, our commitment is built around three fundamental values: Safety, Quality, and On-Time Performance. Safety is at the heart of every decision we make, ensuring that every patient receives care in a secure, professional, and trusted environment. Quality defines the standard of our medical services, from our clinical expertise and advanced technologies to every detail of the patient experience. On-Time Performance reflects our respect for our patients and their time, with a commitment to efficient, well-organized, and punctual care. Together, these principles shape the Seven Dimensions experience and support one clear purpose: A Healthier You. In Every Dimension.',
+      imageAlt:
+        'Sunlit travertine reception lounge at 7 Dimensions Medical Centre in Dubai',
+      purposeLabel: 'Our Purpose',
+      purposeQuote: 'A Healthier You. In Every Dimension.',
+    },
+    values: {
+      eyebrow: '01 — Core Values',
+      heading: 'Three Fundamental Principles',
+      intro:
+        'Every clinical decision, consultation, and patient touchpoint across our Dubai clinics is guided by three uncompromising pillars.',
+      items: [
+        {
+          id: 'safety',
+          index: '01',
+          title: 'Safety',
+          description:
+            'Safety is at the heart of every decision we make, ensuring that every patient receives care in a secure, professional, and trusted environment.',
+        },
+        {
+          id: 'quality',
+          index: '02',
+          title: 'Quality',
+          description:
+            'Quality defines the standard of our medical services, from our clinical expertise and advanced technologies to every detail of the patient experience.',
+        },
+        {
+          id: 'on-time-performance',
+          index: '03',
+          title: 'On-Time Performance',
+          description:
+            'On-Time Performance reflects our respect for our patients and their time, with a commitment to efficient, well-organized, and punctual care.',
+        },
+      ],
+    },
+    visionMission: {
+      eyebrow: '02 — Vision & Mission',
+      heading: 'Clinical Excellence Meets Exceptional Service',
+      visionLabel: 'Our Vision',
+      visionText:
+        'Our vision is to redefine the healthcare experience by becoming a trusted destination where clinical excellence meets exceptional service. We aspire to set a new standard of healthcare, one where every patient feels safe, valued, respected, and cared for, while continuously advancing quality, innovation, and efficiency across every dimension of health.',
+      missionLabel: 'Our Mission',
+      missionText:
+        'Our mission at Seven Dimensions is to deliver exceptional, patient-centered healthcare through an unwavering commitment to Safety, Quality, and On-Time Performance. We bring together clinical excellence, advanced technology, compassionate care, and a seamless patient experience to support every individual on their journey toward better health and well-being.',
+    },
+    snapshot: {
+      eyebrow: '03 — Dubai Presence',
+      heading: 'Seven Dimensions at a Glance',
+      intro:
+        'Multidisciplinary medical, dental, and aesthetic care anchored in Arjan and Jumeirah, backed by UAE health authority licensing.',
+      branchesLabel: 'Dubai Clinics',
+      branchesFallback: 'Arjan & Jumeirah',
+      specialtiesLabel: 'Clinical Specialties',
+      specialtiesNote: 'Medical, dental & aesthetic disciplines',
+      doctorsLabel: 'Medical Specialists',
+      doctorsNote: 'DHA & MOH licensed clinicians',
+      licensingLabel: 'Licensing & Compliance',
+      licensingBadge: 'DHA · MOH',
+      licensingFallback: 'DHA & MOH Licensed',
+      exploreServicesCta: 'Explore Our Medical Services',
+      meetDoctorsCta: 'Meet Our Doctors',
+      bookAppointmentCta: 'Book Appointment',
     },
   },
   locations: {
