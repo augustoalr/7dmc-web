@@ -80,9 +80,18 @@ export interface Dictionary {
     readonly mobileMenuOpenLabel: string;
     readonly mobileMenuCloseLabel: string;
     readonly mobileNavAriaLabel: string;
+    readonly mobileSpecialtiesExpandLabel: string;
+    readonly mobileSpecialtiesCollapseLabel: string;
+    readonly mobileSpecialtiesViewAllTemplate: string;
+    readonly mobileSpecialtiesViewAllCta: string;
     readonly items: Readonly<Record<FooterNavKey, string>>;
     readonly bookAppointmentCta: string;
     readonly whatsappCta: string;
+    readonly floatingActionsAriaLabel: string;
+    readonly floatingWhatsappAriaLabel: string;
+    readonly floatingChooseBranchHeading: string;
+    readonly floatingChooseBranchPrompt: string;
+    readonly floatingCloseSelectorLabel: string;
   };
   readonly footer: {
     readonly taglineFallback: string;
@@ -466,7 +475,13 @@ export interface Dictionary {
       readonly countTemplate: string;
       readonly featuredEyebrow: string;
       readonly indexEyebrow: string;
+      readonly quickJumpLabel: string;
+      readonly quickJumpAriaLabel: string;
+      readonly disciplineCountTemplate: string;
+      readonly disciplineSingularCountTemplate: string;
       readonly viewSpecialtyCta: string;
+      readonly bookSpecialtyCta: string;
+      readonly moreTreatmentsTemplate: string;
       readonly treatmentsCountTemplate: string;
       readonly availableAtFallback: string;
       readonly noMatchesBadge: string;

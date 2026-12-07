@@ -1,21 +1,16 @@
 'use client';
 
-import Image from 'next/image';
-import Link from 'next/link';
 import { useId, useState } from 'react';
-import {
-  computeHotspotObjectPosition,
-  formatBranchNames,
-} from '@/components/home/home.helpers';
 import { formatCopyTemplate } from '@/components/locations/locations.helpers';
-import { ArrowRightIcon, CloseIcon, SearchIcon } from '@/components/ui/Icons';
+import { CloseIcon, SearchIcon } from '@/components/ui/Icons';
 import { StatePanel } from '@/components/ui/StatePanel';
 import type { Dictionary } from '@/i18n';
 import type { Branch, Service, ServiceCategory } from '@/lib/cms';
-import { getServiceHref } from '@/lib/navigation';
+import { ServiceDirectoryCard } from './ServiceDirectoryCard';
 import {
+  countServicesByCategory,
   filterServices,
-  partitionFeaturedPhotoServices,
+  groupServicesByCategory,
   SERVICE_CATEGORY_FILTERS,
   type ServiceCategoryFilter,
 } from './services.helpers';
@@ -48,14 +43,21 @@ export function ServicesDirectoryClient({
   const searchInputId = useId();
 
   const activeBranches = branches.filter((branch) => branch.active !== false);
+
+  // Live discipline counts scoped dynamically to the currently selected clinic branch.
+  const branchScopedServices = filterServices(services, {
+    category: 'all',
+    branch: selectedBranch,
+  });
+  const categoryCounts = countServicesByCategory(branchScopedServices);
+
   const filteredServices = filterServices(services, {
     category: selectedCategory,
     branch: selectedBranch,
     query,
   });
 
-  const { featuredWithPhotos, directoryServices } =
-    partitionFeaturedPhotoServices(filteredServices, 3);
+  const groupedServices = groupServicesByCategory(filteredServices);
 
   const hasActiveQuery = query.trim().length > 0;
   const hasAnyFilter =
@@ -73,126 +75,133 @@ export function ServicesDirectoryClient({
   }
 
   return (
-    <div className="flex flex-col gap-12 sm:gap-16">
-      <div className="flex flex-col gap-6 border-b border-border-subtle pb-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-5 sm:flex-row sm:flex-wrap sm:items-end sm:gap-8">
-            <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-8 sm:gap-10">
+      {/* Compact clinical search + filter toolbar */}
+      <div className="flex flex-col gap-5 rounded-panel border border-border-subtle bg-surface-secondary/50 p-4 sm:p-6">
+        <div className="flex min-w-0 flex-col gap-2">
+          <label
+            htmlFor={searchInputId}
+            className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase"
+          >
+            {copy.searchLabel}
+          </label>
+          <div className="relative flex items-center">
+            <SearchIcon className="pointer-events-none absolute start-4 h-4 w-4 text-ink-muted" />
+            <input
+              id={searchInputId}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={copy.searchPlaceholder}
+              autoComplete="off"
+              className="min-h-12 w-full rounded-pill border border-border-strong bg-surface-primary py-3 ps-11 pe-11 text-sm font-normal text-ink-primary placeholder:font-light placeholder:text-ink-muted focus:border-brand-primary focus:outline-2 focus:outline-offset-2 focus:outline-brand-accent"
+            />
+            {hasActiveQuery ? (
+              <button
+                type="button"
+                aria-label={copy.clearSearchCta}
+                onClick={() => setQuery('')}
+                className="absolute end-2 inline-flex h-8 w-8 items-center justify-center rounded-pill text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+              >
+                <CloseIcon className="h-4 w-4" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
+              {copy.categoryFilterLabel}
+            </p>
+            <div
+              role="group"
+              aria-label={copy.categoryFilterLabel}
+              className="flex flex-wrap items-center gap-2"
+            >
+              {SERVICE_CATEGORY_FILTERS.map((category) => {
+                const isActive = selectedCategory === category;
+                const label =
+                  category === 'all'
+                    ? copy.allCategoriesLabel
+                    : categoryLabels[category];
+                const count = categoryCounts[category];
+
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-pill border px-4 py-1.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                      isActive
+                        ? 'border-brand-primary bg-brand-primary text-ink-inverse'
+                        : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
+                    }`}
+                  >
+                    <span>{label}</span>
+                    <span
+                      className={`tabular-nums ${
+                        isActive ? 'text-ink-inverse-muted' : 'text-ink-muted'
+                      }`}
+                    >
+                      ({count})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {activeBranches.length > 0 ? (
+            <div className="flex flex-col gap-2">
               <p className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
-                {copy.categoryFilterLabel}
+                {copy.branchFilterLabel}
               </p>
               <div
                 role="group"
-                aria-label={copy.categoryFilterLabel}
+                aria-label={copy.branchFilterLabel}
                 className="flex flex-wrap items-center gap-2"
               >
-                {SERVICE_CATEGORY_FILTERS.map((category) => {
-                  const isActive = selectedCategory === category;
-                  const label =
-                    category === 'all'
-                      ? copy.allCategoriesLabel
-                      : categoryLabels[category];
+                <button
+                  type="button"
+                  aria-pressed={selectedBranch === 'all'}
+                  onClick={() => setSelectedBranch('all')}
+                  className={`inline-flex min-h-10 items-center justify-center rounded-pill border px-4 py-1.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                    selectedBranch === 'all'
+                      ? 'border-brand-primary bg-brand-primary text-ink-inverse'
+                      : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
+                  }`}
+                >
+                  {copy.allBranchesLabel}
+                </button>
+
+                {activeBranches.map((branch) => {
+                  const branchSlug = branch.slug.trim().toLowerCase();
+                  const isActive = selectedBranch === branchSlug;
 
                   return (
                     <button
-                      key={category}
+                      key={branch.id}
                       type="button"
                       aria-pressed={isActive}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                      onClick={() => setSelectedBranch(branchSlug)}
+                      className={`inline-flex min-h-10 items-center justify-center rounded-pill border px-4 py-1.5 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
                         isActive
                           ? 'border-brand-primary bg-brand-primary text-ink-inverse'
                           : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
                       }`}
                     >
-                      {label}
+                      {branch.name}
                     </button>
                   );
                 })}
               </div>
             </div>
-
-            {activeBranches.length > 0 ? (
-              <div className="flex flex-col gap-2.5">
-                <p className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
-                  {copy.branchFilterLabel}
-                </p>
-                <div
-                  role="group"
-                  aria-label={copy.branchFilterLabel}
-                  className="flex flex-wrap items-center gap-2"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={selectedBranch === 'all'}
-                    onClick={() => setSelectedBranch('all')}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
-                      selectedBranch === 'all'
-                        ? 'border-brand-primary bg-brand-primary text-ink-inverse'
-                        : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
-                    }`}
-                  >
-                    {copy.allBranchesLabel}
-                  </button>
-
-                  {activeBranches.map((branch) => {
-                    const branchSlug = branch.slug.trim().toLowerCase();
-                    const isActive = selectedBranch === branchSlug;
-
-                    return (
-                      <button
-                        key={branch.id}
-                        type="button"
-                        aria-pressed={isActive}
-                        onClick={() => setSelectedBranch(branchSlug)}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
-                          isActive
-                            ? 'border-brand-primary bg-brand-primary text-ink-inverse'
-                            : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
-                        }`}
-                      >
-                        {branch.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ) : null}
-          </div>
-
-          <div className="flex min-w-0 flex-col gap-2 lg:w-80">
-            <label
-              htmlFor={searchInputId}
-              className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase"
-            >
-              {copy.searchLabel}
-            </label>
-            <div className="relative flex items-center">
-              <SearchIcon className="pointer-events-none absolute start-3.5 h-4 w-4 text-ink-muted" />
-              <input
-                id={searchInputId}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={copy.searchPlaceholder}
-                autoComplete="off"
-                className="min-h-11 w-full rounded-pill border border-border-strong bg-surface-primary py-2.5 ps-10 pe-10 text-sm font-normal text-ink-primary placeholder:font-light placeholder:text-ink-muted focus:border-brand-primary focus:outline-2 focus:outline-offset-2 focus:outline-brand-accent"
-              />
-              {hasActiveQuery ? (
-                <button
-                  type="button"
-                  aria-label={copy.clearSearchCta}
-                  onClick={() => setQuery('')}
-                  className="absolute end-1.5 inline-flex h-8 w-8 items-center justify-center rounded-pill text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-                >
-                  <CloseIcon className="h-4 w-4" />
-                </button>
-              ) : null}
-            </div>
-          </div>
+          ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle/80 pt-3">
           <p
             role="status"
             aria-live="polite"
@@ -212,6 +221,33 @@ export function ServicesDirectoryClient({
           ) : null}
         </div>
       </div>
+
+      {/* Quick-jump discipline index when viewing all disciplines */}
+      {selectedCategory === 'all' && groupedServices.length > 1 ? (
+        <nav
+          aria-label={copy.quickJumpAriaLabel}
+          className="flex flex-wrap items-center gap-2 border-b border-border-subtle pb-4"
+        >
+          <span className="me-1 text-[11px] font-medium tracking-[0.18em] text-ink-muted uppercase">
+            {copy.quickJumpLabel}
+          </span>
+          {groupedServices.map((group) => (
+            <a
+              key={group.category}
+              href={`#discipline-${group.category}`}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-pill border border-border-subtle bg-surface-warm/70 px-3.5 py-1 text-xs font-medium tracking-[0.14em] text-ink-primary uppercase transition-colors hover:border-brand-primary hover:bg-surface-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
+            >
+              <span>{categoryLabels[group.category]}</span>
+              <span aria-hidden="true" className="text-border-strong">
+                ·
+              </span>
+              <span className="text-brand-accent tabular-nums">
+                {group.services.length}
+              </span>
+            </a>
+          ))}
+        </nav>
+      ) : null}
 
       {filteredServices.length === 0 ? (
         <StatePanel
@@ -233,156 +269,52 @@ export function ServicesDirectoryClient({
           }
         />
       ) : (
-        <div className="flex flex-col gap-16">
-          {featuredWithPhotos.length > 0 ? (
-            <div className="flex flex-col gap-8">
-              <p className="text-xs font-medium tracking-[0.2em] text-brand-accent uppercase">
-                {copy.featuredEyebrow}
-              </p>
+        <div className="flex flex-col gap-12 sm:gap-14">
+          {groupedServices.map((group) => {
+            const disciplineHeadingId = `discipline-heading-${group.category}`;
+            const countTemplate =
+              group.services.length === 1
+                ? copy.disciplineSingularCountTemplate
+                : copy.disciplineCountTemplate;
 
-              <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">
-                {featuredWithPhotos.map((service) => {
-                  const serviceHref = getServiceHref(service.slug);
-                  const imageUrl = service.mainImage?.url ?? null;
-                  const branchSummary = formatBranchNames(
-                    service.branches,
-                    copy.availableAtFallback,
-                  );
+            return (
+              <section
+                key={group.category}
+                id={`discipline-${group.category}`}
+                aria-labelledby={disciplineHeadingId}
+                className="scroll-mt-28 flex flex-col gap-5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3">
+                  <h2
+                    id={disciplineHeadingId}
+                    className="text-overflow-safe font-serif text-2xl font-normal leading-snug text-ink-primary sm:text-3xl"
+                  >
+                    {categoryLabels[group.category]}
+                  </h2>
+                  <span className="text-xs font-medium tracking-[0.16em] text-brand-accent uppercase tabular-nums">
+                    {formatCopyTemplate(countTemplate, {
+                      count: group.services.length,
+                    })}
+                  </span>
+                </div>
 
-                  return (
-                    <article
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                  {group.services.map((service) => (
+                    <ServiceDirectoryCard
                       key={service.id}
-                      className="group flex min-w-0 flex-col gap-5"
-                    >
-                      {imageUrl ? (
-                        <Link
-                          href={serviceHref}
-                          className="relative block aspect-[4/3] w-full overflow-hidden bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                        >
-                          <Image
-                            src={imageUrl}
-                            alt={service.mainImage?.alt || service.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                            style={{
-                              objectPosition: computeHotspotObjectPosition(
-                                service.mainImage?.hotspot,
-                              ),
-                            }}
-                          />
-                        </Link>
-                      ) : null}
-
-                      <div className="flex min-w-0 flex-col gap-2.5">
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-[0.16em] uppercase">
-                          <span className="text-brand-accent">
-                            {categoryLabels[service.category]}
-                          </span>
-                          <span aria-hidden="true" className="text-border-strong">
-                            ·
-                          </span>
-                          <span className="text-ink-muted">{branchSummary}</span>
-                        </div>
-
-                        <h3 className="text-overflow-safe font-serif text-2xl font-normal leading-snug text-ink-primary sm:text-3xl">
-                          <Link
-                            href={serviceHref}
-                            className="transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                          >
-                            {service.title}
-                          </Link>
-                        </h3>
-
-                        <p className="text-overflow-safe text-sm font-light leading-relaxed text-ink-secondary">
-                          {service.summary}
-                        </p>
-
-                        <div className="pt-1">
-                          <Link
-                            href={serviceHref}
-                            className="inline-flex min-h-10 items-center gap-2 text-xs font-medium tracking-[0.16em] text-ink-primary uppercase transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                          >
-                            <span>{copy.viewSpecialtyCta}</span>
-                            <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          ) : null}
-
-          {directoryServices.length > 0 ? (
-            <div className="flex flex-col gap-6">
-              {featuredWithPhotos.length > 0 ? (
-                <p className="text-xs font-medium tracking-[0.2em] text-brand-accent uppercase">
-                  {copy.indexEyebrow}
-                </p>
-              ) : null}
-
-              <ul className="divide-y divide-border-subtle border-y border-border-subtle">
-                {directoryServices.map((service) => {
-                  const serviceHref = getServiceHref(service.slug);
-                  const branchSummary = formatBranchNames(
-                    service.branches,
-                    copy.availableAtFallback,
-                  );
-
-                  return (
-                    <li key={service.id} className="group py-7 sm:py-8">
-                      <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline md:gap-8">
-                        <div className="flex min-w-0 flex-col gap-1.5 md:col-span-4">
-                          <p className="text-xs font-medium tracking-[0.18em] text-brand-accent uppercase">
-                            {categoryLabels[service.category]}
-                          </p>
-                          <h3 className="text-overflow-safe font-serif text-2xl font-normal leading-snug text-ink-primary sm:text-[1.75rem]">
-                            <Link
-                              href={serviceHref}
-                              className="transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                            >
-                              {service.title}
-                            </Link>
-                          </h3>
-                        </div>
-
-                        <div className="flex min-w-0 flex-col gap-2 md:col-span-5">
-                          <p className="text-overflow-safe text-sm font-light leading-relaxed text-ink-secondary">
-                            {service.summary}
-                          </p>
-                          <p className="text-overflow-safe text-xs font-normal tracking-[0.12em] text-ink-muted uppercase">
-                            {branchSummary}
-                            {service.treatments.length > 0 ? (
-                              <>
-                                {' '}
-                                ·{' '}
-                                {formatCopyTemplate(
-                                  copy.treatmentsCountTemplate,
-                                  { count: service.treatments.length },
-                                )}
-                              </>
-                            ) : null}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center md:col-span-3 md:justify-end">
-                          <Link
-                            href={serviceHref}
-                            className="inline-flex min-h-11 items-center gap-2 text-xs font-medium tracking-[0.16em] text-ink-primary uppercase transition-colors hover:text-brand-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                          >
-                            <span>{copy.viewSpecialtyCta}</span>
-                            <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
-                          </Link>
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ) : null}
+                      service={service}
+                      categoryLabel={categoryLabels[service.category]}
+                      selectedBranch={selectedBranch}
+                      availableAtFallback={copy.availableAtFallback}
+                      viewSpecialtyCta={copy.viewSpecialtyCta}
+                      bookSpecialtyCta={copy.bookSpecialtyCta}
+                      moreTreatmentsTemplate={copy.moreTreatmentsTemplate}
+                    />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
     </div>

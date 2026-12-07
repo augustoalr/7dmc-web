@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { ParallaxFrame } from '@/components/ui/ParallaxFrame';
 import type { Dictionary } from '@/i18n';
 import type { Branch } from '@/lib/cms';
 import type { WhatsAppEnvFallbacks } from '@/lib/contact/links';
@@ -25,14 +26,16 @@ export function HeroSection({
       aria-labelledby="hero-heading"
       className="relative flex min-h-[82vh] items-center overflow-hidden bg-surface-warm sm:min-h-[88vh]"
     >
-      <Image
-        src={EDITORIAL_ASSETS.heroClinic}
-        alt={copy.imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-right"
-      />
+      <ParallaxFrame mode="background" maxOffsetPx={22}>
+        <Image
+          src={EDITORIAL_ASSETS.heroClinic}
+          alt={copy.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-right"
+        />
+      </ParallaxFrame>
 
       <div
         aria-hidden="true"

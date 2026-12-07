@@ -19,8 +19,10 @@ import {
 } from '@/lib/navigation';
 import {
   buildServiceWhatsAppUrl,
+  countServicesByCategory,
   filterDoctorsByService,
   filterServices,
+  groupServicesByCategory,
   normalizeBranchFilter,
   normalizeCategoryFilter,
   normalizeSearchQuery,
@@ -243,6 +245,60 @@ describe('services directory filtering', () => {
     expect(featuredWithPhotos.length + directoryServices.length).toBe(
       MOCK_SERVICES.length,
     );
+  });
+
+  it('counts specialties by discipline dynamically without mutating input', () => {
+    const snapshot = MOCK_SERVICES.map((service) => service.id);
+
+    expect(countServicesByCategory(MOCK_SERVICES)).toEqual({
+      all: 3,
+      medical: 1,
+      dental: 1,
+      aesthetics: 1,
+    });
+
+    const arjanOnly = filterServices(MOCK_SERVICES, { branch: 'arjan' });
+    expect(countServicesByCategory(arjanOnly)).toEqual({
+      all: 2,
+      medical: 1,
+      dental: 1,
+      aesthetics: 0,
+    });
+
+    expect(countServicesByCategory([])).toEqual({
+      all: 0,
+      medical: 0,
+      dental: 0,
+      aesthetics: 0,
+    });
+    expect(MOCK_SERVICES.map((service) => service.id)).toEqual(snapshot);
+  });
+
+  it('groups specialties in canonical clinical order (medical -> dental -> aesthetics) omitting empty categories', () => {
+    const groups = groupServicesByCategory(MOCK_SERVICES);
+    expect(groups.map((group) => group.category)).toEqual([
+      'medical',
+      'dental',
+      'aesthetics',
+    ]);
+    expect(groups[0]?.services.map((service) => service.slug)).toEqual([
+      'radiology-department',
+    ]);
+    expect(groups[1]?.services.map((service) => service.slug)).toEqual([
+      'dental-care',
+    ]);
+    expect(groups[2]?.services.map((service) => service.slug)).toEqual([
+      'aesthetic-clinic',
+    ]);
+
+    const arjanGroups = groupServicesByCategory(
+      filterServices(MOCK_SERVICES, { branch: 'arjan' }),
+    );
+    expect(arjanGroups.map((group) => group.category)).toEqual([
+      'medical',
+      'dental',
+    ]);
+    expect(groupServicesByCategory([])).toEqual([]);
   });
 });
 

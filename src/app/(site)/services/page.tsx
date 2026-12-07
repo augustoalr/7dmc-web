@@ -83,7 +83,7 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
       {isSampleMode ? <SampleDataBanner copy={home.sampleBanner} /> : null}
 
       <section className="border-b border-border-subtle bg-surface-warm">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-gutter py-16 sm:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-gutter py-10 sm:gap-5 sm:py-16">
           <nav aria-label={servicesPage.breadcrumbAriaLabel}>
             <ol className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.16em] text-ink-muted uppercase">
               <li>
@@ -121,7 +121,7 @@ export default async function ServicesPage({ searchParams }: ServicesPageProps) 
         aria-labelledby="services-directory-heading"
         className="bg-surface-primary"
       >
-        <div className="mx-auto flex max-w-6xl flex-col gap-12 px-gutter py-16 sm:gap-16 sm:py-24">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-gutter py-10 sm:gap-10 sm:py-14">
           <SectionHeading
             id="services-directory-heading"
             eyebrow={servicesPage.index.directoryEyebrow}

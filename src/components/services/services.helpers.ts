@@ -20,6 +20,17 @@ export const SERVICE_CATEGORY_FILTERS: readonly ServiceCategoryFilter[] = [
   'aesthetics',
 ] as const;
 
+export const CANONICAL_SERVICE_CATEGORIES: readonly ServiceCategory[] = [
+  'medical',
+  'dental',
+  'aesthetics',
+] as const;
+
+export interface ServiceCategoryGroup {
+  readonly category: ServiceCategory;
+  readonly services: readonly Service[];
+}
+
 export interface ServiceFilterCriteria {
   readonly category?: ServiceCategoryFilter;
   readonly branch?: string;
@@ -162,6 +173,61 @@ export function partitionFeaturedPhotoServices(
     featuredWithPhotos,
     directoryServices,
   };
+}
+
+/**
+ * Counts specialties across 'all' and each clinical discipline without mutating input.
+ */
+export function countServicesByCategory(
+  services: readonly Service[],
+): Readonly<Record<ServiceCategoryFilter, number>> {
+  let medical = 0;
+  let dental = 0;
+  let aesthetics = 0;
+
+  for (const service of services) {
+    if (service.category === 'medical') {
+      medical += 1;
+    } else if (service.category === 'dental') {
+      dental += 1;
+    } else if (service.category === 'aesthetics') {
+      aesthetics += 1;
+    }
+  }
+
+  return {
+    all: services.length,
+    medical,
+    dental,
+    aesthetics,
+  };
+}
+
+/**
+ * Groups specialties in canonical clinical order (medical -> dental -> aesthetics),
+ * sorted within each discipline and omitting empty categories.
+ */
+export function groupServicesByCategory(
+  services: readonly Service[],
+): readonly ServiceCategoryGroup[] {
+  if (services.length === 0) {
+    return [];
+  }
+
+  const ordered = sortServices(services);
+  const groups: ServiceCategoryGroup[] = [];
+
+  for (const category of CANONICAL_SERVICE_CATEGORIES) {
+    const matching = ordered.filter((service) => service.category === category);
+    if (matching.length > 0) {
+      groups.push({
+        category,
+        services: matching,
+      });
+    }
+  }
+
+  return groups;
 }
 
 export function filterDoctorsByService(
