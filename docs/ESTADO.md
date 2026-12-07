@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-07 13:31 GST por Manager
+Última actualización: 2026-12-07 14:08 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-12E` — Pulido de botones flotantes tras prueba real de Augusto (`R-18`): icono auténtico de WhatsApp, dock flotante compacto en esquina (sin barra gigante pegada al borde inferior), respuesta instantánea al primer toque en `Book` (`touch-manipulation` + `src/app/(site)/book/loading.tsx`) (`CONVERSACIÓN: NUEVA → "T-12E flotantes"`, rama `t-12e-floating-buttons-polish`).
-- Bloqueado por el humano: Ninguno para `T-12E`; queda pendiente la aprobación comercial del cliente de 7DMC antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
-- Próxima tarea propuesta: Revisar y fusionar `T-12E` cuando el Coder entregue el PR; tras `PASÓ` de Augusto y OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
+- En curso: Ninguna tarea abierta (`T-01` a `T-12E` 100 % fusionadas en `main`, 29 suites / 225 tests en verde; demo en vivo con Sanity CMS + Resend, parallax ligero GPU, dock flotante compacto con icono auténtico de WhatsApp + respuesta instantánea en `/book`, menú hamburguesa con 17 especialidades y directorio clínico `/services`).
+- Bloqueado por el humano: Prueba rápida de Augusto sobre `T-12E` en Vercel (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`) y aprobación comercial del cliente de 7DMC antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
+- Próxima tarea propuesta: Tras el `PASÓ` de Augusto en `T-12E` y el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -28,7 +28,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12B Carga inicial (*seed*) clínica Sanity | T-12B seed | t-12b-sanity-clinic-seed | — (en serie) | #37 | ✅ Fusionada | 2026-12-02 | 2026-12-02 (`282fd8b`) | 1 | 5 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`bbb5837`, 199 tests); 253 docs + 198 imágenes cargados en Sanity + prueba en vivo `PASÓ` (`R-18`) |
 | T-12C About Us, carrusel doctores y scroll | T-12C mejoras | t-12c-about-carousel-scroll | — (en serie) | #41 | ✅ Fusionada | 2026-12-07 | 2026-12-07 (`7e16ae4`) | 1 | 0 | CI + Vercel verdes al 1.er intento (206 tests); `/about`, carrusel automático y `ScrollReveal` |
 | T-12D Parallax, menú, flotantes y UX `/services` | T-12D ux | t-12d-parallax-nav-services-ux | — (en serie) | #44 | ✅ Fusionada | 2026-12-07 | 2026-12-07 (`37e60ee`) | 1 | 0 | CI + Vercel verdes al 1.er intento (223 tests); parallax GPU, flotantes, hamburguesa con 17 especialidades y `/services` clínico |
-| T-12E Pulido botones flotantes (`WhatsApp` + `Book`) | T-12E flotantes | t-12e-floating-buttons-polish | — (en serie) | — | 🛠️ En curso | 2026-12-07 | — | 0 | 0 | Icono WhatsApp real, dock compacto en esquina y respuesta instantánea al 1.er toque en `/book` |
+| T-12E Pulido botones flotantes (`WhatsApp` + `Book`) | T-12E flotantes | t-12e-floating-buttons-polish | — (en serie) | #47 | ✅ Fusionada | 2026-12-07 | 2026-12-07 (`88e9597`) | 1 | 0 | CI + Vercel verdes al 1.er intento (225 tests); icono WhatsApp real, dock compacto y `/book/loading.tsx` |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -49,4 +49,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 7
-- CI verde al primer intento: 17 / 17 · Lecciones anotadas: 17
+- CI verde al primer intento: 18 / 18 · Lecciones anotadas: 18
