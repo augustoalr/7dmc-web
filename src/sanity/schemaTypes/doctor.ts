@@ -64,6 +64,20 @@ export const doctorType = defineType({
       validation: (rule) => rule.required().min(1),
     }),
     defineField({
+      name: 'areasOfExpertise',
+      title: 'Specialized In / Areas of Expertise',
+      type: 'array',
+      description:
+        'Specific clinical specialties, procedures, and conditions this doctor excels in (displayed directly on the doctor profile).',
+      of: [
+        defineArrayMember({
+          type: 'string',
+          validation: (rule) => rule.required().min(2).max(160),
+        }),
+      ],
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
       name: 'branches',
       title: 'Clinic Branches',
       type: 'array',

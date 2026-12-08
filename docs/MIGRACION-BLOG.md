@@ -143,6 +143,28 @@ node --env-file-if-exists=.env.local --experimental-strip-types scripts/migrate-
 Orden interno garantizado de referencias fuertes en `seed:clinic`:
 `siteSettings` → `branch` → `service` → `doctor` → `offer` → `insurancePartner` (lotes de 20 con `createOrReplace`).
 
+### Paso 3B — Actualización segura solo de doctores (`--only-doctors`, `T-12F`)
+
+Cuando ya existan en Sanity las sedes (`seed-branch-*`) y los servicios (`seed-service-*`) y necesites refrescar únicamente los 16 perfiles oficiales de doctores (incluyendo `areasOfExpertise`, idiomas y biografía completa):
+
+1. **Simulación sin escritura (sin `.env.local`):**
+
+```bash
+node --experimental-strip-types scripts/seed-clinic-to-sanity.ts --dry-run --only-doctors
+```
+
+Verifica que valida los `16` doctores (`counts.doctors: 16`, `counts.total: 16`) y sus `16` retratos locales (`uniqueLocalImagesCount: 16`) sin escribir en Sanity.
+
+2. **Aplicación segura con backup previo (`--confirm-backup` obligatorio):**
+
+```bash
+node --env-file-if-exists=.env.local --experimental-strip-types scripts/seed-clinic-to-sanity.ts --apply --only-doctors --confirm-backup
+```
+
+- **Prerrequisito verificado automáticamente antes de subir imágenes:** el script consulta `*[_id in $ids && _type in ["branch", "service"]]._id` en Sanity antes de tocar ningún *asset*; si falta alguna sede `seed-branch-*` o servicio `seed-service-*` referenciado, aborta inmediatamente listando los `_id` faltantes (cero *assets* huérfanos y cero escrituras parciales).
+- **Alcance de sobrescritura:** `--apply --only-doctors` refresca intencionalmente los 16 documentos `seed-doctor-*` mediante `createOrReplace` (reutilizando sus retratos por `sha1hash`), **sin tocar** `siteSettings`, `branch`, `service`, `offer`, `insurancePartner` ni ningún doctor creado manualmente en `/studio`.
+- **Combinación prohibida:** **nunca** combines `--rollback` con `--only-doctors` (`--rollback --only-doctors` es rechazado explícitamente por el CLI y por `runClinicSeed`); para revertir el catálogo completo usa siempre el rollback en orden inverso del Paso 4.
+
 ### Paso 4 — Rollback completo en orden inverso
 
 Si necesitas deshacer tanto el blog como la carga inicial, ejecuta siempre los borrados en orden inverso y restaura el backup al final:

@@ -8,6 +8,7 @@ async function main(): Promise<void> {
     mode: args.mode,
     confirmBackup: args.confirmBackup,
     confirmRollback: args.confirmRollback,
+    onlyDoctors: args.onlyDoctors,
     logger: {
       info: (message) => console.info(message),
       warn: (message) => console.warn(message),

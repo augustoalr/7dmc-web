@@ -137,6 +137,7 @@ export interface Doctor {
   readonly photo: CmsImage | null;
   readonly role: string;
   readonly specialties: readonly ServiceRef[];
+  readonly areasOfExpertise?: readonly string[];
   readonly branches: readonly BranchRef[];
   readonly languages: readonly string[];
   readonly bio: string;

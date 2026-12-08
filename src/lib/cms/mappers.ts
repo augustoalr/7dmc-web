@@ -462,6 +462,7 @@ export function mapDoctor(raw: unknown): Doctor | null {
     photo: mapCmsImage(record.photo as RawSanityImageSource | undefined),
     role: normalizeText(record.role),
     specialties: mapServiceRefs(record.specialties),
+    areasOfExpertise: normalizeStringArray(record.areasOfExpertise),
     branches: mapBranchRefs(record.branches),
     languages: normalizeStringArray(record.languages),
     bio: normalizeText(record.bio),

@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { DoctorBookingCta } from '@/components/doctors/DoctorBookingCta';
 import { DoctorCard } from '@/components/doctors/DoctorCard';
+import { DoctorExpertiseSection } from '@/components/doctors/DoctorExpertiseSection';
 import {
   resolveDoctorBranches,
   selectRelatedColleagues,
+  splitDoctorBiographyParagraphs,
 } from '@/components/doctors/doctors.helpers';
 import {
   computeHotspotObjectPosition,
@@ -48,8 +50,12 @@ export async function generateMetadata({
       };
     }
 
+    const firstParagraph = splitDoctorBiographyParagraphs(doctor.bio)[0]
+      ?.replace(/\s+/g, ' ')
+      .trim();
+
     const description =
-      doctor.bio.trim() ||
+      firstParagraph ||
       formatCopyTemplate(
         copy.doctorsPage.metadata.detailDescriptionFallbackTemplate,
         {
@@ -143,6 +149,8 @@ export default async function DoctorDetailPage({
   const photoUrl = doctor.photo?.url ?? null;
   const initials = getDoctorInitials(doctor.name);
   const biography = doctor.bio.trim() || detail.biographyFallback;
+  const biographyParagraphs = splitDoctorBiographyParagraphs(biography);
+  const areasOfExpertise = doctor.areasOfExpertise ?? [];
 
   const hasMetadataGrid =
     doctor.specialties.length > 0 ||
@@ -303,14 +311,30 @@ export default async function DoctorDetailPage({
                 </dl>
               ) : null}
 
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-3">
                 <p className="text-xs font-medium tracking-[0.2em] text-ink-muted uppercase">
                   {detail.biographyEyebrow}
                 </p>
-                <p className="text-overflow-safe text-base font-light leading-relaxed text-ink-secondary sm:text-lg">
-                  {biography}
-                </p>
+                <div className="flex flex-col gap-4">
+                  {biographyParagraphs.map((paragraph, index) => (
+                    <p
+                      key={`${doctor.slug}-bio-${index}`}
+                      className="text-overflow-safe text-base font-light leading-relaxed text-ink-secondary sm:text-lg"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
+
+              {areasOfExpertise.length > 0 ? (
+                <DoctorExpertiseSection
+                  areasOfExpertise={areasOfExpertise}
+                  heading={detail.expertiseEyebrow}
+                  singularCountTemplate={detail.expertiseSingularCountTemplate}
+                  pluralCountTemplate={detail.expertiseCountTemplate}
+                />
+              ) : null}
 
               <DoctorBookingCta
                 doctorSlug={doctor.slug}

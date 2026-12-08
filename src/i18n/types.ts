@@ -579,6 +579,9 @@ export interface Dictionary {
       readonly languagesLabel: string;
       readonly biographyEyebrow: string;
       readonly biographyFallback: string;
+      readonly expertiseEyebrow: string;
+      readonly expertiseSingularCountTemplate: string;
+      readonly expertiseCountTemplate: string;
       readonly bookingEyebrow: string;
       readonly bookingHeadingTemplate: string;
       readonly bookingDescription: string;

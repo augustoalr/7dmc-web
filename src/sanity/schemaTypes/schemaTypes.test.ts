@@ -227,6 +227,7 @@ describe('Sanity schema types', () => {
         'photo',
         'role',
         'specialties',
+        'areasOfExpertise',
         'branches',
         'languages',
         'bio',
@@ -274,6 +275,10 @@ describe('Sanity schema types', () => {
         expect(actualFields?.has(fieldName)).toBe(true);
         expect(query).toContain(fieldName);
       }
+    }
+
+    for (const fieldName of expectedFieldsPerSchema.doctor ?? []) {
+      expect(CMS_QUERIES.doctorBySlug).toContain(fieldName);
     }
   });
 });

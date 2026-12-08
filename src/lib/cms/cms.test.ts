@@ -4,6 +4,7 @@ import { createCmsFacade } from './index';
 import {
   isOfferActiveAt,
   mapBranch,
+  mapDoctor,
   mapPost,
   mapSiteSettings,
   sanitizeGoogleMapsEmbedUrl,
@@ -129,6 +130,45 @@ describe('CMS URL sanitization and mappers', () => {
     const markDefs = post?.body[0]?.markDefs as Array<{ href: string | null }>;
     expect(markDefs[0]?.href).toBeNull();
     expect(markDefs[1]?.href).toBe('https://7dmc.ae/');
+  });
+
+  it('normalizes doctor areasOfExpertise and defaults cleanly to [] when omitted in Sanity', () => {
+    const withExpertise = mapDoctor({
+      _id: 'seed-doctor-dr-angel-mansoor',
+      name: 'Dr. Angel Mansoor',
+      slug: 'dr-angel-mansoor',
+      role: 'Aesthetic Dentist & Invisalign',
+      areasOfExpertise: [
+        '  Porcelain Veneers  ',
+        '',
+        '   ',
+        42,
+        null,
+        'Invisalign® Clear Aligners',
+      ],
+      languages: ['English', 'Arabic'],
+      bio: 'Aesthetic dentist.',
+      order: 3,
+      active: true,
+    });
+
+    expect(withExpertise?.areasOfExpertise).toEqual([
+      'Porcelain Veneers',
+      'Invisalign® Clear Aligners',
+    ]);
+
+    const legacyDoctor = mapDoctor({
+      _id: 'legacy-doctor-1',
+      name: 'Dr. Legacy Specialist',
+      slug: 'dr-legacy-specialist',
+      role: 'Consultant',
+      languages: ['English'],
+      bio: 'Published before areasOfExpertise existed.',
+      order: 1,
+      active: true,
+    });
+
+    expect(legacyDoctor?.areasOfExpertise).toEqual([]);
   });
 });
 
