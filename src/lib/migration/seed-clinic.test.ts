@@ -4,6 +4,8 @@ import {
   EXCLUDED_SAMPLE_OFFER_ID,
   SEED_SAMPLE_WORD_PATTERN,
   buildClinicSeedPlan,
+  buildSeedDoctorDraft,
+  normalizeDoctorAreasOfExpertise,
   normalizeSeedIdentifier,
   parseSeedCliArgs,
   resolveAndValidateLocalImageFile,
@@ -13,6 +15,7 @@ import {
   type SanitySeedTransaction,
   type SeedFinalDocument,
 } from './seed-clinic.ts';
+import { CLINIC_DOCTORS } from '../cms/clinic-catalog.data.ts';
 
 const ORIGINAL_WRITE_TOKEN = process.env.SANITY_API_WRITE_TOKEN;
 
@@ -99,11 +102,16 @@ describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', 
       expect(rec.startsAt).not.toBeNull();
     }
 
-    // All 16 doctors have a valid sanity.imageHotspot object (never null)
+    // All 16 doctors have a valid sanity.imageHotspot object (never null) and valid areasOfExpertise
     for (const doctor of plan.doctors) {
       expect(doctor.photoPlan.hotspot).not.toBeNull();
       expect(doctor.photoPlan.hotspot._type).toBe('sanity.imageHotspot');
       expect(doctor.photoPlan.alt.trim().length).toBeGreaterThanOrEqual(3);
+      expect(doctor.areasOfExpertise.length).toBeGreaterThanOrEqual(3);
+      const uniqueAreas = new Set(
+        doctor.areasOfExpertise.map((area) => area.trim().toLowerCase()),
+      );
+      expect(uniqueAreas.size).toBe(doctor.areasOfExpertise.length);
     }
 
     // All 15 insurance partners have unique normalized IDs and omit logo
@@ -179,16 +187,90 @@ describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', 
       mode: 'dry-run',
       confirmBackup: false,
       confirmRollback: false,
+      onlyDoctors: false,
     });
     expect(parseSeedCliArgs(['--apply', '--confirm-backup'])).toEqual({
       mode: 'apply',
       confirmBackup: true,
       confirmRollback: false,
+      onlyDoctors: false,
+    });
+    expect(
+      parseSeedCliArgs(['--apply', '--confirm-backup', '--only-doctors']),
+    ).toEqual({
+      mode: 'apply',
+      confirmBackup: true,
+      confirmRollback: false,
+      onlyDoctors: true,
+    });
+    expect(parseSeedCliArgs(['--dry-run', '--only-doctors'])).toEqual({
+      mode: 'dry-run',
+      confirmBackup: false,
+      confirmRollback: false,
+      onlyDoctors: true,
     });
     expect(() => parseSeedCliArgs(['--unknown'])).toThrow(/Unknown seed CLI/);
     expect(() => parseSeedCliArgs(['--apply', '--rollback'])).toThrow(
       /only one execution mode/,
     );
+    expect(() =>
+      parseSeedCliArgs(['--rollback', '--confirm-rollback', '--only-doctors']),
+    ).toThrow(/Cannot combine --rollback with --only-doctors/);
+  });
+
+  it('deduplicates areasOfExpertise case-insensitively while preserving order and validates constraints', () => {
+    expect(
+      normalizeDoctorAreasOfExpertise([
+        '  Porcelain Veneers  ',
+        '',
+        '   ',
+        'porcelain veneers',
+        'Invisalign® Clear Aligners',
+        'INVISALIGN® CLEAR ALIGNERS',
+      ]),
+    ).toEqual(['Porcelain Veneers', 'Invisalign® Clear Aligners']);
+
+    const draft = buildSeedDoctorDraft({
+      ...CLINIC_DOCTORS[0]!,
+      areasOfExpertise: [
+        '  Root Canal Treatment ',
+        'root canal treatment',
+        '',
+        'Porcelain Veneers',
+      ],
+    });
+    expect(draft.areasOfExpertise).toEqual([
+      'Root Canal Treatment',
+      'Porcelain Veneers',
+    ]);
+
+    const plan = buildClinicSeedPlan();
+    const invalidEmpty = validateSeedDocuments({
+      ...plan,
+      doctors: [
+        { ...plan.doctors[0]!, areasOfExpertise: [] },
+        ...plan.doctors.slice(1),
+      ],
+    });
+    expect(invalidEmpty.ok).toBe(false);
+    expect(
+      invalidEmpty.errors.some((err) => err.includes('area of expertise')),
+    ).toBe(true);
+
+    const invalidDuplicate = validateSeedDocuments({
+      ...plan,
+      doctors: [
+        {
+          ...plan.doctors[0]!,
+          areasOfExpertise: ['Porcelain Veneers', 'porcelain veneers'],
+        },
+        ...plan.doctors.slice(1),
+      ],
+    });
+    expect(invalidDuplicate.ok).toBe(false);
+    expect(
+      invalidDuplicate.errors.some((err) => err.includes('duplicate areasOfExpertise')),
+    ).toBe(true);
   });
 });
 
@@ -659,6 +741,184 @@ describe('Clinic seed security guards (R-11, R-16)', () => {
       }),
     ).rejects.toThrow(/--confirm-rollback/);
 
+    await expect(
+      runClinicSeed({
+        mode: 'rollback',
+        confirmRollback: true,
+        onlyDoctors: true,
+        sanityClient: guardClient,
+      }),
+    ).rejects.toThrow(/Cannot combine --rollback with --only-doctors/);
+
     expect(touchedSanity).toBe(false);
+  });
+
+  it('supports --dry-run --only-doctors with 16 doctor images, counts.doctors=16, counts.total=16, and zero writes', async () => {
+    const summary = await runClinicSeed({
+      mode: 'dry-run',
+      onlyDoctors: true,
+    });
+
+    expect(summary.mode).toBe('dry-run');
+    expect(summary.counts).toEqual({
+      siteSettings: 0,
+      branches: 0,
+      services: 0,
+      doctors: 16,
+      offers: 0,
+      insurancePartners: 0,
+      total: 16,
+    });
+    expect(summary.uniqueLocalImagesCount).toBe(16);
+    expect(summary.uploadedAssetsCount).toBe(0);
+    expect(summary.reusedAssetsCount).toBe(0);
+  });
+
+  it('aborts --apply --only-doctors BEFORE uploading any assets if branch or service references are missing in Sanity', async () => {
+    const testSecret = 'sk-only-doctors-secret-123';
+    process.env.SANITY_API_WRITE_TOKEN = testSecret;
+
+    let uploadCalls = 0;
+    let transactionCalls = 0;
+    const queriesRun: string[] = [];
+
+    const missingRefClient: SanitySeedClient = {
+      async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        queriesRun.push(query);
+        if (query === '*[_id in $ids && _type in ["branch", "service"]]._id') {
+          const requestedIds = Array.isArray(params?.ids)
+            ? (params.ids as string[])
+            : [];
+          return requestedIds.filter(
+            (id) => id !== 'seed-service-dental-care' && id !== 'seed-branch-arjan',
+          ) as unknown as T;
+        }
+        return [] as unknown as T;
+      },
+      transaction() {
+        transactionCalls += 1;
+        throw new Error('must not open transaction when references are missing');
+      },
+      assets: {
+        async upload() {
+          uploadCalls += 1;
+          throw new Error('must not upload assets when references are missing');
+        },
+      },
+    };
+
+    try {
+      await runClinicSeed({
+        mode: 'apply',
+        confirmBackup: true,
+        onlyDoctors: true,
+        sanityClient: missingRefClient,
+      });
+      expect.fail('Expected --apply --only-doctors to abort on missing refs');
+    } catch (thrown) {
+      const errorText = String(thrown);
+      expect(errorText).toContain('seed-branch-arjan');
+      expect(errorText).toContain('seed-service-dental-care');
+      expect(errorText).not.toContain(testSecret);
+    }
+
+    expect(queriesRun).toEqual([
+      '*[_id in $ids && _type in ["branch", "service"]]._id',
+    ]);
+    expect(uploadCalls).toBe(0);
+    expect(transactionCalls).toBe(0);
+  });
+
+  it('applies ONLY the 16 seed-doctor-* documents in --apply --only-doctors when references exist, without leaking secrets', async () => {
+    const testSecret = 'sk-only-doctors-apply-secret-456';
+    process.env.SANITY_API_WRITE_TOKEN = testSecret;
+
+    const upsertedDocs: SeedFinalDocument[] = [];
+    const assetSha1ToId = new Map<string, string>();
+    const logs: string[] = [];
+    let uploadCounter = 0;
+
+    const validRefClient: SanitySeedClient = {
+      async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        if (query === '*[_id in $ids && _type in ["branch", "service"]]._id') {
+          const requestedIds = Array.isArray(params?.ids)
+            ? (params.ids as string[])
+            : [];
+          return requestedIds as unknown as T;
+        }
+        if (
+          query.includes('_type == "sanity.imageAsset"') &&
+          query.includes('sha1hash == $sha1')
+        ) {
+          const sha1 = typeof params?.sha1 === 'string' ? params.sha1 : '';
+          return (assetSha1ToId.get(sha1) ?? null) as unknown as T;
+        }
+        return [] as unknown as T;
+      },
+      transaction(): SanitySeedTransaction {
+        const queued: SeedFinalDocument[] = [];
+        const tx: SanitySeedTransaction = {
+          createOrReplace(doc) {
+            queued.push(doc);
+            return tx;
+          },
+          delete() {
+            throw new Error('must not delete during --apply --only-doctors');
+          },
+          async commit() {
+            upsertedDocs.push(...queued);
+          },
+        };
+        return tx;
+      },
+      assets: {
+        async upload(_assetType, body) {
+          uploadCounter += 1;
+          const sha1 = createHash('sha1').update(body).digest('hex');
+          const id = `image-doctor-only-${uploadCounter}`;
+          assetSha1ToId.set(sha1, id);
+          return { _id: id };
+        },
+      },
+    };
+
+    const summary = await runClinicSeed({
+      mode: 'apply',
+      confirmBackup: true,
+      onlyDoctors: true,
+      sanityClient: validRefClient,
+      logger: {
+        info: (msg) => logs.push(msg),
+        warn: (msg) => logs.push(msg),
+      },
+    });
+
+    expect(summary.mode).toBe('apply');
+    expect(summary.counts).toEqual({
+      siteSettings: 0,
+      branches: 0,
+      services: 0,
+      doctors: 16,
+      offers: 0,
+      insurancePartners: 0,
+      total: 16,
+    });
+    expect(summary.uniqueLocalImagesCount).toBe(16);
+    expect(summary.uploadedAssetsCount).toBe(16);
+    expect(summary.reusedAssetsCount).toBe(0);
+
+    expect(upsertedDocs).toHaveLength(16);
+    expect(upsertedDocs.every((doc) => doc._type === 'doctor')).toBe(true);
+    expect(
+      upsertedDocs.every((doc) => doc._id.startsWith('seed-doctor-')),
+    ).toBe(true);
+    for (const doc of upsertedDocs) {
+      if (doc._type === 'doctor') {
+        expect(doc.areasOfExpertise.length).toBeGreaterThanOrEqual(3);
+      }
+    }
+
+    const combinedOutput = `${logs.join('\n')}\n${JSON.stringify(summary)}`;
+    expect(combinedOutput).not.toContain(testSecret);
   });
 });

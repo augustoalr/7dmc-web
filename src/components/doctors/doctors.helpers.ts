@@ -101,6 +101,22 @@ export function normalizeDoctorServiceFilter(
   return matched ? matched.slug.trim().toLowerCase() : 'all';
 }
 
+export function splitDoctorBiographyParagraphs(bio: string): readonly string[] {
+  if (typeof bio !== 'string') {
+    return [];
+  }
+
+  const trimmed = bio.trim();
+  if (!trimmed) {
+    return [];
+  }
+
+  return trimmed
+    .split(/\r?\n(?:\s*\r?\n)+/)
+    .map((paragraph) => paragraph.trim())
+    .filter((paragraph) => paragraph.length > 0);
+}
+
 export function filterDoctors(
   doctors: readonly Doctor[],
   criteria: DoctorFilterCriteria = {},
@@ -135,6 +151,7 @@ export function filterDoctors(
         doctor.role,
         doctor.bio,
         ...doctor.specialties.map((specialty) => specialty.title),
+        ...(doctor.areasOfExpertise ?? []),
         ...doctor.languages,
         ...doctor.branches.map((branch) => branch.name),
       ]

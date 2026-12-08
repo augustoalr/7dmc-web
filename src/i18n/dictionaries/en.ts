@@ -672,9 +672,9 @@ export const enDictionary: Dictionary = {
       allBranchesLabel: 'All Branches',
       specialtyFilterLabel: 'Specialty',
       allSpecialtiesLabel: 'All Specialties',
-      searchLabel: 'Search specialist, specialty, or language',
+      searchLabel: 'Search specialist, specialty, procedure, or language',
       searchPlaceholder:
-        'Search by name, specialty, or language (e.g. Dr. Jamil, Dental, Arabic)',
+        'Search by name, specialty, procedure, or language (e.g. Invisalign, Dr. Jamil, Arabic)',
       clearSearchCta: 'Clear search',
       countTemplate: 'Showing {count} of {total} specialists',
       viewProfileCta: 'View profile',
@@ -694,12 +694,15 @@ export const enDictionary: Dictionary = {
         'Published doctor profiles for Arjan and Jumeirah will appear here shortly.',
     },
     detail: {
-      specialtiesLabel: 'Specialties',
+      specialtiesLabel: 'Department',
       branchesLabel: 'Consulting Clinics',
       languagesLabel: 'Languages Spoken',
       biographyEyebrow: 'Clinical Profile',
       biographyFallback:
         'DHA-licensed specialist dedicated to attentive, evidence-based patient care at 7 Dimensions Medical Centre in Dubai.',
+      expertiseEyebrow: 'Specialized In',
+      expertiseSingularCountTemplate: '{count} clinical focus area',
+      expertiseCountTemplate: '{count} clinical focus areas',
       bookingEyebrow: 'Direct Consultation',
       bookingHeadingTemplate: 'Book with {doctor}',
       bookingDescription:

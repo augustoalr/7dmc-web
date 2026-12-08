@@ -6,6 +6,8 @@ import {
   type Doctor,
   type Service,
 } from '@/lib/cms';
+import { CLINIC_DOCTORS } from '@/lib/cms/clinic-catalog.data';
+import { SEED_SAMPLE_WORD_PATTERN } from '@/lib/migration/seed-clinic';
 import {
   buildBookingIntentHref,
   getDoctorHref,
@@ -20,6 +22,7 @@ import {
   normalizeDoctorServiceFilter,
   resolveDoctorBranches,
   selectRelatedColleagues,
+  splitDoctorBiographyParagraphs,
 } from './doctors.helpers';
 
 const MOCK_BRANCHES: readonly Branch[] = [
@@ -213,6 +216,55 @@ describe('doctors directory filtering', () => {
       }),
     ).toEqual([]);
   });
+
+  it('finds doctors by procedures listed inside areasOfExpertise', () => {
+    expect(
+      filterDoctors(CLINIC_DOCTORS, { query: 'Invisalign' }).map(
+        (doctor) => doctor.slug,
+      ),
+    ).toContain('dr-angel-mansoor');
+
+    expect(
+      filterDoctors(CLINIC_DOCTORS, { query: 'Rhinoplasty' }).map(
+        (doctor) => doctor.slug,
+      ),
+    ).toEqual(['dr-nycole-echeverry-alvis']);
+
+    expect(
+      filterDoctors(CLINIC_DOCTORS, { query: 'Labiaplasty' }).map(
+        (doctor) => doctor.slug,
+      ),
+    ).toEqual(['dr-jamil-ahmad']);
+
+    expect(
+      filterDoctors(CLINIC_DOCTORS, { query: 'Sciatica' }).map(
+        (doctor) => doctor.slug,
+      ),
+    ).toEqual(['dr-janice']);
+
+    expect(
+      filterDoctors(CLINIC_DOCTORS, { query: 'Five Element Acupuncture' }).map(
+        (doctor) => doctor.slug,
+      ),
+    ).toEqual(['dr-sam-kotkat']);
+  });
+});
+
+describe('splitDoctorBiographyParagraphs', () => {
+  it('splits multi-paragraph clinical biographies cleanly and ignores extra blank lines', () => {
+    expect(
+      splitDoctorBiographyParagraphs(
+        '  First paragraph. \n\n  Second paragraph. \n\n\n   \n\nThird paragraph.  ',
+      ),
+    ).toEqual(['First paragraph.', 'Second paragraph.', 'Third paragraph.']);
+
+    expect(
+      splitDoctorBiographyParagraphs('Paragraph A.\r\n\r\nParagraph B.'),
+    ).toEqual(['Paragraph A.', 'Paragraph B.']);
+
+    expect(splitDoctorBiographyParagraphs('')).toEqual([]);
+    expect(splitDoctorBiographyParagraphs('   \n\n   ')).toEqual([]);
+  });
 });
 
 describe('available specialties, related colleagues, and branch resolution', () => {
@@ -355,5 +407,31 @@ describe('sample CMS 16-doctor catalog integrity', () => {
     expect(
       drJamil.data?.specialties.map((specialty) => specialty.slug),
     ).toContain('obstetrics-gynecology');
+  });
+
+  it('provides non-empty, unique, sample-free areasOfExpertise (length >= 3) for all 16 doctors in CLINIC_DOCTORS', () => {
+    expect(CLINIC_DOCTORS).toHaveLength(16);
+
+    for (const doctor of CLINIC_DOCTORS) {
+      const areas = doctor.areasOfExpertise ?? [];
+      expect(areas.length).toBeGreaterThanOrEqual(3);
+
+      const normalizedKeys = new Set<string>();
+      for (const area of areas) {
+        const trimmed = area.trim();
+        expect(trimmed.length).toBeGreaterThanOrEqual(2);
+        expect(trimmed.length).toBeLessThanOrEqual(160);
+        expect(SEED_SAMPLE_WORD_PATTERN.test(trimmed)).toBe(false);
+
+        const key = trimmed.toLowerCase();
+        expect(normalizedKeys.has(key)).toBe(false);
+        normalizedKeys.add(key);
+      }
+
+      expect(SEED_SAMPLE_WORD_PATTERN.test(doctor.bio)).toBe(false);
+      expect(splitDoctorBiographyParagraphs(doctor.bio).length).toBeGreaterThanOrEqual(
+        2,
+      );
+    }
   });
 });
