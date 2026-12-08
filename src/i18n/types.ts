@@ -223,6 +223,7 @@ export interface Dictionary {
       readonly eyebrow: string;
       readonly heading: string;
       readonly intro: string;
+      readonly featuredBadge: string;
       readonly availableAtLabel: string;
       readonly allBranchesLabel: string;
       readonly bookCta: string;
@@ -611,9 +612,20 @@ export interface Dictionary {
     readonly eyebrow: string;
     readonly heading: string;
     readonly intro: string;
+    readonly countdown: {
+      readonly limitedTimeLabel: string;
+      readonly endingSoonLabel: string;
+      readonly endsInLabel: string;
+      readonly expiredLabel: string;
+      readonly daysUnit: string;
+      readonly hoursUnit: string;
+      readonly minutesUnit: string;
+      readonly secondsUnit: string;
+    };
     readonly directory: {
       readonly eyebrow: string;
       readonly heading: string;
+      readonly featuredBadge: string;
       readonly branchFilterLabel: string;
       readonly allBranchesLabel: string;
       readonly countTemplate: string;
