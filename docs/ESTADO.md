@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-09 15:48 GST por Manager
+Última actualización: 2026-12-09 16:25 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-12J [DELICADA]` (tratamientos desplegables con título y explicación clínica en las 17 especialidades — 207 tratamientos editables desde `/studio` vía `treatmentDetails`, Overview limpio sin duplicación y acordeón UI *Quiet Luxury*; prompt y snapshot validados `APTO` por Revisor independiente tras corregir 3 hallazgos bloqueantes, `R-02`).
-- Bloqueado por el humano: Pegar el prompt de `T-12J [DELICADA]` en nueva conversación `"T-12J tratamientos"` (y revocar el token temporal de `T-12I` en Sanity Manage si aún no lo borró); luego aprobación comercial del cliente antes de abrir `T-13 [DELICADA]`.
-- Próxima tarea propuesta: Ejecutar y auditar el PR de `T-12J [DELICADA]` con Revisor independiente (`R-02`), fusionar, sincronizar `--only-services` en Sanity vivo y validar en móvil (`R-18`).
+- En curso: Ninguna tarea abierta (`T-01` a `T-12J` 100 % fusionadas en `main`, 30 suites / 256 tests en verde; los 207 tratamientos desplegables de las 17 especialidades, el esquema retrocompatible `treatmentDetails` en `/studio` y los Overviews limpios ya están en `main`).
+- Bloqueado por el humano: Sincronizar los 17 servicios actualizados en Sanity vivo (`--apply --only-services --confirm-backup` con token temporal `Editor` solo en `.env.local`) y prueba funcional de Augusto en Vercel y `/studio` (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`); luego aprobación comercial del cliente antes de abrir `T-13 [DELICADA]`.
+- Próxima tarea propuesta: Tras sincronizar las 17 especialidades en Sanity vivo, confirmar `PASÓ` de Augusto (`R-18`) y recibir el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -33,7 +33,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12G Ofertas de alto impacto + cuenta regresiva `endsAt` | T-12G ofertas | t-12g-offers-impact-countdown | — (en serie) | #53 | ✅ Fusionada | 2026-12-08 | 2026-12-09 (`e1fd970`) | 1 | 0 | CI + Vercel verdes al 1.er intento (243 tests); tarjeta *spotlight* carbón + cuadrícula + contador vivo `endsAt` (aprobada en pruebas visuales de Augusto) |
 | T-12H Oferta destacada en `/book` + Reseñas reales en Home | T-12H reviews | t-12h-booking-offer-reviews | — (en serie) | #56 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`2a50927`) | 1 | 0 | CI + Vercel verdes al 1.er intento (249 tests); banner carbón *Spotlight* en `/book` + 4 reseñas reales de `7dmc.ae` en Home |
 | T-12I Contenido oficial 17 especialidades + `--only-services` | T-12I servicios | t-12i-complete-17-services | — (en serie) | #59 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`08e8e38`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`b952052`, 253 tests); 17 servicios sincronizados en Sanity vivo (`0` duplicados); prueba visual de Augusto detectó tratamientos desplegables → `T-12J` |
-| T-12J Tratamientos desplegables 17 especialidades (`/studio` + UI) | T-12J tratamientos | t-12j-expandable-service-treatments | — (en serie) | — | 🛠️ En curso | 2026-12-09 | — | 0 | 3 | `[DELICADA]` Prompt `APTO` tras 3 hallazgos bloqueantes atrapados por Revisor (`R-02`); 207 tratamientos desplegables + 203 bloques Overview limpios |
+| T-12J Tratamientos desplegables 17 especialidades (`/studio` + UI) | T-12J tratamientos | t-12j-expandable-service-treatments | — (en serie) | #62 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`444dbf4`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`e5aacd7`, 256 tests); 207 tratamientos desplegables editables en `/studio` (`treatmentDetails`) + Overviews limpios listos para sync `--only-services` |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -53,5 +53,5 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 - Páginas legales (`Privacidad`, `Términos de Uso`, `Protección de Datos` EAU/DHA) → `T-13`, antes de pasar a producción comercial con pacientes reales.
 
 ## Métricas (actualizar al cerrar cada tarea)
-- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 9
-- CI verde al primer intento: 22 / 22 · Lecciones anotadas: 22
+- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 10
+- CI verde al primer intento: 23 / 23 · Lecciones anotadas: 23
