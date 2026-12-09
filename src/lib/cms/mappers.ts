@@ -18,6 +18,7 @@ import type {
   ServiceCategory,
   ServiceFaq,
   ServiceRef,
+  ServiceTreatmentItem,
   SiteSettings,
   SocialLink,
   SocialPlatform,
@@ -398,6 +399,40 @@ export function mapBranch(raw: unknown): Branch | null {
   };
 }
 
+function mapServiceTreatmentDetails(raw: unknown): readonly ServiceTreatmentItem[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
+  const seenTitles = new Set<string>();
+  const items: ServiceTreatmentItem[] = [];
+
+  for (const entry of raw) {
+    if (typeof entry !== 'object' || entry === null) {
+      continue;
+    }
+
+    const record = entry as Record<string, unknown>;
+    const title = normalizeText(record.title);
+    if (title.length === 0) {
+      continue;
+    }
+
+    const dedupeKey = title.toLowerCase();
+    if (seenTitles.has(dedupeKey)) {
+      continue;
+    }
+
+    seenTitles.add(dedupeKey);
+    items.push({
+      title,
+      description: normalizeText(record.description),
+    });
+  }
+
+  return items;
+}
+
 export function mapService(raw: unknown): Service | null {
   if (typeof raw !== 'object' || raw === null) {
     return null;
@@ -411,6 +446,12 @@ export function mapService(raw: unknown): Service | null {
   if (!id || !title || !slug) {
     return null;
   }
+
+  const treatmentDetails = mapServiceTreatmentDetails(record.treatmentDetails);
+  const treatments =
+    treatmentDetails.length > 0
+      ? treatmentDetails.map((item) => item.title)
+      : normalizeStringArray(record.treatments);
 
   const faqs: ServiceFaq[] = Array.isArray(record.faqs)
     ? record.faqs
@@ -432,7 +473,8 @@ export function mapService(raw: unknown): Service | null {
     category: mapServiceCategory(record.category),
     summary: normalizeText(record.summary),
     description: mapPortableText(record.description),
-    treatments: normalizeStringArray(record.treatments),
+    treatmentDetails,
+    treatments,
     faqs,
     mainImage: mapCmsImage(record.mainImage as RawSanityImageSource | undefined),
     branches: mapBranchRefs(record.branches),

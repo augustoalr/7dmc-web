@@ -6,6 +6,7 @@ import {
   mapBranch,
   mapDoctor,
   mapPost,
+  mapService,
   mapSiteSettings,
   sanitizeGoogleMapsEmbedUrl,
   sanitizeHttpsUrl,
@@ -169,6 +170,64 @@ describe('CMS URL sanitization and mappers', () => {
     });
 
     expect(legacyDoctor?.areasOfExpertise).toEqual([]);
+  });
+
+  it('maps service treatmentDetails, deduplicates case-insensitively, derives treatments, and falls back cleanly for legacy services', () => {
+    const mapped = mapService({
+      _id: 'seed-service-dental-care',
+      title: 'Dental Care',
+      slug: 'dental-care',
+      category: 'dental',
+      summary: 'Comprehensive dentistry in Dubai.',
+      treatmentDetails: [
+        {
+          title: '  Teeth Cleaning  ',
+          description: '  Scaling and polishing to protect gums.  ',
+        },
+        null,
+        {
+          title: '   ',
+          description: 'Ignored empty title.',
+        },
+        {
+          title: 'teeth cleaning',
+          description: 'Duplicate entry that must be dropped.',
+        },
+        {
+          title: 'Dental Implants',
+          description: 'Permanent replacement for missing teeth.',
+        },
+      ],
+      treatments: ['Outdated Legacy Treatment'],
+      faqs: [],
+      order: 1,
+    });
+
+    expect(mapped?.treatmentDetails).toEqual([
+      {
+        title: 'Teeth Cleaning',
+        description: 'Scaling and polishing to protect gums.',
+      },
+      {
+        title: 'Dental Implants',
+        description: 'Permanent replacement for missing teeth.',
+      },
+    ]);
+    expect(mapped?.treatments).toEqual(['Teeth Cleaning', 'Dental Implants']);
+
+    const legacyService = mapService({
+      _id: 'legacy-service-1',
+      title: 'Legacy Service',
+      slug: 'legacy-service',
+      category: 'medical',
+      summary: 'Published before treatmentDetails existed.',
+      treatments: ['  Consultation  ', '', 'Follow-Up'],
+      faqs: [],
+      order: 2,
+    });
+
+    expect(legacyService?.treatmentDetails).toEqual([]);
+    expect(legacyService?.treatments).toEqual(['Consultation', 'Follow-Up']);
   });
 });
 

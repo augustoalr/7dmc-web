@@ -195,6 +195,13 @@ export interface SeedPortableTextBlock {
   readonly children: readonly SeedPortableTextSpan[];
 }
 
+export interface SeedServiceTreatmentItem {
+  readonly _type: 'treatmentItem';
+  readonly _key: string;
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface SeedServiceFaqItem {
   readonly _type: 'faqItem';
   readonly _key: string;
@@ -210,6 +217,7 @@ export interface SeedServiceDraftDocument {
   readonly category: ServiceCategory;
   readonly summary: string;
   readonly description: readonly SeedPortableTextBlock[];
+  readonly treatmentDetails: readonly SeedServiceTreatmentItem[];
   readonly treatments: readonly string[];
   readonly faqs: readonly SeedServiceFaqItem[];
   readonly mainImagePlan: SeedLocalImagePlan;
@@ -226,6 +234,7 @@ export interface SeedServiceDocument {
   readonly category: ServiceCategory;
   readonly summary: string;
   readonly description: readonly SeedPortableTextBlock[];
+  readonly treatmentDetails: readonly SeedServiceTreatmentItem[];
   readonly treatments: readonly string[];
   readonly faqs: readonly SeedServiceFaqItem[];
   readonly mainImage: SeedSanityImageField;
@@ -738,6 +747,22 @@ function buildSeedServiceDraft(source: Service): SeedServiceDraftDocument {
       ? rawAlt
       : `${source.title.trim()} department at 7 Dimensions Medical Centre in Dubai`;
 
+  const treatmentDetails: SeedServiceTreatmentItem[] = Array.isArray(
+    source.treatmentDetails,
+  )
+    ? source.treatmentDetails.map((item, index) => ({
+        _type: 'treatmentItem',
+        _key: `seed-service-${slugCurrent}-treatment-${index + 1}`,
+        title: item.title.trim(),
+        description: item.description.trim(),
+      }))
+    : [];
+
+  const treatments =
+    treatmentDetails.length > 0
+      ? treatmentDetails.map((item) => item.title)
+      : source.treatments.map((item) => item.trim());
+
   return {
     _id: `seed-service-${slugCurrent}`,
     _type: 'service',
@@ -752,7 +777,8 @@ function buildSeedServiceDraft(source: Service): SeedServiceDraftDocument {
       slugCurrent,
       source.description,
     ),
-    treatments: source.treatments.map((item) => item.trim()),
+    treatmentDetails,
+    treatments,
     faqs: source.faqs.map((faq, index) => ({
       _type: 'faqItem',
       _key: `seed-service-${slugCurrent}-faq-${index + 1}`,
@@ -973,6 +999,7 @@ export function buildFinalServiceDocument(
     category: draft.category,
     summary: draft.summary,
     description: draft.description,
+    treatmentDetails: draft.treatmentDetails,
     treatments: draft.treatments,
     faqs: draft.faqs,
     mainImage: {
@@ -1299,6 +1326,43 @@ export function validateSeedDocuments(
         }
       }
     }
+    if (
+      !Array.isArray(service.treatmentDetails) ||
+      service.treatmentDetails.length < 1
+    ) {
+      errors.push(`${label}: at least 1 treatmentDetails item is required.`);
+    } else {
+      const seenTreatmentDetails = new Set<string>();
+      for (const item of service.treatmentDetails) {
+        if (item._type !== 'treatmentItem') {
+          errors.push(
+            `${label}: treatmentDetails item must have _type="treatmentItem".`,
+          );
+        }
+        if (!item._key.trim()) {
+          errors.push(`${label}: treatmentDetails item requires a non-empty _key.`);
+        }
+        const trimmedTitle = item.title.trim();
+        if (trimmedTitle.length < 2 || trimmedTitle.length > 160) {
+          errors.push(
+            `${label}: treatmentDetails title "${item.title}" must be between 2 and 160 characters.`,
+          );
+        }
+        const dedupeKey = trimmedTitle.toLowerCase();
+        if (dedupeKey && seenTreatmentDetails.has(dedupeKey)) {
+          errors.push(
+            `${label}: duplicate treatmentDetails title "${item.title}" (case-insensitive).`,
+          );
+        } else if (dedupeKey) {
+          seenTreatmentDetails.add(dedupeKey);
+        }
+        if (item.description.trim().length < 10) {
+          errors.push(
+            `${label}: treatmentDetails description for "${item.title}" must have >= 10 characters.`,
+          );
+        }
+      }
+    }
     if (!Array.isArray(service.treatments) || service.treatments.length < 1) {
       errors.push(`${label}: at least 1 treatment is required.`);
     } else {
@@ -1316,6 +1380,25 @@ export function validateSeedDocuments(
         } else if (dedupeKey) {
           seenTreatments.add(dedupeKey);
         }
+      }
+    }
+    if (
+      Array.isArray(service.treatmentDetails) &&
+      Array.isArray(service.treatments) &&
+      service.treatmentDetails.length > 0 &&
+      service.treatments.length > 0
+    ) {
+      const expectedTitles = service.treatmentDetails.map((item) =>
+        item.title.trim(),
+      );
+      const actualTitles = service.treatments.map((item) => item.trim());
+      const hasMismatch =
+        expectedTitles.length !== actualTitles.length ||
+        expectedTitles.some((title, index) => actualTitles[index] !== title);
+      if (hasMismatch) {
+        errors.push(
+          `${label}: treatments must stay synchronized 1:1 with treatmentDetails titles.`,
+        );
       }
     }
     if (!Array.isArray(service.faqs) || service.faqs.length < 1) {

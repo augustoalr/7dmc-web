@@ -172,6 +172,7 @@ export type {
   ServiceCategory,
   ServiceFaq,
   ServiceRef,
+  ServiceTreatmentItem,
   SiteSettings,
   SocialLink,
   SocialPlatform,
