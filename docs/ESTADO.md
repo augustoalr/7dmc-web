@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-09 08:09 GST por Manager
+Última actualización: 2026-12-09 10:25 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna tarea abierta (`T-01` a `T-12G` 100 % fusionadas en `main`, 30 suites / 243 tests en verde; demo completa en vivo con Sanity CMS + Resend, perfiles reales de 16 doctores con `Specialized In` y sección de Ofertas de alto impacto con cuenta regresiva en vivo desde `endsAt`).
-- Bloqueado por el humano: Prueba rápida de Augusto sobre `T-12G` en Vercel (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`) y aprobación comercial del cliente de 7DMC antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
-- Próxima tarea propuesta: Tras el `PASÓ` de Augusto en `T-12G` y el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
+- En curso: `T-12H` — Continuidad visual de oferta seleccionada en `/book` (banner carbón compacto estilo *Spotlight* + resumen lateral) y sección editorial de **Reseñas Reales de Pacientes** (`What Our Clients Say`) en la portada (`CONVERSACIÓN: NUEVA → "T-12H reviews"`, rama `t-12h-booking-offer-reviews`).
+- Bloqueado por el humano: Ninguno para `T-12H`; queda pendiente la aprobación comercial del cliente de 7DMC antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales y rotación obligatoria de `RESEND_API_KEY`).
+- Próxima tarea propuesta: Revisar y fusionar `T-12H` cuando el Coder entregue el PR; tras `PASÓ` de Augusto y OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -30,7 +30,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12D Parallax, menú, flotantes y UX `/services` | T-12D ux | t-12d-parallax-nav-services-ux | — (en serie) | #44 | ✅ Fusionada | 2026-12-07 | 2026-12-07 (`37e60ee`) | 1 | 0 | CI + Vercel verdes al 1.er intento (223 tests); parallax GPU, flotantes, hamburguesa con 17 especialidades y `/services` clínico |
 | T-12E Pulido botones flotantes (`WhatsApp` + `Book`) | T-12E flotantes | t-12e-floating-buttons-polish | — (en serie) | #47 | ✅ Fusionada | 2026-12-07 | 2026-12-07 (`88e9597`) | 1 | 0 | CI + Vercel verdes al 1.er intento (225 tests); icono WhatsApp real, dock compacto, `/book/loading.tsx` y prueba de Augusto `PASÓ` (`R-18`) |
 | T-12F Especialidades detalladas (`Specialized In`) 16 doctores | T-12F doctores | t-12f-doctor-expertise-profiles | — (en serie) | #50 | ✅ Fusionada | 2026-12-08 | 2026-12-08 (`0e6346f`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`251ec49`, 233 tests); 16 doctores sincronizados en Sanity vivo y prueba de Augusto `PASÓ` (`R-18`) |
-| T-12G Ofertas de alto impacto + cuenta regresiva `endsAt` | T-12G ofertas | t-12g-offers-impact-countdown | — (en serie) | #53 | ✅ Fusionada | 2026-12-08 | 2026-12-09 (`e1fd970`) | 1 | 0 | CI + Vercel verdes al 1.er intento (243 tests); tarjeta *spotlight* carbón + cuadrícula + contador vivo `endsAt` |
+| T-12G Ofertas de alto impacto + cuenta regresiva `endsAt` | T-12G ofertas | t-12g-offers-impact-countdown | — (en serie) | #53 | ✅ Fusionada | 2026-12-08 | 2026-12-09 (`e1fd970`) | 1 | 0 | CI + Vercel verdes al 1.er intento (243 tests); tarjeta *spotlight* carbón + cuadrícula + contador vivo `endsAt` (aprobada en pruebas visuales de Augusto) |
+| T-12H Oferta destacada en `/book` + Reseñas reales en Home | T-12H reviews | t-12h-booking-offer-reviews | — (en serie) | — | 🛠️ En curso | 2026-12-09 | — | 0 | 0 | Banner carbón compacto para oferta aplicada en `/book` + sección editorial de reseñas reales de `7dmc.ae` en Home |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
