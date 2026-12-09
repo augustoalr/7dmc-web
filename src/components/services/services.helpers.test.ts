@@ -440,7 +440,7 @@ describe('service navigation, booking intent, and contextual WhatsApp links', ()
 });
 
 describe('sample CMS 17-service catalog integrity', () => {
-  it('exposes exactly 17 ordered services with 3 complete featured specialties, Radiology Department, and coherent doctor links', async () => {
+  it('exposes exactly 17 ordered services with complete official descriptions, treatments, FAQs, 3 featured specialties, Radiology Department, and coherent doctor links', async () => {
     const cms = createCmsFacade({ isConfigured: () => false });
     const [servicesResult, doctorsResult] = await Promise.all([
       cms.getServices(),
@@ -468,9 +468,27 @@ describe('sample CMS 17-service catalog integrity', () => {
 
     for (const service of featured) {
       expect(service.mainImage?.url).toBeTruthy();
-      expect(extractPlainParagraphs(service.description).length).toBeGreaterThanOrEqual(2);
+    }
+
+    const forbiddenSampleWord = /\bsample\b/i;
+    for (const service of servicesResult.data) {
+      const paragraphs = extractPlainParagraphs(service.description);
+      expect(paragraphs.length).toBeGreaterThanOrEqual(10);
       expect(service.treatments.length).toBeGreaterThanOrEqual(5);
-      expect(service.faqs.length).toBeGreaterThanOrEqual(3);
+      expect(service.faqs.length).toBeGreaterThanOrEqual(6);
+
+      for (const paragraph of paragraphs) {
+        expect(forbiddenSampleWord.test(paragraph)).toBe(false);
+      }
+      for (const treatment of service.treatments) {
+        expect(forbiddenSampleWord.test(treatment)).toBe(false);
+      }
+      for (const faq of service.faqs) {
+        expect(faq.question.trim().length).toBeGreaterThanOrEqual(5);
+        expect(faq.answer.trim().length).toBeGreaterThanOrEqual(5);
+        expect(forbiddenSampleWord.test(faq.question)).toBe(false);
+        expect(forbiddenSampleWord.test(faq.answer)).toBe(false);
+      }
     }
 
     const orthopedicDoctors = filterDoctorsByService(

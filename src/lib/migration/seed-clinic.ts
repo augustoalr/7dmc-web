@@ -190,6 +190,7 @@ export interface SeedPortableTextBlock {
   readonly _key: string;
   readonly style: string;
   readonly listItem?: string;
+  readonly level?: number;
   readonly markDefs: readonly Record<string, unknown>[];
   readonly children: readonly SeedPortableTextSpan[];
 }
@@ -390,6 +391,7 @@ export interface ClinicSeedRunnerOptions {
   readonly confirmBackup?: boolean;
   readonly confirmRollback?: boolean;
   readonly onlyDoctors?: boolean;
+  readonly onlyServices?: boolean;
   readonly repoRootDir?: string;
   readonly sanityClient?: SanitySeedClient;
   readonly logger?: {
@@ -403,6 +405,7 @@ export interface ParsedSeedCliArgs {
   readonly confirmBackup: boolean;
   readonly confirmRollback: boolean;
   readonly onlyDoctors: boolean;
+  readonly onlyServices: boolean;
 }
 
 export function parseSeedCliArgs(argv: readonly string[]): ParsedSeedCliArgs {
@@ -411,6 +414,7 @@ export function parseSeedCliArgs(argv: readonly string[]): ParsedSeedCliArgs {
   let confirmBackup = false;
   let confirmRollback = false;
   let onlyDoctors = false;
+  let onlyServices = false;
 
   for (const arg of argv) {
     if (!arg || arg === '--') {
@@ -432,6 +436,8 @@ export function parseSeedCliArgs(argv: readonly string[]): ParsedSeedCliArgs {
       confirmRollback = true;
     } else if (arg === '--only-doctors') {
       onlyDoctors = true;
+    } else if (arg === '--only-services') {
+      onlyServices = true;
     } else {
       throw new Error(`Unknown seed CLI argument: "${arg}".`);
     }
@@ -443,9 +449,21 @@ export function parseSeedCliArgs(argv: readonly string[]): ParsedSeedCliArgs {
     );
   }
 
+  if (onlyDoctors && onlyServices) {
+    throw new Error(
+      'Cannot combine --only-doctors with --only-services. Pass at most one scoped filter flag.',
+    );
+  }
+
   if (mode === 'rollback' && onlyDoctors) {
     throw new Error(
       'Cannot combine --rollback with --only-doctors. Use --rollback --confirm-rollback for full reverse rollback.',
+    );
+  }
+
+  if (mode === 'rollback' && onlyServices) {
+    throw new Error(
+      'Cannot combine --rollback with --only-services. Use --rollback --confirm-rollback for full reverse rollback.',
     );
   }
 
@@ -454,6 +472,7 @@ export function parseSeedCliArgs(argv: readonly string[]): ParsedSeedCliArgs {
     confirmBackup,
     confirmRollback,
     onlyDoctors,
+    onlyServices,
   };
 }
 
@@ -686,13 +705,22 @@ function normalizeServiceDescriptionBlocks(
         )
       : [];
 
+    const listItem =
+      typeof block.listItem === 'string' && block.listItem.trim().length > 0
+        ? block.listItem
+        : undefined;
+    const level =
+      typeof block.level === 'number' &&
+      Number.isInteger(block.level) &&
+      block.level >= 1
+        ? block.level
+        : 1;
+
     return {
       _type: 'block',
       _key: `seed-service-${slugCurrent}-block-${blockIndex + 1}`,
       style: typeof block.style === 'string' ? block.style : 'normal',
-      ...(typeof block.listItem === 'string'
-        ? { listItem: block.listItem }
-        : {}),
+      ...(listItem ? { listItem, level } : {}),
       markDefs,
       children: normalizedChildren,
     };
@@ -1247,28 +1275,60 @@ export function validateSeedDocuments(
     if (summaryLen < 10 || summaryLen > 320) {
       errors.push(`${label}: summary length must be between 10 and 320 chars.`);
     }
-    for (const block of service.description) {
-      if (block._type !== 'block' || !block._key.trim()) {
-        errors.push(`${label}: description block requires _type="block" and _key.`);
-      }
-      for (const span of block.children) {
-        if (span._type !== 'span' || !span._key.trim()) {
-          errors.push(`${label}: description span requires _type="span" and _key.`);
+    if (!Array.isArray(service.description) || service.description.length < 1) {
+      errors.push(`${label}: at least 1 description block is required.`);
+    } else {
+      for (const block of service.description) {
+        if (block._type !== 'block' || !block._key.trim()) {
+          errors.push(`${label}: description block requires _type="block" and _key.`);
+        }
+        if (
+          block.listItem !== undefined &&
+          (typeof block.level !== 'number' ||
+            !Number.isInteger(block.level) ||
+            block.level < 1)
+        ) {
+          errors.push(
+            `${label}: description list block requires integer level >= 1 when listItem is set.`,
+          );
+        }
+        for (const span of block.children) {
+          if (span._type !== 'span' || !span._key.trim()) {
+            errors.push(`${label}: description span requires _type="span" and _key.`);
+          }
         }
       }
     }
-    for (const treatment of service.treatments) {
-      if (treatment.trim().length < 2) {
-        errors.push(`${label}: treatment "${treatment}" must have >= 2 chars.`);
+    if (!Array.isArray(service.treatments) || service.treatments.length < 1) {
+      errors.push(`${label}: at least 1 treatment is required.`);
+    } else {
+      const seenTreatments = new Set<string>();
+      for (const treatment of service.treatments) {
+        const trimmed = treatment.trim();
+        if (trimmed.length < 2) {
+          errors.push(`${label}: treatment "${treatment}" must have >= 2 chars.`);
+        }
+        const dedupeKey = trimmed.toLowerCase();
+        if (dedupeKey && seenTreatments.has(dedupeKey)) {
+          errors.push(
+            `${label}: duplicate treatment "${treatment}" (case-insensitive).`,
+          );
+        } else if (dedupeKey) {
+          seenTreatments.add(dedupeKey);
+        }
       }
     }
-    for (const faq of service.faqs) {
-      if (
-        !faq._key.trim() ||
-        faq.question.trim().length < 5 ||
-        faq.answer.trim().length < 5
-      ) {
-        errors.push(`${label}: faq items require _key, question >= 5, and answer >= 5.`);
+    if (!Array.isArray(service.faqs) || service.faqs.length < 1) {
+      errors.push(`${label}: at least 1 FAQ item is required.`);
+    } else {
+      for (const faq of service.faqs) {
+        if (
+          !faq._key.trim() ||
+          faq.question.trim().length < 5 ||
+          faq.answer.trim().length < 5
+        ) {
+          errors.push(`${label}: faq items require _key, question >= 5, and answer >= 5.`);
+        }
       }
     }
 
@@ -1700,9 +1760,9 @@ function emptyDocumentCounts(): SeedDocumentCounts {
 
 function computePlanCounts(
   plan: ClinicSeedPlan,
-  onlyDoctors = false,
+  scope: { readonly onlyDoctors?: boolean; readonly onlyServices?: boolean } = {},
 ): SeedDocumentCounts {
-  if (onlyDoctors) {
+  if (scope.onlyDoctors) {
     const doctors = plan.doctors.length;
     return {
       siteSettings: 0,
@@ -1712,6 +1772,19 @@ function computePlanCounts(
       offers: 0,
       insurancePartners: 0,
       total: doctors,
+    };
+  }
+
+  if (scope.onlyServices) {
+    const services = plan.services.length;
+    return {
+      siteSettings: 0,
+      branches: 0,
+      services,
+      doctors: 0,
+      offers: 0,
+      insurancePartners: 0,
+      total: services,
     };
   }
 
@@ -1741,9 +1814,9 @@ function computePlanCounts(
 
 /**
  * Executes the idempotent 7DMC clinic seed in one of 3 explicit modes:
- * - `dry-run` (default, zero Sanity writes, works without .env.local)
- * - `apply` (requires `--confirm-backup` + Sanity credentials; strict reference order; supports `--only-doctors`)
- * - `rollback` (requires `--confirm-rollback` + Sanity credentials; strict reverse order, unreferenced only; incompatible with `--only-doctors`)
+ * - `dry-run` (default, zero Sanity writes, works without .env.local; supports `--only-doctors` or `--only-services`)
+ * - `apply` (requires `--confirm-backup` + Sanity credentials; strict reference order; supports `--only-doctors` or `--only-services`)
+ * - `rollback` (requires `--confirm-rollback` + Sanity credentials; strict reverse order, unreferenced only; incompatible with `--only-doctors` and `--only-services`)
  */
 export async function runClinicSeed(
   options: ClinicSeedRunnerOptions,
@@ -1753,11 +1826,24 @@ export async function runClinicSeed(
     options.logger?.info(redactSecret(msg, secretsToRedact));
   };
   const onlyDoctors = options.onlyDoctors === true;
+  const onlyServices = options.onlyServices === true;
 
   try {
+    if (onlyDoctors && onlyServices) {
+      throw new Error(
+        'Cannot combine --only-doctors with --only-services. Pass at most one scoped filter flag.',
+      );
+    }
+
     if (options.mode === 'rollback' && onlyDoctors) {
       throw new Error(
         'Cannot combine --rollback with --only-doctors. Use --rollback --confirm-rollback for full reverse rollback.',
+      );
+    }
+
+    if (options.mode === 'rollback' && onlyServices) {
+      throw new Error(
+        'Cannot combine --rollback with --only-services. Use --rollback --confirm-rollback for full reverse rollback.',
       );
     }
 
@@ -1862,10 +1948,12 @@ export async function runClinicSeed(
     const uniqueImageFiles = new Map<string, ValidatedLocalImageFile>();
     const requiredImagePaths = onlyDoctors
       ? plan.doctors.map((doctor) => doctor.photoPlan.localAssetPath)
-      : [
-          ...plan.services.map((service) => service.mainImagePlan.localAssetPath),
-          ...plan.doctors.map((doctor) => doctor.photoPlan.localAssetPath),
-        ];
+      : onlyServices
+        ? plan.services.map((service) => service.mainImagePlan.localAssetPath)
+        : [
+            ...plan.services.map((service) => service.mainImagePlan.localAssetPath),
+            ...plan.doctors.map((doctor) => doctor.photoPlan.localAssetPath),
+          ];
 
     for (const imagePath of requiredImagePaths) {
       if (!uniqueImageFiles.has(imagePath)) {
@@ -1877,13 +1965,15 @@ export async function runClinicSeed(
       }
     }
 
-    const counts = computePlanCounts(plan, onlyDoctors);
+    const counts = computePlanCounts(plan, { onlyDoctors, onlyServices });
 
     if (options.mode === 'dry-run') {
       logInfo(
         onlyDoctors
           ? `[dry-run --only-doctors] Validated ${counts.doctors} doctor documents and ${uniqueImageFiles.size} unique local doctor portraits. Zero writes performed.`
-          : `[dry-run] Validated ${counts.total} clinic documents (${counts.siteSettings} siteSettings, ${counts.branches} branches, ${counts.services} services, ${counts.doctors} doctors, ${counts.offers} offers, ${counts.insurancePartners} insurancePartners) and ${uniqueImageFiles.size} unique local images. Zero writes performed.`,
+          : onlyServices
+            ? `[dry-run --only-services] Validated ${counts.services} service documents and ${uniqueImageFiles.size} unique local service images. Zero writes performed.`
+            : `[dry-run] Validated ${counts.total} clinic documents (${counts.siteSettings} siteSettings, ${counts.branches} branches, ${counts.services} services, ${counts.doctors} doctors, ${counts.offers} offers, ${counts.insurancePartners} insurancePartners) and ${uniqueImageFiles.size} unique local images. Zero writes performed.`,
       );
 
       return {
@@ -1972,6 +2062,79 @@ export async function runClinicSeed(
 
       logInfo(
         `Applied ${counts.doctors} doctor documents via --only-doctors (assets uploaded: ${assetCounters.uploaded}, reused: ${assetCounters.reused}).`,
+      );
+
+      return {
+        mode: 'apply',
+        counts,
+        uniqueLocalImagesCount: uniqueImageFiles.size,
+        uploadedAssetsCount: assetCounters.uploaded,
+        reusedAssetsCount: assetCounters.reused,
+        deletedCounts: emptyRollbackCounts(),
+        skippedReferencedCounts: emptyRollbackCounts(),
+        warnings: [],
+      };
+    }
+
+    if (onlyServices) {
+      // Anti-orphan check: verify all referenced branch documents already exist
+      // in Sanity BEFORE resolving or uploading any service image.
+      const requiredBranchIds = Array.from(
+        new Set<string>(
+          plan.services.flatMap((service) =>
+            service.branches.map((branchRef) => branchRef._ref),
+          ),
+        ),
+      ).sort();
+
+      const existingBranchIds = await client.fetch<readonly string[]>(
+        '*[_id in $ids && _type == "branch"]._id',
+        { ids: requiredBranchIds },
+      );
+      const existingBranchSet = new Set(
+        Array.isArray(existingBranchIds) ? existingBranchIds : [],
+      );
+      const missingBranchIds = requiredBranchIds.filter(
+        (refId) => !existingBranchSet.has(refId),
+      );
+
+      if (missingBranchIds.length > 0) {
+        throw new Error(
+          `Apply --only-services aborted: missing referenced branch documents in Sanity (${missingBranchIds.join(', ')}). Run full clinic seed first.`,
+        );
+      }
+
+      const finalServices: SeedServiceDocument[] = [];
+      for (const draft of plan.services) {
+        const imageFile = uniqueImageFiles.get(draft.mainImagePlan.localAssetPath);
+        if (!imageFile) {
+          throw new Error(
+            `Missing validated local image file for service "${draft._id}".`,
+          );
+        }
+        const assetRef = await resolveOrUploadLocalImageBySha1(
+          client,
+          imageFile,
+          sha1Cache,
+          assetCounters,
+        );
+        finalServices.push(buildFinalServiceDocument(draft, assetRef));
+      }
+
+      const finalValidation = validateSeedDocuments({
+        ...plan,
+        services: finalServices,
+      });
+      if (!finalValidation.ok) {
+        throw new Error(
+          `Final clinic seed validation failed (${finalValidation.errors.length} issues): ${finalValidation.errors.slice(0, 5).join(' | ')}`,
+        );
+      }
+
+      await commitDocumentsInBatches(client, finalServices);
+
+      logInfo(
+        `Applied ${counts.services} service documents via --only-services (assets uploaded: ${assetCounters.uploaded}, reused: ${assetCounters.reused}).`,
       );
 
       return {
