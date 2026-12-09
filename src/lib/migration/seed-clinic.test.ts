@@ -188,12 +188,14 @@ describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', 
       confirmBackup: false,
       confirmRollback: false,
       onlyDoctors: false,
+      onlyServices: false,
     });
     expect(parseSeedCliArgs(['--apply', '--confirm-backup'])).toEqual({
       mode: 'apply',
       confirmBackup: true,
       confirmRollback: false,
       onlyDoctors: false,
+      onlyServices: false,
     });
     expect(
       parseSeedCliArgs(['--apply', '--confirm-backup', '--only-doctors']),
@@ -202,12 +204,30 @@ describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', 
       confirmBackup: true,
       confirmRollback: false,
       onlyDoctors: true,
+      onlyServices: false,
     });
     expect(parseSeedCliArgs(['--dry-run', '--only-doctors'])).toEqual({
       mode: 'dry-run',
       confirmBackup: false,
       confirmRollback: false,
       onlyDoctors: true,
+      onlyServices: false,
+    });
+    expect(parseSeedCliArgs(['--dry-run', '--only-services'])).toEqual({
+      mode: 'dry-run',
+      confirmBackup: false,
+      confirmRollback: false,
+      onlyDoctors: false,
+      onlyServices: true,
+    });
+    expect(
+      parseSeedCliArgs(['--apply', '--confirm-backup', '--only-services']),
+    ).toEqual({
+      mode: 'apply',
+      confirmBackup: true,
+      confirmRollback: false,
+      onlyDoctors: false,
+      onlyServices: true,
     });
     expect(() => parseSeedCliArgs(['--unknown'])).toThrow(/Unknown seed CLI/);
     expect(() => parseSeedCliArgs(['--apply', '--rollback'])).toThrow(
@@ -216,6 +236,107 @@ describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', 
     expect(() =>
       parseSeedCliArgs(['--rollback', '--confirm-rollback', '--only-doctors']),
     ).toThrow(/Cannot combine --rollback with --only-doctors/);
+    expect(() =>
+      parseSeedCliArgs(['--rollback', '--confirm-rollback', '--only-services']),
+    ).toThrow(/Cannot combine --rollback with --only-services/);
+    expect(() =>
+      parseSeedCliArgs(['--dry-run', '--only-doctors', '--only-services']),
+    ).toThrow(/Cannot combine --only-doctors with --only-services/);
+  });
+
+  it('validates complete service content (description, listItem level, treatments uniqueness, and FAQs)', () => {
+    const plan = buildClinicSeedPlan();
+
+    // Every bullet listItem block across the 17 services must carry level === 1 for Sanity Studio
+    const bulletBlocks = plan.services.flatMap((service) =>
+      service.description.filter((block) => block.listItem === 'bullet'),
+    );
+    expect(bulletBlocks.length).toBeGreaterThan(0);
+    expect(bulletBlocks.every((block) => block.level === 1)).toBe(true);
+
+    const emptyDescription = validateSeedDocuments({
+      ...plan,
+      services: [
+        { ...plan.services[0]!, description: [] },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(emptyDescription.ok).toBe(false);
+    expect(
+      emptyDescription.errors.some((err) => err.includes('description block')),
+    ).toBe(true);
+
+    const missingListLevel = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          description: [
+            {
+              _type: 'block',
+              _key: 'seed-service-dental-care-block-bullet-invalid',
+              style: 'normal',
+              listItem: 'bullet',
+              markDefs: [],
+              children: [
+                {
+                  _type: 'span',
+                  _key: 'seed-service-dental-care-span-invalid',
+                  text: 'Missing level bullet item',
+                  marks: [],
+                },
+              ],
+            },
+          ],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(missingListLevel.ok).toBe(false);
+    expect(
+      missingListLevel.errors.some((err) => err.includes('level >= 1')),
+    ).toBe(true);
+
+    const emptyTreatments = validateSeedDocuments({
+      ...plan,
+      services: [
+        { ...plan.services[0]!, treatments: [] },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(emptyTreatments.ok).toBe(false);
+    expect(
+      emptyTreatments.errors.some((err) => err.includes('at least 1 treatment')),
+    ).toBe(true);
+
+    const duplicateTreatments = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          treatments: ['Dental Implants', '  dental implants  '],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(duplicateTreatments.ok).toBe(false);
+    expect(
+      duplicateTreatments.errors.some((err) =>
+        err.includes('duplicate treatment'),
+      ),
+    ).toBe(true);
+
+    const emptyFaqs = validateSeedDocuments({
+      ...plan,
+      services: [
+        { ...plan.services[0]!, faqs: [] },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(emptyFaqs.ok).toBe(false);
+    expect(
+      emptyFaqs.errors.some((err) => err.includes('at least 1 FAQ')),
+    ).toBe(true);
   });
 
   it('deduplicates areasOfExpertise case-insensitively while preserving order and validates constraints', () => {
@@ -750,6 +871,24 @@ describe('Clinic seed security guards (R-11, R-16)', () => {
       }),
     ).rejects.toThrow(/Cannot combine --rollback with --only-doctors/);
 
+    await expect(
+      runClinicSeed({
+        mode: 'rollback',
+        confirmRollback: true,
+        onlyServices: true,
+        sanityClient: guardClient,
+      }),
+    ).rejects.toThrow(/Cannot combine --rollback with --only-services/);
+
+    await expect(
+      runClinicSeed({
+        mode: 'dry-run',
+        onlyDoctors: true,
+        onlyServices: true,
+        sanityClient: guardClient,
+      }),
+    ).rejects.toThrow(/Cannot combine --only-doctors with --only-services/);
+
     expect(touchedSanity).toBe(false);
   });
 
@@ -919,6 +1058,238 @@ describe('Clinic seed security guards (R-11, R-16)', () => {
     }
 
     const combinedOutput = `${logs.join('\n')}\n${JSON.stringify(summary)}`;
+    expect(combinedOutput).not.toContain(testSecret);
+  });
+
+  it('supports --dry-run --only-services with 3 unique local service images, counts.services=17, counts.total=17, and zero writes', async () => {
+    const logs: string[] = [];
+    const summary = await runClinicSeed({
+      mode: 'dry-run',
+      onlyServices: true,
+      logger: {
+        info: (msg) => logs.push(msg),
+        warn: (msg) => logs.push(msg),
+      },
+    });
+
+    expect(summary.mode).toBe('dry-run');
+    expect(summary.counts).toEqual({
+      siteSettings: 0,
+      branches: 0,
+      services: 17,
+      doctors: 0,
+      offers: 0,
+      insurancePartners: 0,
+      total: 17,
+    });
+    expect(summary.uniqueLocalImagesCount).toBe(3);
+    expect(summary.uploadedAssetsCount).toBe(0);
+    expect(summary.reusedAssetsCount).toBe(0);
+    expect(logs).toContain(
+      '[dry-run --only-services] Validated 17 service documents and 3 unique local service images. Zero writes performed.',
+    );
+  });
+
+  it('aborts --apply --only-services BEFORE uploading any assets if branch references are missing in Sanity', async () => {
+    const testSecret = 'sk-only-services-secret-789';
+    process.env.SANITY_API_WRITE_TOKEN = testSecret;
+
+    let uploadCalls = 0;
+    let transactionCalls = 0;
+    const queriesRun: string[] = [];
+
+    const missingBranchClient: SanitySeedClient = {
+      async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        queriesRun.push(query);
+        if (query === '*[_id in $ids && _type == "branch"]._id') {
+          const requestedIds = Array.isArray(params?.ids)
+            ? (params.ids as string[])
+            : [];
+          return requestedIds.filter(
+            (id) => id !== 'seed-branch-jumeirah',
+          ) as unknown as T;
+        }
+        return [] as unknown as T;
+      },
+      transaction() {
+        transactionCalls += 1;
+        throw new Error('must not open transaction when branch references are missing');
+      },
+      assets: {
+        async upload() {
+          uploadCalls += 1;
+          throw new Error('must not upload assets when branch references are missing');
+        },
+      },
+    };
+
+    try {
+      await runClinicSeed({
+        mode: 'apply',
+        confirmBackup: true,
+        onlyServices: true,
+        sanityClient: missingBranchClient,
+      });
+      expect.fail('Expected --apply --only-services to abort on missing branch refs');
+    } catch (thrown) {
+      const errorText = String(thrown);
+      expect(errorText).toContain('seed-branch-jumeirah');
+      expect(errorText).not.toContain(testSecret);
+    }
+
+    expect(queriesRun).toEqual(['*[_id in $ids && _type == "branch"]._id']);
+    expect(uploadCalls).toBe(0);
+    expect(transactionCalls).toBe(0);
+  });
+
+  it('applies ONLY the 17 seed-service-* documents in --apply --only-services with SHA-1 deduplication and idempotent re-runs without leaking secrets', async () => {
+    const testSecret = 'sk-only-services-apply-secret-321';
+    process.env.SANITY_API_WRITE_TOKEN = testSecret;
+
+    const upsertedDocs: SeedFinalDocument[] = [];
+    const assetSha1ToId = new Map<string, string>();
+    const logs: string[] = [];
+    let uploadCounter = 0;
+
+    const validBranchClient: SanitySeedClient = {
+      async fetch<T>(query: string, params?: Record<string, unknown>): Promise<T> {
+        if (query === '*[_id in $ids && _type == "branch"]._id') {
+          const requestedIds = Array.isArray(params?.ids)
+            ? (params.ids as string[])
+            : [];
+          return requestedIds as unknown as T;
+        }
+        if (
+          query.includes('_type == "sanity.imageAsset"') &&
+          query.includes('sha1hash == $sha1')
+        ) {
+          const sha1 = typeof params?.sha1 === 'string' ? params.sha1 : '';
+          return (assetSha1ToId.get(sha1) ?? null) as unknown as T;
+        }
+        return [] as unknown as T;
+      },
+      transaction(): SanitySeedTransaction {
+        const queued: SeedFinalDocument[] = [];
+        const tx: SanitySeedTransaction = {
+          createOrReplace(doc) {
+            queued.push(doc);
+            return tx;
+          },
+          delete() {
+            throw new Error('must not delete during --apply --only-services');
+          },
+          async commit() {
+            upsertedDocs.push(...queued);
+          },
+        };
+        return tx;
+      },
+      assets: {
+        async upload(_assetType, body) {
+          uploadCounter += 1;
+          const sha1 = createHash('sha1').update(body).digest('hex');
+          const id = `image-service-only-${uploadCounter}`;
+          assetSha1ToId.set(sha1, id);
+          return { _id: id };
+        },
+      },
+    };
+
+    // First run: 3 unique editorial images uploaded, 14 reused across 17 services
+    const firstSummary = await runClinicSeed({
+      mode: 'apply',
+      confirmBackup: true,
+      onlyServices: true,
+      sanityClient: validBranchClient,
+      logger: {
+        info: (msg) => logs.push(msg),
+        warn: (msg) => logs.push(msg),
+      },
+    });
+
+    expect(firstSummary.mode).toBe('apply');
+    expect(firstSummary.counts).toEqual({
+      siteSettings: 0,
+      branches: 0,
+      services: 17,
+      doctors: 0,
+      offers: 0,
+      insurancePartners: 0,
+      total: 17,
+    });
+    expect(firstSummary.uniqueLocalImagesCount).toBe(3);
+    expect(firstSummary.uploadedAssetsCount).toBe(3);
+    expect(firstSummary.reusedAssetsCount).toBe(14);
+
+    expect(upsertedDocs).toHaveLength(17);
+    expect(upsertedDocs.every((doc) => doc._type === 'service')).toBe(true);
+    expect(
+      upsertedDocs.every((doc) => doc._id.startsWith('seed-service-')),
+    ).toBe(true);
+
+    let bulletBlockCount = 0;
+    for (const doc of upsertedDocs) {
+      if (doc._type === 'service') {
+        expect(doc.description.length).toBeGreaterThanOrEqual(10);
+        expect(doc.treatments.length).toBeGreaterThanOrEqual(5);
+        expect(doc.faqs.length).toBeGreaterThanOrEqual(6);
+        for (const block of doc.description) {
+          if (block.listItem) {
+            bulletBlockCount += 1;
+            expect(block.level).toBe(1);
+          }
+        }
+      }
+    }
+    expect(bulletBlockCount).toBeGreaterThan(0);
+
+    // Second run (idempotency): 0 uploads, all 17 image refs reused via sha1hash
+    upsertedDocs.length = 0;
+    const secondSummary = await runClinicSeed({
+      mode: 'apply',
+      confirmBackup: true,
+      onlyServices: true,
+      sanityClient: validBranchClient,
+      logger: {
+        info: (msg) => logs.push(msg),
+        warn: (msg) => logs.push(msg),
+      },
+    });
+
+    expect(secondSummary.uploadedAssetsCount).toBe(0);
+    expect(secondSummary.reusedAssetsCount).toBe(17);
+    expect(upsertedDocs).toHaveLength(17);
+
+    // Secret redaction check on error path for --only-services as well
+    const failingOnlyServicesClient: SanitySeedClient = {
+      async fetch() {
+        throw new Error(`401 Unauthorized — Authorization: Bearer ${testSecret}`);
+      },
+      transaction() {
+        throw new Error(`Transaction failed with Bearer ${testSecret}`);
+      },
+      assets: {
+        async upload() {
+          throw new Error(`Upload failed with Bearer ${testSecret}`);
+        },
+      },
+    };
+
+    try {
+      await runClinicSeed({
+        mode: 'apply',
+        confirmBackup: true,
+        onlyServices: true,
+        sanityClient: failingOnlyServicesClient,
+      });
+      expect.fail('Expected --apply --only-services to throw on failing client');
+    } catch (thrown) {
+      const errorText = String(thrown);
+      expect(errorText).not.toContain(testSecret);
+      expect(errorText).toContain('[REDACTED]');
+    }
+
+    const combinedOutput = `${logs.join('\n')}\n${JSON.stringify(firstSummary)}\n${JSON.stringify(secondSummary)}`;
     expect(combinedOutput).not.toContain(testSecret);
   });
 });

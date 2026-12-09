@@ -165,6 +165,28 @@ node --env-file-if-exists=.env.local --experimental-strip-types scripts/seed-cli
 - **Alcance de sobrescritura:** `--apply --only-doctors` refresca intencionalmente los 16 documentos `seed-doctor-*` mediante `createOrReplace` (reutilizando sus retratos por `sha1hash`), **sin tocar** `siteSettings`, `branch`, `service`, `offer`, `insurancePartner` ni ningún doctor creado manualmente en `/studio`.
 - **Combinación prohibida:** **nunca** combines `--rollback` con `--only-doctors` (`--rollback --only-doctors` es rechazado explícitamente por el CLI y por `runClinicSeed`); para revertir el catálogo completo usa siempre el rollback en orden inverso del Paso 4.
 
+### Paso 3C — Actualización segura solo de servicios (`--only-services`, `T-12I`)
+
+Cuando ya existan en Sanity las sedes (`seed-branch-*`) y necesites refrescar únicamente las 17 especialidades oficiales (con descripción estructurada en Portable Text, tratamientos y FAQs reales de `7dmc.ae`):
+
+1. **Simulación sin escritura (sin `.env.local`):**
+
+```bash
+node --experimental-strip-types scripts/seed-clinic-to-sanity.ts --dry-run --only-services
+```
+
+Verifica que valida los `17` servicios (`counts.services: 17`, `counts.total: 17`) y sus `3` imágenes locales editoriales (`uniqueLocalImagesCount: 3`) sin escribir en Sanity.
+
+2. **Aplicación segura con backup previo (`--confirm-backup` obligatorio):**
+
+```bash
+node --env-file-if-exists=.env.local --experimental-strip-types scripts/seed-clinic-to-sanity.ts --apply --only-services --confirm-backup
+```
+
+- **Prerrequisito verificado automáticamente antes de subir imágenes:** el script consulta `*[_id in $ids && _type == "branch"]._id` en Sanity antes de tocar ningún *asset*; si falta alguna sede `seed-branch-*` referenciada, aborta inmediatamente listando los `_id` faltantes (cero *assets* huérfanos y cero escrituras parciales).
+- **Alcance de sobrescritura:** `--apply --only-services` refresca intencionalmente los 17 documentos `seed-service-*` mediante `createOrReplace` (reutilizando sus 3 imágenes editoriales por `sha1hash`), **sin tocar** `siteSettings`, `branch`, `doctor`, `offer`, `insurancePartner` ni ningún servicio creado manualmente en `/studio`.
+- **Combinaciones prohibidas:** **nunca** combines `--only-services` con `--rollback` ni con `--only-doctors` (ambas combinaciones son rechazadas explícitamente por el CLI y por `runClinicSeed`); para revertir el catálogo completo usa siempre el rollback en orden inverso del Paso 4.
+
 ### Paso 4 — Rollback completo en orden inverso
 
 Si necesitas deshacer tanto el blog como la carga inicial, ejecuta siempre los borrados en orden inverso y restaura el backup al final:

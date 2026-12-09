@@ -1,4 +1,8 @@
 import { DOCTOR_PORTRAIT_ASSETS, EDITORIAL_ASSETS } from '../media/assets.ts';
+import {
+  CLINIC_SERVICES_CONTENT,
+  type ServiceRichContentEntry,
+} from './services-content.data.ts';
 import type {
   Branch,
   BranchRef,
@@ -92,6 +96,14 @@ export const ARJAN_BRANCH_REFS: readonly BranchRef[] = CLINIC_BRANCH_REFS.filter
 export const JUMEIRAH_BRANCH_REFS: readonly BranchRef[] =
   CLINIC_BRANCH_REFS.filter((branch) => branch.slug === 'jumeirah');
 
+function getServiceRichContent(slug: string): ServiceRichContentEntry {
+  const entry = CLINIC_SERVICES_CONTENT[slug];
+  if (!entry) {
+    throw new Error(`Missing official service content for slug "${slug}".`);
+  }
+  return entry;
+}
+
 export const CLINIC_SERVICES: readonly Service[] = [
   {
     id: 'sample-service-dental',
@@ -100,53 +112,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'dental',
     summary:
       'Preventive, restorative, and aesthetic dentistry delivered with gentle modern technology across Arjan and Jumeirah.',
-    description: [
-      createCatalogParagraph(
-        'sample-dental-block-1',
-        'Our Dental Care department combines evidence-based preventive dentistry with conservative aesthetic restoration in calm, unhurried suites designed for both adults and families.',
-      ),
-      createCatalogParagraph(
-        'sample-dental-block-2',
-        'Every appointment begins with a clear digital examination and a transparent treatment plan — whether you are visiting for routine hygiene, Invisalign alignment, or natural porcelain restorations.',
-      ),
-      createCatalogParagraph(
-        'sample-dental-block-3',
-        'Available at both our Arjan and Jumeirah clinics, with direct billing across major UAE insurance networks and 4 interest-free installments through Tabby for eligible cosmetic care.',
-      ),
-    ],
-    treatments: [
-      'Comprehensive Dental Check-Up & Digital Diagnostics',
-      'Preventive Scaling & Guided Biofilm Polishing',
-      'Invisalign Clear Aligner Therapy',
-      'Conservative Porcelain Veneers & Smile Design',
-      'In-Clinic & Take-Home Teeth Whitening',
-      'Restorative Fillings, Crowns & Root Canal Care',
-    ],
-    faqs: [
-      {
-        question:
-          'Do you offer dental consultations at both Arjan and Jumeirah?',
-        answer:
-          'Yes. Our DHA-licensed general, restorative, and aesthetic dentists consult daily at both our Arjan and Jumeirah clinics.',
-      },
-      {
-        question: 'Is routine dental care covered by my UAE medical insurance?',
-        answer:
-          'We support direct billing across 15+ major UAE insurance networks depending on your policy tier. Share your Emirates ID with reception via WhatsApp for quick pre-visit verification.',
-      },
-      {
-        question:
-          'Can I split Invisalign or cosmetic dental treatments with Tabby?',
-        answer:
-          'Yes. Eligible aesthetic and orthodontic dental plans can be divided into 4 interest-free monthly installments with Tabby.',
-      },
-      {
-        question:
-          'How often should I schedule a dental check-up and cleaning?',
-        answer:
-          'For most adults and children, a comprehensive examination and professional cleaning every six months keeps enamel and gum health stable.',
-      },
-    ],
+    ...getServiceRichContent('dental-care'),
     mainImage: {
       url: EDITORIAL_ASSETS.specialtyDental,
       alt: 'Sunlit minimalist dental suite at 7 Dimensions Medical Centre in Dubai',
@@ -167,54 +133,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'aesthetics',
     summary:
       'Evidence-based clinical dermatology and personalised non-surgical skin rejuvenation for lasting skin health.',
-    description: [
-      createCatalogParagraph(
-        'sample-dermatology-block-1',
-        'Led by specialist dermatologists, our Dermatology & Aesthetics department bridges medical skin diagnosis with refined, understated facial rejuvenation.',
-      ),
-      createCatalogParagraph(
-        'sample-dermatology-block-2',
-        'We treat acne, rosacea, pigmentation, eczema, and hair thinning using clinically validated protocols tailored specifically to the UAE climate and diverse skin phototypes.',
-      ),
-      createCatalogParagraph(
-        'sample-dermatology-block-3',
-        'Every aesthetic plan prioritizes skin barrier integrity and natural proportion — explained step by step before any procedure begins.',
-      ),
-    ],
-    treatments: [
-      'Clinical Dermatology Consultation & Mole Assessment',
-      'Medical Acne, Pigmentation & Melasma Protocols',
-      'HydraFacial & Medical-Grade Skin Renewal',
-      'Skin Boosters & Biorevitalization',
-      'PRP & Hair Restoration Therapy',
-      'Targeted Chemical Peels & Microneedling',
-    ],
-    faqs: [
-      {
-        question:
-          'Is a specialist consultation included before aesthetic treatments?',
-        answer:
-          'Every treatment begins with a tailored clinical skin assessment so your dermatologist can recommend safe, appropriate protocols for your skin type.',
-      },
-      {
-        question:
-          'Are your dermatology treatments suitable for all skin tones?',
-        answer:
-          'Yes. Our dermatologists select laser wavelengths, peel strengths, and topical regimens specifically calibrated for Fitzpatrick skin types I through VI.',
-      },
-      {
-        question:
-          'How much downtime should I expect after non-surgical skin treatments?',
-        answer:
-          'Most medical facials and biorevitalization protocols involve minimal to zero downtime, allowing you to return to daily activities the same day.',
-      },
-      {
-        question:
-          'Can medical dermatology consultations be billed through insurance?',
-        answer:
-          'Medical skin conditions such as eczema, allergies, infections, and clinical acne are typically eligible under qualifying UAE insurance plans, subject to policy coverage.',
-      },
-    ],
+    ...getServiceRichContent('dermatology-aesthetics'),
     mainImage: {
       url: EDITORIAL_ASSETS.specialtyDermatology,
       alt: 'Quiet luxury dermatology and aesthetics treatment room with travertine stone surfaces',
@@ -235,46 +154,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Continuity of primary medical care, preventive screenings, and chronic condition management for every generation.',
-    description: [
-      createCatalogParagraph(
-        'sample-family-block-1',
-        'Family Medicine is the cornerstone of coordinated healthcare at 7 Dimensions Medical Centre, offering unhurried consultations for children, adults, and seniors.',
-      ),
-      createCatalogParagraph(
-        'sample-family-block-2',
-        'From same-day acute illness evaluation to structured annual health screenings, our physicians take time to review laboratory biomarkers, lifestyle factors, and long-term preventive goals.',
-      ),
-      createCatalogParagraph(
-        'sample-family-block-3',
-        'When specialist input is needed, your family physician coordinates seamlessly with our internal orthopedic, dermatology, diagnostics, and rehabilitation departments.',
-      ),
-    ],
-    treatments: [
-      'Comprehensive Annual Health & Executive Check-Ups',
-      'Acute Illness & Same-Day Primary Consultations',
-      'Chronic Care Management (Hypertension, Diabetes, Thyroid)',
-      'Preventive Laboratory Panels & Vitamin Assessments',
-      'Vaccinations & Travel Medicine Guidance',
-      'Paediatric & Adolescent Wellness Follow-Ups',
-    ],
-    faqs: [
-      {
-        question: 'Can I book a same-day Family Medicine appointment?',
-        answer:
-          'Yes. We reserve daily slots at both Arjan and Jumeirah for urgent primary care consultations — message our branch WhatsApp reception for the earliest opening.',
-      },
-      {
-        question:
-          'Do you provide comprehensive blood tests and preventive panels?',
-        answer:
-          'Yes. Your physician can order complete metabolic, hormonal, vitamin, and cardiac risk profiles with thorough post-result follow-up.',
-      },
-      {
-        question: 'Can one physician coordinate care for my whole family?',
-        answer:
-          'Yes. Continuity of care allows your family doctor to maintain complete context across preventive check-ups, chronic monitoring, and specialist referrals.',
-      },
-    ],
+    ...getServiceRichContent('family-medicine'),
     mainImage: {
       url: EDITORIAL_ASSETS.specialtyFamily,
       alt: 'Private sunlit family medicine consultation room at 7 Dimensions Medical Centre',
@@ -295,14 +175,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Specialist diagnosis and non-surgical or surgical pathways for joint pain, sports injuries, and spine health.',
-    description: [],
-    treatments: [
-      'Joint Pain & Arthritis Evaluation',
-      'Sports Injury Assessment & Recovery Planning',
-      'Spine, Shoulder & Knee Consultations',
-      'Orthobiologic & Targeted Joint Injections',
-    ],
-    faqs: [],
+    ...getServiceRichContent('orthopedic-clinic'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -315,14 +188,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Discreet, compassionate women’s healthcare spanning routine screenings, prenatal follow-up, and hormonal wellness.',
-    description: [],
-    treatments: [
-      'Well-Woman Preventive Screenings',
-      'Antenatal & Postnatal Consultations',
-      'Hormonal & Menopause Management',
-      'Gynecological Ultrasound & Diagnostics',
-    ],
-    faqs: [],
+    ...getServiceRichContent('obstetrics-gynecology'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -335,14 +201,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'One-to-one manual therapy and structured movement rehabilitation to restore mobility, posture, and strength.',
-    description: [],
-    treatments: [
-      'Post-Operative & Sports Injury Rehabilitation',
-      'Manual Therapy & Joint Mobilization',
-      'Postural Correction & Ergonomic Recovery',
-      'Chronic Back & Neck Pain Programmes',
-    ],
-    faqs: [],
+    ...getServiceRichContent('physiotherapy-rehabilitation'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -355,14 +214,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Precision diagnostic imaging with low-dose digital protocols and swift specialist reporting for confident clinical decisions.',
-    description: [],
-    treatments: [
-      'Digital X-Ray & Musculoskeletal Imaging',
-      'Diagnostic Ultrasound Studies',
-      'Dental OPG & CBCT Imaging',
-      'Coordinated Same-Day Physician Reporting',
-    ],
-    faqs: [],
+    ...getServiceRichContent('radiology-department'),
     mainImage: null,
     branches: ARJAN_BRANCH_REFS,
     featured: false,
@@ -375,13 +227,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Evidence-informed spinal adjustments and neuromuscular care to relieve tension, sciatica, and mechanical stiffness.',
-    description: [],
-    treatments: [
-      'Spinal Alignment & Mobility Assessment',
-      'Gentle Chiropractic Adjustments',
-      'Sciatica & Cervical Tension Care',
-    ],
-    faqs: [],
+    ...getServiceRichContent('chiropractic-treatment'),
     mainImage: null,
     branches: ARJAN_BRANCH_REFS,
     featured: false,
@@ -394,13 +240,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Supportive paediatric and adult speech, articulation, and communication programmes tailored to individual milestones.',
-    description: [],
-    treatments: [
-      'Early Childhood Speech & Language Assessments',
-      'Articulation & Fluency Therapy',
-      'Bilingual Communication Development Support',
-    ],
-    faqs: [],
+    ...getServiceRichContent('speech-language-therapy'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -413,13 +253,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Clinical nutrition counselling grounded in metabolic biomarkers for sustainable weight, digestive, and hormonal balance.',
-    description: [],
-    treatments: [
-      'Personalised Clinical Meal Planning',
-      'Metabolic & Body Composition Assessments',
-      'Medical Nutrition for Diabetes, PCOS & Gut Health',
-    ],
-    faqs: [],
+    ...getServiceRichContent('diet-nutrition'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -432,13 +266,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Licensed traditional Chinese medicine and medical acupuncture supporting pain relief, stress recovery, and sleep quality.',
-    description: [],
-    treatments: [
-      'Musculoskeletal & Migraine Relief Acupuncture',
-      'Stress, Sleep & Nervous System Balance',
-      'Integrative Chinese Medicine Consultation',
-    ],
-    faqs: [],
+    ...getServiceRichContent('acupuncture-clinic'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -451,13 +279,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Sterile, DHA-compliant therapeutic wet and dry cupping performed in private clinical suites by qualified practitioners.',
-    description: [],
-    treatments: [
-      'Clinical Wet Cupping (Hijama) Therapy',
-      'Dry & Myofascial Decompression Cupping',
-      'Pre-Session Medical Screening & Aftercare',
-    ],
-    faqs: [],
+    ...getServiceRichContent('hijama-therapy'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -470,13 +292,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'medical',
     summary:
       'Physician-supervised intravenous hydration, vitamin, and micronutrient infusions formulated after clinical review.',
-    description: [],
-    treatments: [
-      'Immunity & Antioxidant IV Drips',
-      'Hydration, Energy & Recovery Infusions',
-      'Skin Glow & Glutathione Protocols',
-    ],
-    faqs: [],
+    ...getServiceRichContent('iv-therapy'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -489,14 +305,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'aesthetics',
     summary:
       'Subtle, proportion-led non-surgical facial harmonisation and regenerative aesthetic protocols.',
-    description: [],
-    treatments: [
-      'Facial Harmonisation & Consultation',
-      'Collagen-Stimulating Bioremodelling',
-      'Non-Surgical Skin Tightening',
-      'Under-Eye & Neck Rejuvenation',
-    ],
-    faqs: [],
+    ...getServiceRichContent('aesthetic-clinic'),
     mainImage: null,
     branches: JUMEIRAH_BRANCH_REFS,
     featured: false,
@@ -509,13 +318,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'aesthetics',
     summary:
       'Medical-grade dual-wavelength laser hair reduction designed for comfort and safety across all skin tones.',
-    description: [],
-    treatments: [
-      'Full-Body & Targeted Area Laser Sessions',
-      'Cooling Comfort Protocols for Sensitive Skin',
-      'Pre-Treatment Patch Test & Skin Typing',
-    ],
-    faqs: [],
+    ...getServiceRichContent('laser-hair-removal'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -528,14 +331,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'aesthetics',
     summary:
       'Customised clinical facials, barrier repair therapies, and gentle resurfacing for clear, luminous skin.',
-    description: [],
-    treatments: [
-      'Clinical Deep Cleansing & Barrier Facials',
-      'HydraFacial & Lymphatic Drainage',
-      'LED Phototherapy & Calming Protocols',
-      'Personalised Home Skincare Regimens',
-    ],
-    faqs: [],
+    ...getServiceRichContent('skin-care-treatments'),
     mainImage: null,
     branches: CLINIC_BRANCH_REFS,
     featured: false,
@@ -548,13 +344,7 @@ export const CLINIC_SERVICES: readonly Service[] = [
     category: 'aesthetics',
     summary:
       'Private specialist consultations for reconstructive and refined facial or body surgical procedures with accredited care.',
-    description: [],
-    treatments: [
-      'Private Specialist Surgical Consultation',
-      'Facial Contour & Eyelid Rejuvenation Planning',
-      'Post-Procedure Clinical Follow-Up Care',
-    ],
-    faqs: [],
+    ...getServiceRichContent('plastic-facial-surgery'),
     mainImage: null,
     branches: JUMEIRAH_BRANCH_REFS,
     featured: false,
