@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-09 14:48 GST por Manager
+Última actualización: 2026-12-09 15:48 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna tarea abierta (`T-01` a `T-12I` 100 % fusionadas en `main`, 30 suites / 253 tests en verde; las 17 especialidades ya cuentan con su contenido clínico oficial completo en código y modo seguro `--only-services` listo para sincronizar en Sanity vivo).
-- Bloqueado por el humano: Sincronizar las 17 especialidades en Sanity vivo (`--apply --only-services --confirm-backup` con token temporal `Editor` solo en `.env.local`) y prueba funcional de Augusto en Vercel (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`); luego aprobación comercial del cliente antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales, +40 páginas SEO individuales y rotación obligatoria de `RESEND_API_KEY`).
-- Próxima tarea propuesta: Tras sincronizar las 17 especialidades en Sanity vivo, confirmar `PASÓ` de Augusto (`R-18`) y recibir el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
+- En curso: `T-12J [DELICADA]` (tratamientos desplegables con título y explicación clínica en las 17 especialidades — 207 tratamientos editables desde `/studio` vía `treatmentDetails`, Overview limpio sin duplicación y acordeón UI *Quiet Luxury*; prompt y snapshot validados `APTO` por Revisor independiente tras corregir 3 hallazgos bloqueantes, `R-02`).
+- Bloqueado por el humano: Pegar el prompt de `T-12J [DELICADA]` en nueva conversación `"T-12J tratamientos"` (y revocar el token temporal de `T-12I` en Sanity Manage si aún no lo borró); luego aprobación comercial del cliente antes de abrir `T-13 [DELICADA]`.
+- Próxima tarea propuesta: Ejecutar y auditar el PR de `T-12J [DELICADA]` con Revisor independiente (`R-02`), fusionar, sincronizar `--only-services` en Sanity vivo y validar en móvil (`R-18`).
 
 ## Tabla de tareas
 
@@ -32,7 +32,8 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12F Especialidades detalladas (`Specialized In`) 16 doctores | T-12F doctores | t-12f-doctor-expertise-profiles | — (en serie) | #50 | ✅ Fusionada | 2026-12-08 | 2026-12-08 (`0e6346f`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`251ec49`, 233 tests); 16 doctores sincronizados en Sanity vivo y prueba de Augusto `PASÓ` (`R-18`) |
 | T-12G Ofertas de alto impacto + cuenta regresiva `endsAt` | T-12G ofertas | t-12g-offers-impact-countdown | — (en serie) | #53 | ✅ Fusionada | 2026-12-08 | 2026-12-09 (`e1fd970`) | 1 | 0 | CI + Vercel verdes al 1.er intento (243 tests); tarjeta *spotlight* carbón + cuadrícula + contador vivo `endsAt` (aprobada en pruebas visuales de Augusto) |
 | T-12H Oferta destacada en `/book` + Reseñas reales en Home | T-12H reviews | t-12h-booking-offer-reviews | — (en serie) | #56 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`2a50927`) | 1 | 0 | CI + Vercel verdes al 1.er intento (249 tests); banner carbón *Spotlight* en `/book` + 4 reseñas reales de `7dmc.ae` en Home |
-| T-12I Contenido oficial 17 especialidades + `--only-services` | T-12I servicios | t-12i-complete-17-services | — (en serie) | #59 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`08e8e38`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`b952052`, 253 tests); 17 servicios (660 bloques, 207 tratamientos, 178 FAQs) listos para sync `--only-services` en Sanity vivo |
+| T-12I Contenido oficial 17 especialidades + `--only-services` | T-12I servicios | t-12i-complete-17-services | — (en serie) | #59 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`08e8e38`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`b952052`, 253 tests); 17 servicios sincronizados en Sanity vivo (`0` duplicados); prueba visual de Augusto detectó tratamientos desplegables → `T-12J` |
+| T-12J Tratamientos desplegables 17 especialidades (`/studio` + UI) | T-12J tratamientos | t-12j-expandable-service-treatments | — (en serie) | — | 🛠️ En curso | 2026-12-09 | — | 0 | 3 | `[DELICADA]` Prompt `APTO` tras 3 hallazgos bloqueantes atrapados por Revisor (`R-02`); 207 tratamientos desplegables + 203 bloques Overview limpios |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
