@@ -27,6 +27,7 @@ import {
 import { BookingStepIndicator } from './BookingStepIndicator';
 import { BookingSuccessPanel } from './BookingSuccessPanel';
 import { BookingSummaryAside } from './BookingSummaryAside';
+import { SelectedOfferBanner } from './SelectedOfferBanner';
 
 export interface BookingWizardClientProps {
   readonly branches: readonly Branch[];
@@ -474,29 +475,12 @@ export function BookingWizardClient({
               </div>
 
               {selectedOffer ? (
-                <div className="flex flex-wrap items-center justify-between gap-4 border border-border-strong bg-surface-warm p-5">
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <span className="text-xs font-medium tracking-[0.18em] text-brand-accent uppercase">
-                      {copy.step2.offerBannerLabel}
-                    </span>
-                    <span className="text-overflow-safe font-serif text-xl font-normal text-ink-primary">
-                      {selectedOffer.title}
-                    </span>
-                    {selectedOffer.priceBadge ? (
-                      <span className="text-xs font-medium text-ink-secondary">
-                        {selectedOffer.priceBadge}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setOfferSlug('')}
-                    className="inline-flex min-h-10 items-center justify-center rounded-pill border border-border-strong px-4 py-1.5 text-xs font-medium tracking-[0.14em] text-ink-secondary uppercase transition-colors hover:border-brand-primary hover:text-ink-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent"
-                  >
-                    {copy.step2.clearOfferCta}
-                  </button>
-                </div>
+                <SelectedOfferBanner
+                  offer={selectedOffer}
+                  eyebrowLabel={copy.step2.offerBannerLabel}
+                  clearCta={copy.step2.clearOfferCta}
+                  onClear={() => setOfferSlug('')}
+                />
               ) : null}
 
               <div className="flex flex-col gap-6">

@@ -276,35 +276,47 @@ export const enDictionary: Dictionary = {
         'Accepted UAE insurance networks will appear here once published.',
     },
     testimonials: {
-      eyebrow: 'Patient Experience',
-      heading: 'Trusted by families across Dubai',
+      eyebrow: '05 — Patient Reviews',
+      heading: 'What Our Patients Say',
       intro:
-        'Patients choose 7DMC for punctual appointments, clear clinical explanations, and a spotless, reassuring environment.',
-      illustrativeBadge: 'Illustrative feedback (sample mode)',
+        'Verified patient experiences across our medical, dental, and aesthetic departments in Dubai.',
+      verifiedSourceLabel: 'Verified Google Reviews · Dubai',
+      fiveStarsAriaLabel: 'Rated 5 out of 5 stars',
+      readMoreGoogleCta: 'Read more reviews on Google',
+      googleReviewsUrl:
+        'https://www.google.com/search?q=7+Dimensions+Medical+Centre+Dubai+Reviews',
       items: [
         {
-          id: 'punctuality',
+          id: 'francisco-lin',
           quote:
-            'Booking via WhatsApp took less than two minutes and I was seen right on time. The doctor explained every step clearly without rushing.',
-          patientName: 'Nadia K.',
-          visitContext: 'Family Medicine Consultation',
-          branchLabel: 'Arjan Branch',
+            'The medical centre is very clean, tidy, and modern. I came in for a dental cleaning, and Dr. Roaa was on another level — kind, professional, and charming. She explained everything clearly, including how to care for my teeth properly. Truly unique experience.',
+          patientName: 'Francisco Lin',
+          visitContext: 'Dental Care',
+          branchLabel: 'Dr. Roaa Talal',
         },
         {
-          id: 'dental-care',
+          id: 'rachel-braidy',
           quote:
-            'Spotless clinic and genuinely gentle dental care. Insurance approval was handled smoothly at reception before my appointment.',
-          patientName: 'Tariq M.',
-          visitContext: 'Preventive Dental Care',
-          branchLabel: 'Jumeirah Branch',
+            'From the moment you walk in, the entire team makes you feel comfortable, welcomed, and at home. Dr. Angel is such a gentle, caring, and highly professional dentist — she pays attention to every detail and makes every appointment feel calm and stress-free.',
+          patientName: 'Rachel Braidy',
+          visitContext: 'Dental Care',
+          branchLabel: 'Dr. Angel Mansoor',
         },
         {
-          id: 'dermatology',
+          id: 'siofradh-colleran',
           quote:
-            'Calm, minimalist atmosphere that feels nothing like a crowded hospital. Transparent advice and thoughtful follow-up after my skin consultation.',
-          patientName: 'Elena R.',
-          visitContext: 'Dermatology & Aesthetics',
-          branchLabel: 'Jumeirah Branch',
+            'Dr. Juliana is a fantastic dentist with a lovely calming approach. She was always attuned to me throughout my fillings and porcelain crowns, pacing every step and keeping me fully informed. The reception staff were friendly and efficient.',
+          patientName: 'Siofradh Colleran',
+          visitContext: 'Dental Care',
+          branchLabel: 'Dr. Juliana',
+        },
+        {
+          id: 'noele-beauty',
+          quote:
+            'I had an amazing experience with my laser hair removal session. The clinic was super clean, professional, and welcoming. The specialist explained every step clearly and made sure I was comfortable throughout — quick and almost painless.',
+          patientName: 'Noele Beauty',
+          visitContext: 'Laser Hair Removal',
+          branchLabel: '7DMC Aesthetics',
         },
       ],
     },

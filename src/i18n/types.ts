@@ -259,12 +259,11 @@ export interface Dictionary {
       readonly eyebrow: string;
       readonly heading: string;
       readonly intro: string;
-      readonly illustrativeBadge: string;
-      readonly items: readonly [
-        TestimonialItemCopy,
-        TestimonialItemCopy,
-        TestimonialItemCopy,
-      ];
+      readonly verifiedSourceLabel: string;
+      readonly fiveStarsAriaLabel: string;
+      readonly readMoreGoogleCta: string;
+      readonly googleReviewsUrl: string;
+      readonly items: readonly TestimonialItemCopy[];
     };
     readonly finalCta: {
       readonly eyebrow: string;

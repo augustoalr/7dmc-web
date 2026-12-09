@@ -1,3 +1,4 @@
+import { SparklesIcon } from '@/components/ui/Icons';
 import type { Dictionary } from '@/i18n';
 
 export interface BookingSummaryAsideProps {
@@ -51,12 +52,15 @@ export function BookingSummaryAside({
         </div>
 
         {offerTitle ? (
-          <div className="flex flex-col gap-1 py-4">
+          <div className="flex flex-col gap-2 py-4">
             <dt className="text-xs font-medium tracking-[0.16em] text-ink-muted uppercase">
               {copy.offerLabel}
             </dt>
-            <dd className="text-overflow-safe text-sm font-medium text-brand-accent">
-              {offerTitle}
+            <dd className="min-w-0">
+              <span className="inline-flex max-w-full items-center gap-1.5 rounded-control border border-brand-accent/40 bg-brand-primary px-3 py-1.5 text-xs font-medium text-ink-inverse">
+                <SparklesIcon className="h-3.5 w-3.5 shrink-0 text-surface-warm" />
+                <span className="text-overflow-safe">{offerTitle}</span>
+              </span>
             </dd>
           </div>
         ) : null}

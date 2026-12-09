@@ -44,6 +44,18 @@ describe('getDictionary', () => {
     expect(dictionary.bookingPage.loadingSrLabel.length).toBeGreaterThan(0);
   });
 
+  it('provides at least 4 verified real patient reviews without sample or illustrative placeholders', () => {
+    const dictionary = getDictionary('en');
+    const { testimonials } = dictionary.home;
+
+    expect(testimonials.items.length).toBeGreaterThanOrEqual(4);
+    expect(testimonials.googleReviewsUrl.startsWith('https://')).toBe(true);
+
+    const serializedTestimonials = JSON.stringify(testimonials).toLowerCase();
+    expect(serializedTestimonials).not.toContain('sample');
+    expect(serializedTestimonials).not.toContain('illustrative');
+  });
+
   it('falls back safely to English when Arabic is requested before translation exists', () => {
     const english = getDictionary('en');
     const arabicFallback = getDictionary('ar');

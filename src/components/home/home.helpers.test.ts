@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { getDictionary } from '@/i18n';
 import type { Branch, Service } from '@/lib/cms';
 import {
   computeHotspotObjectPosition,
@@ -11,6 +14,7 @@ import {
   resolveActiveBranch,
   selectFeaturedServices,
 } from './home.helpers';
+import { TestimonialsSection } from './TestimonialsSection';
 
 const MOCK_BRANCHES: readonly Branch[] = [
   {
@@ -218,5 +222,59 @@ describe('CMS layer isolation in public UI', () => {
         );
       }
     }
+  });
+});
+
+describe('TestimonialsSection — real 7DMC patient reviews rendering', () => {
+  const dictionary = getDictionary('en');
+
+  it('renders #testimonials with all 4 real 7DMC patient reviews, 5-star accessibility labels, and safe Google Reviews link', () => {
+    const copy = dictionary.home.testimonials;
+    const markup = renderToStaticMarkup(
+      createElement(TestimonialsSection, { copy }),
+    );
+
+    expect(markup).toContain('id="testimonials"');
+    expect(markup).toContain('aria-labelledby="testimonials-heading"');
+    expect(markup).toContain(copy.verifiedSourceLabel);
+    expect(markup).toContain(`class="sr-only">${copy.fiveStarsAriaLabel}<`);
+    expect(markup).toContain('Francisco Lin');
+    expect(markup).toContain('Dr. Roaa Talal');
+    expect(markup).toContain('Rachel Braidy');
+    expect(markup).toContain('Dr. Angel Mansoor');
+    expect(markup).toContain('Siofradh Colleran');
+    expect(markup).toContain('Dr. Juliana');
+    expect(markup).toContain('Noele Beauty');
+    expect(markup).toContain('7DMC Aesthetics');
+    expect(markup).toContain('href="https://www.google.com/search?q=7+Dimensions+Medical+Centre+Dubai+Reviews"');
+    expect(markup).toContain('target="_blank"');
+    expect(markup).toContain('rel="noopener noreferrer"');
+    expect(markup).not.toMatch(/#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/);
+  });
+
+  it('omits the Google Reviews link when the URL fails https sanitization and returns empty markup when items is empty', () => {
+    const baseCopy = dictionary.home.testimonials;
+    const unsafeUrlMarkup = renderToStaticMarkup(
+      createElement(TestimonialsSection, {
+        copy: {
+          ...baseCopy,
+          googleReviewsUrl: 'javascript:alert(1)',
+        },
+      }),
+    );
+
+    expect(unsafeUrlMarkup).not.toContain('javascript:');
+    expect(unsafeUrlMarkup).not.toContain(baseCopy.readMoreGoogleCta);
+
+    const emptyMarkup = renderToStaticMarkup(
+      createElement(TestimonialsSection, {
+        copy: {
+          ...baseCopy,
+          items: [],
+        },
+      }),
+    );
+
+    expect(emptyMarkup).toBe('');
   });
 });
