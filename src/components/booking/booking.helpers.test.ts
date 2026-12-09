@@ -1,4 +1,7 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { getDictionary } from '@/i18n';
 import type { Branch, Doctor, Offer, Service } from '@/lib/cms';
 import {
   filterDoctorsForBranchAndService,
@@ -7,6 +10,8 @@ import {
   normalizeBookingSearchParams,
   resolveInitialBookingStep,
 } from './booking.helpers';
+import { BookingSummaryAside } from './BookingSummaryAside';
+import { SelectedOfferBanner } from './SelectedOfferBanner';
 
 const MOCK_BRANCHES: readonly Branch[] = [
   {
@@ -308,5 +313,71 @@ describe('booking wizard branch & specialty filtering', () => {
 
     expect(MOCK_SERVICES.map((service) => service.id)).toEqual(servicesSnapshot);
     expect(MOCK_DOCTORS.map((doctor) => doctor.id)).toEqual(doctorsSnapshot);
+  });
+});
+
+describe('SelectedOfferBanner & BookingSummaryAside — static Spotlight rendering', () => {
+  const dictionary = getDictionary('en');
+
+  it('renders SelectedOfferBanner with Spotlight charcoal surface, offer details, clear button, and zero hex colors', () => {
+    const offer = MOCK_OFFERS[0]!;
+    const markup = renderToStaticMarkup(
+      createElement(SelectedOfferBanner, {
+        offer,
+        eyebrowLabel: dictionary.bookingPage.step2.offerBannerLabel,
+        clearCta: dictionary.bookingPage.step2.clearOfferCta,
+        onClear: () => {},
+      }),
+    );
+
+    expect(markup).toContain('bg-brand-primary');
+    expect(markup).toContain('bg-brand-accent');
+    expect(markup).toContain('text-ink-inverse');
+    expect(markup).toContain(dictionary.bookingPage.step2.offerBannerLabel);
+    expect(markup).toContain(offer.title);
+    expect(markup).toContain(offer.priceBadge);
+    expect(markup).toContain(offer.description);
+    expect(markup).toContain(dictionary.bookingPage.step2.clearOfferCta);
+    expect(markup).not.toMatch(/#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b/);
+  });
+
+  it('omits optional price badge and description cleanly when empty', () => {
+    const minimalOffer: Offer = {
+      ...MOCK_OFFERS[0]!,
+      priceBadge: '   ',
+      description: '',
+    };
+    const markup = renderToStaticMarkup(
+      createElement(SelectedOfferBanner, {
+        offer: minimalOffer,
+        eyebrowLabel: dictionary.bookingPage.step2.offerBannerLabel,
+        clearCta: dictionary.bookingPage.step2.clearOfferCta,
+        onClear: () => {},
+      }),
+    );
+
+    expect(markup).toContain(minimalOffer.title);
+    expect(markup).not.toContain('bg-surface-warm px-3 py-1');
+    expect(markup).not.toContain('line-clamp-2');
+  });
+
+  it('highlights an active offer with a compact dark editorial badge in BookingSummaryAside', () => {
+    const markup = renderToStaticMarkup(
+      createElement(BookingSummaryAside, {
+        branchName: 'Jumeirah',
+        offerTitle: 'Jumeirah Dental Polish',
+        serviceTitle: 'Dental Care',
+        doctorName: null,
+        preferredDate: '2026-12-10',
+        timeSlotLabel: 'Morning',
+        whatsAppUrl: 'https://wa.me/971500000002',
+        copy: dictionary.bookingPage.summary,
+      }),
+    );
+
+    expect(markup).toContain('Jumeirah Dental Polish');
+    expect(markup).toContain('bg-brand-primary');
+    expect(markup).toContain('text-ink-inverse');
+    expect(markup).toContain('<svg');
   });
 });

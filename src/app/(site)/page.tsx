@@ -8,6 +8,7 @@ import { LocationsSection } from '@/components/home/LocationsSection';
 import { OffersSection } from '@/components/home/OffersSection';
 import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { ServicesSection } from '@/components/home/ServicesSection';
+import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
 import {
   getActiveOffers,
@@ -149,6 +150,8 @@ export default async function HomePage() {
         copy={home.insurance}
         statesCopy={states}
       />
+
+      <TestimonialsSection copy={home.testimonials} />
 
       <FinalCtaSection
         branches={branches}
