@@ -156,6 +156,7 @@ export default async function OffersPage({ searchParams }: OffersPageProps) {
                 branches={branches}
                 initialBranch={initialBranch}
                 copy={offersPage.directory}
+                countdownCopy={offersPage.countdown}
                 statesCopy={states}
                 whatsappFallbacks={whatsappFallbacks}
               />

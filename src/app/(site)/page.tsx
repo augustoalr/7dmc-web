@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const copy = getDictionary(DEFAULT_LOCALE);
-  const { brand, home, states } = copy;
+  const { brand, home, offersPage, states } = copy;
 
   const [
     settingsSettled,
@@ -126,6 +126,8 @@ export default async function HomePage() {
         offers={offers}
         hasError={hasOffersError}
         copy={home.offers}
+        countdownCopy={offersPage.countdown}
+        validUntilTemplate={offersPage.directory.validUntilTemplate}
         statesCopy={states}
       />
 

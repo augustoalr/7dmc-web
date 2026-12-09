@@ -236,9 +236,10 @@ export const enDictionary: Dictionary = {
       heading: 'Curated Clinical Offers',
       intro:
         'Transparent clinical packages available at our Arjan and Jumeirah branches.',
+      featuredBadge: 'Featured Offer',
       availableAtLabel: 'Valid at',
       allBranchesLabel: 'Arjan & Jumeirah',
-      bookCta: 'Enquire now',
+      bookCta: 'Book This Offer',
       exploreAllCta: 'Explore all offers',
       errorBadge: 'Unavailable',
       errorTitle: 'Unable to load active offers',
@@ -737,9 +738,20 @@ export const enDictionary: Dictionary = {
     heading: 'Clinical Offers & Packages',
     intro:
       'Curated, transparent packages across our medical, dental, and dermatology departments in Arjan and Jumeirah — updated directly by our clinic team.',
+    countdown: {
+      limitedTimeLabel: 'Limited-Time Offer',
+      endingSoonLabel: 'Ending Soon',
+      endsInLabel: 'Offer ends in',
+      expiredLabel: 'Offer ended',
+      daysUnit: 'Days',
+      hoursUnit: 'Hrs',
+      minutesUnit: 'Min',
+      secondsUnit: 'Sec',
+    },
     directory: {
       eyebrow: '01 — Current Promotions',
       heading: 'Active Clinical Packages',
+      featuredBadge: 'Featured Offer',
       branchFilterLabel: 'Clinic Branch',
       allBranchesLabel: 'All Branches',
       countTemplate: 'Showing {count} of {total} active offers',

@@ -7,6 +7,7 @@ import type { Dictionary } from '@/i18n';
 import type { Branch, Offer } from '@/lib/cms';
 import type { WhatsAppEnvFallbacks } from '@/lib/contact/links';
 import { OfferItem } from './OfferItem';
+import { selectSpotlightOfferIndex } from './offerCountdown.helpers';
 import { filterOffersByBranch } from './offers.helpers';
 
 export interface OffersDirectoryClientProps {
@@ -14,6 +15,7 @@ export interface OffersDirectoryClientProps {
   readonly branches: readonly Branch[];
   readonly initialBranch: string;
   readonly copy: Dictionary['offersPage']['directory'];
+  readonly countdownCopy: Dictionary['offersPage']['countdown'];
   readonly statesCopy: Dictionary['states'];
   readonly whatsappFallbacks?: WhatsAppEnvFallbacks;
 }
@@ -23,6 +25,7 @@ export function OffersDirectoryClient({
   branches,
   initialBranch,
   copy,
+  countdownCopy,
   statesCopy,
   whatsappFallbacks,
 }: OffersDirectoryClientProps) {
@@ -31,6 +34,13 @@ export function OffersDirectoryClient({
   const activeBranches = branches.filter((branch) => branch.active !== false);
   const filteredOffers = filterOffersByBranch(offers, selectedBranch);
   const isFiltered = selectedBranch !== 'all';
+
+  const spotlightIndex = selectSpotlightOfferIndex(filteredOffers);
+  const spotlightOffer =
+    spotlightIndex >= 0 ? (filteredOffers[spotlightIndex] ?? null) : null;
+  const secondaryOffers = filteredOffers.filter(
+    (_, index) => index !== spotlightIndex,
+  );
 
   const countText = formatCopyTemplate(copy.countTemplate, {
     count: filteredOffers.length,
@@ -128,17 +138,34 @@ export function OffersDirectoryClient({
           }
         />
       ) : (
-        <div className="divide-y divide-border-subtle border-y border-border-subtle">
-          {filteredOffers.map((offer) => (
+        <div className="flex flex-col gap-8">
+          {spotlightOffer ? (
             <OfferItem
-              key={offer.id}
-              offer={offer}
+              offer={spotlightOffer}
               branches={activeBranches}
               activeBranchSlug={selectedBranch}
               copy={copy}
+              countdownCopy={countdownCopy}
               whatsappFallbacks={whatsappFallbacks}
+              featured
             />
-          ))}
+          ) : null}
+
+          {secondaryOffers.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {secondaryOffers.map((offer) => (
+                <OfferItem
+                  key={offer.id}
+                  offer={offer}
+                  branches={activeBranches}
+                  activeBranchSlug={selectedBranch}
+                  copy={copy}
+                  countdownCopy={countdownCopy}
+                  whatsappFallbacks={whatsappFallbacks}
+                />
+              ))}
+            </div>
+          ) : null}
         </div>
       )}
     </div>
