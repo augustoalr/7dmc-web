@@ -617,7 +617,7 @@ export const enDictionary: Dictionary = {
       treatmentsEyebrow: '02 — Included Care',
       treatmentsHeading: 'Key Treatments & Procedures',
       treatmentsIntro:
-        'Every care plan is tailored following an individual consultation with your specialist.',
+        'Select any treatment below to read what it involves. Every care plan is tailored following an individual consultation with your specialist.',
       faqsEyebrow: '03 — Patient Guidance',
       faqsHeading: 'Frequently Asked Questions',
       faqsIntro:

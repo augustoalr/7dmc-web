@@ -3,6 +3,7 @@ import type {
   Doctor,
   Service,
   ServiceCategory,
+  ServiceTreatmentItem,
 } from '@/lib/cms';
 import {
   buildWhatsAppUrl,
@@ -312,6 +313,58 @@ export function selectRelatedServices(
   });
 
   return prioritized.slice(0, limit);
+}
+
+export function resolveServiceTreatmentItems(
+  service: Pick<Service, 'treatments' | 'treatmentDetails'>,
+): readonly ServiceTreatmentItem[] {
+  const seenTitles = new Set<string>();
+  const detailedItems: ServiceTreatmentItem[] = [];
+
+  if (Array.isArray(service.treatmentDetails)) {
+    for (const item of service.treatmentDetails) {
+      const title = item.title.trim();
+      if (!title) {
+        continue;
+      }
+
+      const dedupeKey = title.toLowerCase();
+      if (seenTitles.has(dedupeKey)) {
+        continue;
+      }
+
+      seenTitles.add(dedupeKey);
+      detailedItems.push({
+        title,
+        description: item.description.trim(),
+      });
+    }
+  }
+
+  if (detailedItems.length > 0) {
+    return detailedItems;
+  }
+
+  const fallbackItems: ServiceTreatmentItem[] = [];
+  for (const rawTitle of service.treatments) {
+    const title = rawTitle.trim();
+    if (!title) {
+      continue;
+    }
+
+    const dedupeKey = title.toLowerCase();
+    if (seenTitles.has(dedupeKey)) {
+      continue;
+    }
+
+    seenTitles.add(dedupeKey);
+    fallbackItems.push({
+      title,
+      description: '',
+    });
+  }
+
+  return fallbackItems;
 }
 
 export function buildServiceWhatsAppUrl({

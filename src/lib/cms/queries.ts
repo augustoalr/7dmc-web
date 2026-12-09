@@ -63,6 +63,10 @@ export const SERVICES_QUERY = `*[_type == "service"] | order(order asc, title as
   category,
   summary,
   description,
+  treatmentDetails[]{
+    title,
+    description
+  },
   treatments,
   faqs[]{
     question,
@@ -81,6 +85,10 @@ export const SERVICE_BY_SLUG_QUERY = `*[_type == "service" && slug.current == $s
   category,
   summary,
   description,
+  treatmentDetails[]{
+    title,
+    description
+  },
   treatments,
   faqs[]{
     question,

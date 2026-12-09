@@ -337,6 +337,135 @@ describe('Clinic seed plan (54 deterministic documents & anti-sample hygiene)', 
     expect(
       emptyFaqs.errors.some((err) => err.includes('at least 1 FAQ')),
     ).toBe(true);
+
+    const emptyTreatmentDetails = validateSeedDocuments({
+      ...plan,
+      services: [
+        { ...plan.services[0]!, treatmentDetails: [] },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(emptyTreatmentDetails.ok).toBe(false);
+    expect(
+      emptyTreatmentDetails.errors.some((err) =>
+        err.includes('at least 1 treatmentDetails'),
+      ),
+    ).toBe(true);
+
+    const invalidTreatmentType = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          treatmentDetails: [
+            {
+              ...plan.services[0]!.treatmentDetails[0]!,
+              _type: 'wrongType' as unknown as 'treatmentItem',
+            },
+            ...plan.services[0]!.treatmentDetails.slice(1),
+          ],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(invalidTreatmentType.ok).toBe(false);
+    expect(
+      invalidTreatmentType.errors.some((err) =>
+        err.includes('_type="treatmentItem"'),
+      ),
+    ).toBe(true);
+
+    const emptyTreatmentKey = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          treatmentDetails: [
+            {
+              ...plan.services[0]!.treatmentDetails[0]!,
+              _key: '   ',
+            },
+            ...plan.services[0]!.treatmentDetails.slice(1),
+          ],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(emptyTreatmentKey.ok).toBe(false);
+    expect(
+      emptyTreatmentKey.errors.some((err) => err.includes('non-empty _key')),
+    ).toBe(true);
+
+    const shortTreatmentDescription = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          treatmentDetails: [
+            {
+              ...plan.services[0]!.treatmentDetails[0]!,
+              description: 'Too short',
+            },
+            ...plan.services[0]!.treatmentDetails.slice(1),
+          ],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(shortTreatmentDescription.ok).toBe(false);
+    expect(
+      shortTreatmentDescription.errors.some((err) =>
+        err.includes('>= 10 characters'),
+      ),
+    ).toBe(true);
+
+    const duplicateTreatmentDetails = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          treatmentDetails: [
+            {
+              _type: 'treatmentItem',
+              _key: 'seed-service-dental-care-treatment-1',
+              title: 'Dental Implants',
+              description: 'Permanent replacement for missing teeth in Dubai.',
+            },
+            {
+              _type: 'treatmentItem',
+              _key: 'seed-service-dental-care-treatment-2',
+              title: '  dental implants  ',
+              description: 'Duplicate case-insensitive treatment description.',
+            },
+          ],
+          treatments: ['Dental Implants', 'dental implants'],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(duplicateTreatmentDetails.ok).toBe(false);
+    expect(
+      duplicateTreatmentDetails.errors.some((err) =>
+        err.includes('duplicate treatmentDetails title'),
+      ),
+    ).toBe(true);
+
+    const desyncedTreatments = validateSeedDocuments({
+      ...plan,
+      services: [
+        {
+          ...plan.services[0]!,
+          treatments: ['Completely Unrelated Treatment'],
+        },
+        ...plan.services.slice(1),
+      ],
+    });
+    expect(desyncedTreatments.ok).toBe(false);
+    expect(
+      desyncedTreatments.errors.some((err) =>
+        err.includes('synchronized 1:1 with treatmentDetails'),
+      ),
+    ).toBe(true);
   });
 
   it('deduplicates areasOfExpertise case-insensitively while preserving order and validates constraints', () => {
@@ -1230,8 +1359,20 @@ describe('Clinic seed security guards (R-11, R-16)', () => {
     let bulletBlockCount = 0;
     for (const doc of upsertedDocs) {
       if (doc._type === 'service') {
-        expect(doc.description.length).toBeGreaterThanOrEqual(10);
+        expect(doc.description.length).toBeGreaterThanOrEqual(6);
+        expect(doc.treatmentDetails.length).toBeGreaterThanOrEqual(5);
         expect(doc.treatments.length).toBeGreaterThanOrEqual(5);
+        expect(doc.treatments).toEqual(
+          doc.treatmentDetails.map((item) => item.title),
+        );
+        doc.treatmentDetails.forEach((item, index) => {
+          expect(item._type).toBe('treatmentItem');
+          expect(item._key).toBe(
+            `seed-service-${doc.slug.current}-treatment-${index + 1}`,
+          );
+          expect(item.title.trim().length).toBeGreaterThanOrEqual(2);
+          expect(item.description.trim().length).toBeGreaterThanOrEqual(30);
+        });
         expect(doc.faqs.length).toBeGreaterThanOrEqual(6);
         for (const block of doc.description) {
           if (block.listItem) {

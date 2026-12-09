@@ -95,6 +95,11 @@ export interface Branch {
 
 export type ServiceCategory = 'medical' | 'dental' | 'aesthetics';
 
+export interface ServiceTreatmentItem {
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface ServiceFaq {
   readonly question: string;
   readonly answer: string;
@@ -114,6 +119,7 @@ export interface Service {
   readonly category: ServiceCategory;
   readonly summary: string;
   readonly description: readonly PortableTextBlock[];
+  readonly treatmentDetails?: readonly ServiceTreatmentItem[];
   readonly treatments: readonly string[];
   readonly faqs: readonly ServiceFaq[];
   readonly mainImage: CmsImage | null;

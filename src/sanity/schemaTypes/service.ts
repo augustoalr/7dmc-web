@@ -55,9 +55,47 @@ export const serviceType = defineType({
       of: [defineArrayMember({ type: 'block' })],
     }),
     defineField({
+      name: 'treatmentDetails',
+      title: 'Key Treatments & Procedures',
+      type: 'array',
+      description:
+        'Clickable treatments shown on the specialty page. Each item includes a title and a clear clinical explanation of what it involves.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'treatmentItem',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Treatment Name',
+              type: 'string',
+              validation: (rule) => rule.required().min(2).max(160),
+            }),
+            defineField({
+              name: 'description',
+              title: 'What It Involves',
+              type: 'text',
+              rows: 4,
+              validation: (rule) => rule.required().min(10),
+            }),
+          ],
+          preview: {
+            select: {
+              title: 'title',
+              subtitle: 'description',
+            },
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'treatments',
       title: 'Key Treatments',
       type: 'array',
+      description:
+        'Legacy list kept synchronized for backward compatibility. Edit treatments in Key Treatments & Procedures above.',
+      hidden: true,
+      readOnly: true,
       of: [
         defineArrayMember({
           type: 'string',

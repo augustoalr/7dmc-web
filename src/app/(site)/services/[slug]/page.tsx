@@ -13,9 +13,11 @@ import { SampleDataBanner } from '@/components/home/SampleDataBanner';
 import { formatCopyTemplate } from '@/components/locations/locations.helpers';
 import { ServiceBookingCta } from '@/components/services/ServiceBookingCta';
 import { ServiceFaqAccordion } from '@/components/services/ServiceFaqAccordion';
+import { ServiceTreatmentsAccordion } from '@/components/services/ServiceTreatmentsAccordion';
 import {
   filterDoctorsByService,
   resolveServiceBranches,
+  resolveServiceTreatmentItems,
   selectRelatedServices,
 } from '@/components/services/services.helpers';
 import { ArrowRightIcon } from '@/components/ui/Icons';
@@ -149,6 +151,7 @@ export default async function ServiceDetailPage({
   ]);
 
   const serviceBranches = resolveServiceBranches(service, allBranches);
+  const treatmentItems = resolveServiceTreatmentItems(service);
   const relatedDoctors = filterDoctorsByService(allDoctors, service.slug);
   const relatedServices = selectRelatedServices(
     allServices,
@@ -293,7 +296,7 @@ export default async function ServiceDetailPage({
         </section>
       ) : null}
 
-      {service.treatments.length > 0 ? (
+      {treatmentItems.length > 0 ? (
         <section
           aria-labelledby="service-treatments-heading"
           className="border-t border-border-subtle bg-surface-secondary"
@@ -306,24 +309,7 @@ export default async function ServiceDetailPage({
               description={detail.treatmentsIntro}
             />
 
-            <ol className="grid grid-cols-1 border-t border-border-subtle md:grid-cols-2 md:gap-x-12">
-              {service.treatments.map((treatment, index) => (
-                <li
-                  key={`${treatment}-${index}`}
-                  className="flex min-w-0 items-baseline gap-4 border-b border-border-subtle py-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-xs font-medium tracking-[0.16em] text-brand-accent"
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className="text-overflow-safe font-serif text-xl font-normal leading-snug text-ink-primary sm:text-2xl">
-                    {treatment}
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <ServiceTreatmentsAccordion items={treatmentItems} />
           </div>
         </section>
       ) : null}

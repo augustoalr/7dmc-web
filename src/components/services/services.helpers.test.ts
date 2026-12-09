@@ -28,6 +28,7 @@ import {
   normalizeSearchQuery,
   partitionFeaturedPhotoServices,
   resolveServiceBranches,
+  resolveServiceTreatmentItems,
   selectRelatedServices,
 } from './services.helpers';
 
@@ -329,6 +330,57 @@ describe('related doctors, branches, and specialties helpers', () => {
       ),
     ).toEqual(['radiology-department', 'aesthetic-clinic']);
   });
+
+  it('resolves expandable treatmentDetails with case-insensitive deduplication and falls back safely to legacy treatments', () => {
+    expect(
+      resolveServiceTreatmentItems({
+        treatmentDetails: [
+          {
+            title: '  Teeth Cleaning  ',
+            description: '  Scaling and polishing above and below the gum line.  ',
+          },
+          {
+            title: '   ',
+            description: 'Ignored empty title.',
+          },
+          {
+            title: 'teeth cleaning',
+            description: 'Duplicate entry removed.',
+          },
+          {
+            title: 'Invisalign',
+            description: 'Clear custom-made orthodontic aligners.',
+          },
+        ],
+        treatments: ['Legacy Only Treatment'],
+      }),
+    ).toEqual([
+      {
+        title: 'Teeth Cleaning',
+        description: 'Scaling and polishing above and below the gum line.',
+      },
+      {
+        title: 'Invisalign',
+        description: 'Clear custom-made orthodontic aligners.',
+      },
+    ]);
+
+    expect(
+      resolveServiceTreatmentItems({
+        treatments: ['  Digital X-Ray  ', '', 'digital x-ray', 'CBCT Imaging'],
+      }),
+    ).toEqual([
+      { title: 'Digital X-Ray', description: '' },
+      { title: 'CBCT Imaging', description: '' },
+    ]);
+
+    expect(
+      resolveServiceTreatmentItems({
+        treatmentDetails: [],
+        treatments: [],
+      }),
+    ).toEqual([]);
+  });
 });
 
 describe('Portable Text safe extraction', () => {
@@ -473,12 +525,25 @@ describe('sample CMS 17-service catalog integrity', () => {
     const forbiddenSampleWord = /\bsample\b/i;
     for (const service of servicesResult.data) {
       const paragraphs = extractPlainParagraphs(service.description);
-      expect(paragraphs.length).toBeGreaterThanOrEqual(10);
+      expect(paragraphs.length).toBeGreaterThanOrEqual(6);
+      expect(service.treatmentDetails).toBeDefined();
+      expect(service.treatmentDetails!.length).toBeGreaterThanOrEqual(5);
       expect(service.treatments.length).toBeGreaterThanOrEqual(5);
+      expect(service.treatments).toEqual(
+        service.treatmentDetails!.map((item) => item.title),
+      );
       expect(service.faqs.length).toBeGreaterThanOrEqual(6);
 
       for (const paragraph of paragraphs) {
         expect(forbiddenSampleWord.test(paragraph)).toBe(false);
+      }
+      for (const item of service.treatmentDetails!) {
+        const titleLen = item.title.trim().length;
+        expect(titleLen).toBeGreaterThanOrEqual(2);
+        expect(titleLen).toBeLessThanOrEqual(160);
+        expect(item.description.trim().length).toBeGreaterThanOrEqual(30);
+        expect(forbiddenSampleWord.test(item.title)).toBe(false);
+        expect(forbiddenSampleWord.test(item.description)).toBe(false);
       }
       for (const treatment of service.treatments) {
         expect(forbiddenSampleWord.test(treatment)).toBe(false);

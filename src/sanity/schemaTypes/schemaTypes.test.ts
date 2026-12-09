@@ -214,6 +214,7 @@ describe('Sanity schema types', () => {
         'category',
         'summary',
         'description',
+        'treatmentDetails',
         'treatments',
         'faqs',
         'mainImage',
@@ -277,8 +278,48 @@ describe('Sanity schema types', () => {
       }
     }
 
+    for (const fieldName of expectedFieldsPerSchema.service ?? []) {
+      expect(CMS_QUERIES.serviceBySlug).toContain(fieldName);
+    }
+
     for (const fieldName of expectedFieldsPerSchema.doctor ?? []) {
       expect(CMS_QUERIES.doctorBySlug).toContain(fieldName);
     }
+  });
+
+  it('defines treatmentDetails as an array of treatmentItem objects with title/description validation and hides legacy treatments', () => {
+    const treatmentDetailsField = getField(
+      'service',
+      'treatmentDetails',
+    ) as unknown as ArrayDefinition;
+    expect(treatmentDetailsField.type).toBe('array');
+    expect(treatmentDetailsField.of).toHaveLength(1);
+
+    const treatmentItemMember = treatmentDetailsField.of[0] as unknown as
+      | (ObjectDefinition & { readonly name?: string })
+      | undefined;
+    expect(treatmentItemMember).toBeDefined();
+    expect(treatmentItemMember?.type).toBe('object');
+    expect(treatmentItemMember?.name).toBe('treatmentItem');
+
+    const titleSubField = treatmentItemMember?.fields?.find(
+      (subField) => subField.name === 'title',
+    );
+    const descriptionSubField = treatmentItemMember?.fields?.find(
+      (subField) => subField.name === 'description',
+    );
+
+    expect(titleSubField).toBeDefined();
+    expect(titleSubField?.type).toBe('string');
+    expect(titleSubField?.validation).toBeDefined();
+
+    expect(descriptionSubField).toBeDefined();
+    expect(descriptionSubField?.type).toBe('text');
+    expect(descriptionSubField?.validation).toBeDefined();
+
+    const legacyTreatmentsField = getField('service', 'treatments');
+    expect(legacyTreatmentsField.type).toBe('array');
+    expect(legacyTreatmentsField.hidden).toBe(true);
+    expect(legacyTreatmentsField.readOnly).toBe(true);
   });
 });
