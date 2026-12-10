@@ -12,9 +12,12 @@ import {
   buildArticleJsonLd,
   buildBlogArticleWhatsAppUrl,
   filterPosts,
+  formatBlogCategoryName,
   formatPostPublishedDate,
   normalizeBlogCategoryFilter,
   paginatePosts,
+  prepareBlogFilterCategories,
+  resolveCanonicalBlogCategorySlug,
   resolvePostBranches,
   resolvePostCoverImage,
   selectRelatedPosts,
@@ -501,5 +504,255 @@ describe('blog navigation, branch resolution, and sample CMS provider', () => {
     expect(checkupPost?.id).toBe('sample-post-annual-checkup');
     expect(checkupPost?.coverImage).toBeNull();
     expect(posts.some((post) => post.coverImage !== null)).toBe(true);
+  });
+});
+
+describe('blog category canonicalization, formatting, merging, and strategic ordering (T-12K)', () => {
+  const CATEGORY_ACUPUNTURE_TYPO: BlogCategory = {
+    id: 'cat-acupunture',
+    name: 'Acupunture Therapy',
+    slug: 'acupunture-therapy',
+    description: 'Acupuncture clinical guidance',
+  };
+
+  const CATEGORY_FAMILY_MEDICINE: BlogCategory = {
+    id: 'cat-fm',
+    name: 'Family Medicine',
+    slug: 'family-medicine',
+    description: '',
+  };
+
+  const CATEGORY_FAMILY_MEDICINE_GP: BlogCategory = {
+    id: 'cat-fm-gp',
+    name: 'Family Medicine & GP',
+    slug: 'family-medicine-gp',
+    description: 'General practice & primary care',
+  };
+
+  const CATEGORY_LATEST_NEWS: BlogCategory = {
+    id: 'cat-news',
+    name: 'Latest News',
+    slug: 'latest-news',
+    description: 'Clinic news',
+  };
+
+  const CATEGORY_FAQ: BlogCategory = {
+    id: 'cat-faq',
+    name: 'FAQ',
+    slug: 'faq',
+    description: 'Frequently asked questions',
+  };
+
+  const CATEGORY_CLINIC_JOURNAL: BlogCategory = {
+    id: 'cat-journal',
+    name: 'Clinic Journal',
+    slug: 'clinic-journal',
+    description: 'Editorial insights',
+  };
+
+  const CATEGORY_ARABIC_JOURNAL: BlogCategory = {
+    id: 'cat-arabic',
+    name: 'Arabic Journal',
+    slug: 'arabic-journal',
+    description: 'Arabic articles',
+  };
+
+  it('resolves canonical slugs while preserving acupunture-therapy compatibility', () => {
+    expect(resolveCanonicalBlogCategorySlug('family-medicine-gp')).toBe(
+      'family-medicine',
+    );
+    expect(resolveCanonicalBlogCategorySlug('  FAMILY-MEDICINE-GP  ')).toBe(
+      'family-medicine',
+    );
+    expect(resolveCanonicalBlogCategorySlug('family-medicine')).toBe(
+      'family-medicine',
+    );
+    expect(resolveCanonicalBlogCategorySlug('acupunture-therapy')).toBe(
+      'acupunture-therapy',
+    );
+    expect(resolveCanonicalBlogCategorySlug(null)).toBe('');
+    expect(resolveCanonicalBlogCategorySlug(undefined)).toBe('');
+    expect(resolveCanonicalBlogCategorySlug('   ')).toBe('');
+  });
+
+  it('formats category names by fixing Acupunture typo, unifying Family Medicine & GP, and preserving others', () => {
+    expect(formatBlogCategoryName(CATEGORY_ACUPUNTURE_TYPO)).toBe(
+      'Acupuncture Therapy',
+    );
+    expect(
+      formatBlogCategoryName({
+        slug: 'holistic-care',
+        name: 'acupunture therapy',
+      }),
+    ).toBe('Acupuncture Therapy');
+    expect(
+      formatBlogCategoryName({
+        slug: 'holistic-acupunture',
+        name: 'Medical Acupunture Insights',
+      }),
+    ).toBe('Medical Acupuncture Insights');
+    expect(formatBlogCategoryName(CATEGORY_FAMILY_MEDICINE_GP)).toBe(
+      'Family Medicine',
+    );
+    expect(formatBlogCategoryName(CATEGORY_FAMILY_MEDICINE)).toBe(
+      'Family Medicine',
+    );
+    expect(
+      formatBlogCategoryName({
+        slug: 'legacy-gp',
+        name: '  Family Medicine & GP  ',
+      }),
+    ).toBe('Family Medicine');
+    expect(
+      formatBlogCategoryName({
+        slug: 'dental-health',
+        name: '  Dental Health  ',
+      }),
+    ).toBe('Dental Health');
+    expect(formatBlogCategoryName({ slug: 'empty', name: '   ' })).toBe('');
+    expect(formatBlogCategoryName(null)).toBe('');
+    expect(formatBlogCategoryName(undefined)).toBe('');
+  });
+
+  it('merges duplicates, fixes typos, puts editorial categories first in fixed order, then sorts specialties alphabetically without mutating input', () => {
+    const rawInput: readonly BlogCategory[] = [
+      CATEGORY_PREVENTIVE,
+      CATEGORY_ARABIC_JOURNAL,
+      CATEGORY_FAMILY_MEDICINE_GP,
+      CATEGORY_DERM,
+      CATEGORY_CLINIC_JOURNAL,
+      CATEGORY_ACUPUNTURE_TYPO,
+      CATEGORY_FAQ,
+      CATEGORY_DENTAL,
+      CATEGORY_FAMILY_MEDICINE,
+      CATEGORY_LATEST_NEWS,
+    ];
+    const snapshot = rawInput.map((item) => ({ ...item }));
+
+    const prepared = prepareBlogFilterCategories(rawInput);
+
+    expect(prepared.map((cat) => ({ slug: cat.slug, name: cat.name }))).toEqual(
+      [
+        { slug: 'latest-news', name: 'Latest News' },
+        { slug: 'faq', name: 'FAQ' },
+        { slug: 'clinic-journal', name: 'Clinic Journal' },
+        { slug: 'arabic-journal', name: 'Arabic Journal' },
+        { slug: 'acupunture-therapy', name: 'Acupuncture Therapy' },
+        { slug: 'dental-health', name: 'Dental Health' },
+        { slug: 'dermatology-aesthetics', name: 'Dermatology & Aesthetics' },
+        { slug: 'family-medicine', name: 'Family Medicine' },
+        { slug: 'preventive-care', name: 'Preventive Care' },
+      ],
+    );
+
+    const familyEntry = prepared.find((cat) => cat.slug === 'family-medicine');
+    expect(familyEntry?.id).toBe('cat-fm');
+    expect(familyEntry?.description).toBe('General practice & primary care');
+
+    // Verify input immutability
+    expect(rawInput).toEqual(snapshot);
+  });
+
+  it('only includes editorial categories that are present in input', () => {
+    const prepared = prepareBlogFilterCategories([
+      CATEGORY_DENTAL,
+      CATEGORY_FAQ,
+      CATEGORY_ACUPUNTURE_TYPO,
+    ]);
+
+    expect(prepared.map((cat) => cat.slug)).toEqual([
+      'faq',
+      'acupunture-therapy',
+      'dental-health',
+    ]);
+  });
+
+  it('normalizes ?category=family-medicine-gp and filters posts across merged slugs and typo-corrected search', () => {
+    const preparedCategories = prepareBlogFilterCategories([
+      CATEGORY_FAMILY_MEDICINE,
+      CATEGORY_FAMILY_MEDICINE_GP,
+      CATEGORY_ACUPUNTURE_TYPO,
+      CATEGORY_DENTAL,
+    ]);
+
+    expect(
+      normalizeBlogCategoryFilter('family-medicine-gp', preparedCategories),
+    ).toBe('family-medicine');
+    expect(
+      normalizeBlogCategoryFilter('FAMILY-MEDICINE', preparedCategories),
+    ).toBe('family-medicine');
+    expect(
+      normalizeBlogCategoryFilter('family-medicine', [
+        CATEGORY_FAMILY_MEDICINE_GP,
+      ]),
+    ).toBe('family-medicine');
+
+    const postFm = createPost({
+      id: 'post-fm',
+      title: 'Primary Care Prevention',
+      slug: 'primary-care-prevention',
+      category: CATEGORY_FAMILY_MEDICINE,
+      publishedAt: '2026-02-05T09:00:00.000Z',
+    });
+    const postFmGp = createPost({
+      id: 'post-fm-gp',
+      title: 'GP Consultation Guide',
+      slug: 'gp-consultation-guide',
+      category: CATEGORY_FAMILY_MEDICINE_GP,
+      publishedAt: '2026-02-12T09:00:00.000Z',
+    });
+    const postAcupuncture = createPost({
+      id: 'post-acu',
+      title: 'Pain Relief Sessions in Dubai',
+      slug: 'pain-relief-sessions-dubai',
+      excerpt: 'Traditional needle therapy for recovery.',
+      category: CATEGORY_ACUPUNTURE_TYPO,
+      publishedAt: '2026-02-10T09:00:00.000Z',
+    });
+    const postDental = createPost({
+      id: 'post-dental',
+      title: 'Dental Hygiene Basics',
+      slug: 'dental-hygiene-basics',
+      category: CATEGORY_DENTAL,
+      publishedAt: '2026-02-14T09:00:00.000Z',
+    });
+
+    const allPosts = [postFm, postFmGp, postAcupuncture, postDental];
+
+    // Filtering by family-medicine returns both family-medicine and family-medicine-gp
+    expect(
+      filterPosts(allPosts, { category: 'family-medicine' }).map((p) => p.id),
+    ).toEqual(['post-fm-gp', 'post-fm']);
+
+    // Filtering by alias slug family-medicine-gp also returns both
+    expect(
+      filterPosts(allPosts, { category: 'family-medicine-gp' }).map(
+        (p) => p.id,
+      ),
+    ).toEqual(['post-fm-gp', 'post-fm']);
+
+    // Searching "acupuncture" matches post whose raw Sanity category has typo "Acupunture Therapy"
+    expect(
+      filterPosts(allPosts, { query: 'acupuncture' }).map((p) => p.id),
+    ).toEqual(['post-acu']);
+
+    // selectRelatedPosts matches merged family-medicine + family-medicine-gp as same category
+    const related = selectRelatedPosts(postFm, allPosts, 3);
+    expect(related[0]?.id).toBe('post-fm-gp');
+
+    // buildArticleJsonLd uses corrected category labels in articleSection
+    const acuJsonLd = buildArticleJsonLd(
+      postAcupuncture,
+      'https://7dmc.ae',
+      '7 Dimensions Medical Centre',
+    );
+    expect(acuJsonLd.articleSection).toBe('Acupuncture Therapy');
+
+    const gpJsonLd = buildArticleJsonLd(
+      postFmGp,
+      'https://7dmc.ae',
+      '7 Dimensions Medical Centre',
+    );
+    expect(gpJsonLd.articleSection).toBe('Family Medicine');
   });
 });

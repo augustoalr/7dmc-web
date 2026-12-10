@@ -25,6 +25,24 @@ export const BLOG_POSTS_PER_PAGE = 6;
 const DEFAULT_COVER_ALT_FALLBACK = '7 Dimensions Medical Centre';
 const SAFE_LOCAL_IMAGE_PATH_PATTERN = /^\/images\/[a-zA-Z0-9/_\-.]+$/;
 
+const CANONICAL_BLOG_CATEGORY_SLUG_ALIASES: Readonly<Record<string, string>> = {
+  'family-medicine-gp': 'family-medicine',
+};
+
+const CANONICAL_BLOG_CATEGORY_NAMES: Readonly<Record<string, string>> = {
+  'acupunture-therapy': 'Acupuncture Therapy',
+  'family-medicine': 'Family Medicine',
+};
+
+const EDITORIAL_BLOG_CATEGORY_ORDER: readonly string[] = [
+  'latest-news',
+  'faq',
+  'clinic-journal',
+  'arabic-journal',
+];
+
+const ACUPUNTURE_TYPO_PATTERN = /\bacupunture\b/gi;
+
 export interface PostFilterCriteria {
   readonly category?: string;
   readonly branch?: string;
@@ -123,20 +141,155 @@ export function sortPostsByDateDesc(posts: readonly Post[]): readonly Post[] {
   });
 }
 
+export function resolveCanonicalBlogCategorySlug(
+  slug: string | null | undefined,
+): string {
+  if (typeof slug !== 'string') {
+    return '';
+  }
+
+  const normalized = slug.trim().toLowerCase();
+  if (!normalized) {
+    return '';
+  }
+
+  return CANONICAL_BLOG_CATEGORY_SLUG_ALIASES[normalized] ?? normalized;
+}
+
+export function formatBlogCategoryName(
+  category: Pick<BlogCategory, 'name' | 'slug'> | null | undefined,
+): string {
+  if (!category) {
+    return '';
+  }
+
+  const trimmedName = category.name.trim();
+  if (!trimmedName) {
+    return '';
+  }
+
+  const canonicalSlug = resolveCanonicalBlogCategorySlug(category.slug);
+  const canonicalName = CANONICAL_BLOG_CATEGORY_NAMES[canonicalSlug];
+  if (canonicalName) {
+    return canonicalName;
+  }
+
+  if (trimmedName.toLowerCase() === 'family medicine & gp') {
+    return 'Family Medicine';
+  }
+
+  const corrected = trimmedName.replace(ACUPUNTURE_TYPO_PATTERN, 'Acupuncture');
+  if (corrected !== trimmedName) {
+    return corrected.toLowerCase() === 'acupuncture therapy'
+      ? 'Acupuncture Therapy'
+      : corrected;
+  }
+
+  return trimmedName;
+}
+
+export function prepareBlogFilterCategories(
+  categories: readonly BlogCategory[],
+): readonly BlogCategory[] {
+  const mergedBySlug = new Map<
+    string,
+    { readonly category: BlogCategory; readonly isExactCanonical: boolean }
+  >();
+
+  for (const category of categories) {
+    const rawSlug = category.slug.trim().toLowerCase();
+    const canonicalSlug = resolveCanonicalBlogCategorySlug(category.slug);
+    const formattedName = formatBlogCategoryName(category);
+
+    if (!canonicalSlug || !formattedName) {
+      continue;
+    }
+
+    const normalizedCategory: BlogCategory = {
+      ...category,
+      slug: canonicalSlug,
+      name: formattedName,
+    };
+
+    const isExactCanonical = rawSlug === canonicalSlug;
+    const existing = mergedBySlug.get(canonicalSlug);
+
+    if (!existing) {
+      mergedBySlug.set(canonicalSlug, {
+        category: normalizedCategory,
+        isExactCanonical,
+      });
+      continue;
+    }
+
+    if (!existing.isExactCanonical && isExactCanonical) {
+      mergedBySlug.set(canonicalSlug, {
+        category: {
+          ...normalizedCategory,
+          description:
+            normalizedCategory.description.trim() ||
+            existing.category.description,
+        },
+        isExactCanonical: true,
+      });
+    } else if (
+      !existing.category.description.trim() &&
+      normalizedCategory.description.trim()
+    ) {
+      mergedBySlug.set(canonicalSlug, {
+        category: {
+          ...existing.category,
+          description: normalizedCategory.description,
+        },
+        isExactCanonical: existing.isExactCanonical,
+      });
+    }
+  }
+
+  const editorialRank = new Map<string, number>(
+    EDITORIAL_BLOG_CATEGORY_ORDER.map((slug, index) => [slug, index]),
+  );
+
+  return Array.from(mergedBySlug.values(), (entry) => entry.category).sort(
+    (a, b) => {
+      const rankA = editorialRank.get(a.slug);
+      const rankB = editorialRank.get(b.slug);
+
+      if (rankA !== undefined && rankB !== undefined) {
+        return rankA - rankB;
+      }
+      if (rankA !== undefined) {
+        return -1;
+      }
+      if (rankB !== undefined) {
+        return 1;
+      }
+
+      return a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+    },
+  );
+}
+
 export function normalizeBlogCategoryFilter(
   raw: string | readonly string[] | undefined,
   categories: readonly Pick<BlogCategory, 'slug'>[],
 ): string {
-  const normalized = unwrapSearchParam(raw).toLowerCase();
-  if (!normalized || normalized === 'all') {
+  const unwrapped = unwrapSearchParam(raw).toLowerCase();
+  if (!unwrapped || unwrapped === 'all') {
+    return 'all';
+  }
+
+  const canonicalQuery = resolveCanonicalBlogCategorySlug(unwrapped);
+  if (!canonicalQuery) {
     return 'all';
   }
 
   const matched = categories.find(
-    (category) => category.slug.trim().toLowerCase() === normalized,
+    (category) =>
+      resolveCanonicalBlogCategorySlug(category.slug) === canonicalQuery,
   );
 
-  return matched ? matched.slug.trim().toLowerCase() : 'all';
+  return matched ? canonicalQuery : 'all';
 }
 
 export function filterPosts(
@@ -144,13 +297,19 @@ export function filterPosts(
   criteria: PostFilterCriteria = {},
 ): readonly Post[] {
   const ordered = sortPostsByDateDesc(posts);
-  const normalizedCategory = (criteria.category ?? 'all').trim().toLowerCase();
+  const rawCategory = (criteria.category ?? 'all').trim().toLowerCase();
+  const normalizedCategory =
+    rawCategory && rawCategory !== 'all'
+      ? resolveCanonicalBlogCategorySlug(rawCategory)
+      : 'all';
   const normalizedBranch = (criteria.branch ?? 'all').trim().toLowerCase();
   const normalizedQuery = (criteria.query ?? '').trim().toLowerCase();
 
   return ordered.filter((post) => {
     if (normalizedCategory && normalizedCategory !== 'all') {
-      const postCategorySlug = post.category?.slug.trim().toLowerCase() ?? '';
+      const postCategorySlug = resolveCanonicalBlogCategorySlug(
+        post.category?.slug,
+      );
       if (postCategorySlug !== normalizedCategory) {
         return false;
       }
@@ -170,6 +329,7 @@ export function filterPosts(
         post.title,
         post.excerpt,
         post.category?.name ?? '',
+        formatBlogCategoryName(post.category),
         post.author?.name ?? '',
       ]
         .join(' ')
@@ -221,8 +381,9 @@ export function selectRelatedPosts(
   }
 
   const currentSlug = currentPost.slug.trim().toLowerCase();
-  const currentCategorySlug =
-    currentPost.category?.slug.trim().toLowerCase() ?? '';
+  const currentCategorySlug = resolveCanonicalBlogCategorySlug(
+    currentPost.category?.slug,
+  );
 
   const candidates = sortPostsByDateDesc(allPosts).filter(
     (candidate) =>
@@ -236,12 +397,12 @@ export function selectRelatedPosts(
 
   const sameCategory = candidates.filter(
     (candidate) =>
-      (candidate.category?.slug.trim().toLowerCase() ?? '') ===
+      resolveCanonicalBlogCategorySlug(candidate.category?.slug) ===
       currentCategorySlug,
   );
   const otherCategories = candidates.filter(
     (candidate) =>
-      (candidate.category?.slug.trim().toLowerCase() ?? '') !==
+      resolveCanonicalBlogCategorySlug(candidate.category?.slug) !==
       currentCategorySlug,
   );
 
@@ -351,6 +512,8 @@ export function buildArticleJsonLd(
         url: normalizedSiteUrl,
       };
 
+  const articleSection = formatBlogCategoryName(post.category);
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -365,9 +528,7 @@ export function buildArticleJsonLd(
     ...(resolvedCover
       ? { image: toAbsoluteSiteAssetUrl(resolvedCover.url, normalizedSiteUrl) }
       : {}),
-    ...(post.category?.name.trim()
-      ? { articleSection: post.category.name.trim() }
-      : {}),
+    ...(articleSection ? { articleSection } : {}),
     author,
     publisher: {
       '@type': 'Organization',

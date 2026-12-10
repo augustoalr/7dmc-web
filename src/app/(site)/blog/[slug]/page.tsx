@@ -7,6 +7,7 @@ import { BlogCoverMedia } from '@/components/blog/BlogCoverMedia';
 import { BlogPostCard } from '@/components/blog/BlogPostCard';
 import {
   buildArticleJsonLd,
+  formatBlogCategoryName,
   formatPostPublishedDate,
   resolvePostBranches,
   resolvePostCoverImage,
@@ -181,7 +182,7 @@ export default async function BlogArticlePage({
   ]);
 
   const categoryLabel =
-    post.category?.name.trim() || detail.uncategorizedLabel;
+    formatBlogCategoryName(post.category) || detail.uncategorizedLabel;
   const readTimeText = formatCopyTemplate(detail.readTimeTemplate, {
     minutes: Math.max(1, Math.round(post.readTimeMinutes || 1)),
   });

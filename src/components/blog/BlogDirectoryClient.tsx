@@ -10,8 +10,19 @@ import {
   BLOG_POSTS_PER_PAGE,
   filterPosts,
   paginatePosts,
+  prepareBlogFilterCategories,
+  resolveCanonicalBlogCategorySlug,
 } from './blog.helpers';
 import { BlogPostCard } from './BlogPostCard';
+
+const FILTER_GROUP_CLASSES =
+  '-mx-gutter flex flex-nowrap items-center gap-2 overflow-x-auto scrollbar-none px-gutter pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0';
+const FILTER_PILL_BASE_CLASSES =
+  'inline-flex shrink-0 touch-manipulation items-center justify-center whitespace-nowrap rounded-pill border px-3.5 py-1.5 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent';
+const FILTER_PILL_ACTIVE_CLASSES =
+  'border-brand-primary bg-brand-primary text-ink-inverse';
+const FILTER_PILL_INACTIVE_CLASSES =
+  'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary';
 
 export interface BlogDirectoryClientProps {
   readonly posts: readonly Post[];
@@ -38,13 +49,19 @@ export function BlogDirectoryClient({
   coverFallbackCopy,
   statesCopy,
 }: BlogDirectoryClientProps) {
-  const [selectedCategory, setSelectedCategory] =
-    useState<string>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    const normalizedInitial = initialCategory.trim().toLowerCase();
+    if (!normalizedInitial || normalizedInitial === 'all') {
+      return 'all';
+    }
+    return resolveCanonicalBlogCategorySlug(normalizedInitial) || 'all';
+  });
   const [selectedBranch, setSelectedBranch] = useState<string>(initialBranch);
   const [query, setQuery] = useState<string>(initialQuery);
   const [page, setPage] = useState<number>(1);
   const searchInputId = useId();
 
+  const preparedCategories = prepareBlogFilterCategories(categories);
   const activeBranches = branches.filter((branch) => branch.active !== false);
   const filteredPosts = filterPosts(posts, {
     category: selectedCategory,
@@ -90,11 +107,11 @@ export function BlogDirectoryClient({
   }
 
   return (
-    <div className="flex flex-col gap-12 sm:gap-16">
-      <div className="flex flex-col gap-6 border-b border-border-subtle pb-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex min-w-0 flex-1 flex-col gap-5">
-            {categories.length > 0 ? (
+    <div className="flex flex-col gap-8 sm:gap-12">
+      <div className="flex flex-col gap-4 border-b border-border-subtle pb-6 md:gap-6 md:pb-8">
+        <div className="flex flex-col gap-5 md:gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex min-w-0 flex-1 flex-col gap-4 md:gap-5">
+            {preparedCategories.length > 0 ? (
               <div className="flex flex-col gap-2.5">
                 <p className="text-xs font-medium tracking-[0.18em] text-ink-muted uppercase">
                   {copy.categoryFilterLabel}
@@ -102,23 +119,23 @@ export function BlogDirectoryClient({
                 <div
                   role="group"
                   aria-label={copy.categoryFilterLabel}
-                  className="flex flex-wrap items-center gap-2"
+                  className={FILTER_GROUP_CLASSES}
                 >
                   <button
                     type="button"
                     aria-pressed={selectedCategory === 'all'}
                     onClick={() => handleCategoryChange('all')}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                    className={`${FILTER_PILL_BASE_CLASSES} ${
                       selectedCategory === 'all'
-                        ? 'border-brand-primary bg-brand-primary text-ink-inverse'
-                        : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
+                        ? FILTER_PILL_ACTIVE_CLASSES
+                        : FILTER_PILL_INACTIVE_CLASSES
                     }`}
                   >
                     {copy.allCategoriesLabel}
                   </button>
 
-                  {categories.map((category) => {
-                    const categorySlug = category.slug.trim().toLowerCase();
+                  {preparedCategories.map((category) => {
+                    const categorySlug = category.slug;
                     const isActive = selectedCategory === categorySlug;
 
                     return (
@@ -127,10 +144,10 @@ export function BlogDirectoryClient({
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => handleCategoryChange(categorySlug)}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                        className={`${FILTER_PILL_BASE_CLASSES} ${
                           isActive
-                            ? 'border-brand-primary bg-brand-primary text-ink-inverse'
-                            : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
+                            ? FILTER_PILL_ACTIVE_CLASSES
+                            : FILTER_PILL_INACTIVE_CLASSES
                         }`}
                       >
                         {category.name}
@@ -149,16 +166,16 @@ export function BlogDirectoryClient({
                 <div
                   role="group"
                   aria-label={copy.branchFilterLabel}
-                  className="flex flex-wrap items-center gap-2"
+                  className={FILTER_GROUP_CLASSES}
                 >
                   <button
                     type="button"
                     aria-pressed={selectedBranch === 'all'}
                     onClick={() => handleBranchChange('all')}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                    className={`${FILTER_PILL_BASE_CLASSES} ${
                       selectedBranch === 'all'
-                        ? 'border-brand-primary bg-brand-primary text-ink-inverse'
-                        : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
+                        ? FILTER_PILL_ACTIVE_CLASSES
+                        : FILTER_PILL_INACTIVE_CLASSES
                     }`}
                   >
                     {copy.allBranchesLabel}
@@ -174,10 +191,10 @@ export function BlogDirectoryClient({
                         type="button"
                         aria-pressed={isActive}
                         onClick={() => handleBranchChange(branchSlug)}
-                        className={`inline-flex min-h-11 items-center justify-center rounded-pill border px-5 py-2 text-xs font-medium tracking-[0.14em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent ${
+                        className={`${FILTER_PILL_BASE_CLASSES} ${
                           isActive
-                            ? 'border-brand-primary bg-brand-primary text-ink-inverse'
-                            : 'border-border-strong bg-surface-primary text-ink-primary hover:border-brand-primary'
+                            ? FILTER_PILL_ACTIVE_CLASSES
+                            : FILTER_PILL_INACTIVE_CLASSES
                         }`}
                       >
                         {branch.name}
