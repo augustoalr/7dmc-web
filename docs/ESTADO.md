@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-09 18:10 GST por Manager
+Última actualización: 2026-12-10 08:18 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-12K` (UX móvil del blog: fila horizontal desplazable de categorías en `< 768px`, píldoras compactas, corrección `Acupuncture Therapy`, fusión `Family Medicine` + `Family Medicine & GP`, orden estratégico editorial + alfabético, y separación visual `ring-2 ring-surface-primary shadow-elevated` en botón flotante `BOOK`).
-- Bloqueado por el humano: Pegar el prompt de `T-12K` en nueva conversación `"T-12K blog-ux"` (y recordar borrar el token temporal de `T-12J` en Sanity Manage si sigue activo); luego aprobación comercial del cliente antes de abrir `T-13 [DELICADA]`.
-- Próxima tarea propuesta: Revisar y fusionar `T-12K`, confirmar prueba funcional de Augusto (`R-18`) y, tras OK comercial del cliente, iniciar `T-13 [DELICADA]`.
+- En curso: Ninguna tarea abierta (`T-01` a `T-12K` 100 % fusionadas en `main`, 30 suites / 261 tests en verde; demo completa en Vercel + Sanity con las 17 especialidades y sus 207 tratamientos desplegables, 16 doctores con `Specialized In`, ofertas con cuenta regresiva, reseñas reales y blog móvil pulido).
+- Bloqueado por el humano: Prueba funcional rápida de Augusto en móvil sobre `/blog` y `/services/dental-care` (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`) y aprobación comercial del cliente de 7DMC antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales, +40 páginas SEO individuales y rotación obligatoria de `RESEND_API_KEY`).
+- Próxima tarea propuesta: Tras el `PASÓ` de Augusto en `T-12K` y el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -34,7 +34,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12H Oferta destacada en `/book` + Reseñas reales en Home | T-12H reviews | t-12h-booking-offer-reviews | — (en serie) | #56 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`2a50927`) | 1 | 0 | CI + Vercel verdes al 1.er intento (249 tests); banner carbón *Spotlight* en `/book` + 4 reseñas reales de `7dmc.ae` en Home |
 | T-12I Contenido oficial 17 especialidades + `--only-services` | T-12I servicios | t-12i-complete-17-services | — (en serie) | #59 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`08e8e38`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`b952052`, 253 tests); 17 servicios sincronizados en Sanity vivo (`0` duplicados); prueba visual de Augusto detectó tratamientos desplegables → `T-12J` |
 | T-12J Tratamientos desplegables 17 especialidades (`/studio` + UI) | T-12J tratamientos | t-12j-expandable-service-treatments | — (en serie) | #62 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`444dbf4`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`e5aacd7`, 256 tests); 207 tratamientos desplegables sincronizados en Sanity vivo (`0` duplicados) |
-| T-12K UX móvil del Blog + separación botón flotante `BOOK` | T-12K blog-ux | t-12k-blog-mobile-ux-polish | — (en serie) | — | 🛠️ En curso | 2026-12-09 | — | 0 | 0 | Carrusel horizontal categorías en móvil, píldoras compactas, ortografía `Acupuncture`, fusión `Family Medicine`, orden editorial + alfabético y halo en `BOOK` |
+| T-12K UX móvil del Blog + separación botón flotante `BOOK` | T-12K blog-ux | t-12k-blog-mobile-ux-polish | — (en serie) | #65 | ✅ Fusionada | 2026-12-09 | 2026-12-10 (`b159354`) | 1 | 0 | CI + Vercel verdes al 1.er intento (261 tests); tira horizontal móvil, píldoras compactas, `Acupuncture Therapy`, fusión `Family Medicine`, orden editorial + alfabético y halo `BOOK` |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -55,4 +55,4 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 
 ## Métricas (actualizar al cerrar cada tarea)
 - Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 10
-- CI verde al primer intento: 23 / 23 · Lecciones anotadas: 23
+- CI verde al primer intento: 24 / 24 · Lecciones anotadas: 24
