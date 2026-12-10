@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BlogDirectoryClient } from '@/components/blog/BlogDirectoryClient';
 import {
   normalizeBlogCategoryFilter,
+  prepareBlogFilterCategories,
   sortPostsByDateDesc,
 } from '@/components/blog/blog.helpers';
 import { FinalCtaSection } from '@/components/home/FinalCtaSection';
@@ -51,10 +52,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const posts = sortPostsByDateDesc(rawPosts);
   const hasPostsError = postsSettled.status === 'rejected';
 
-  const categories =
+  const rawCategories =
     categoriesSettled.status === 'fulfilled'
       ? categoriesSettled.value.data
       : [];
+  const categories = prepareBlogFilterCategories(rawCategories);
   const branches =
     branchesSettled.status === 'fulfilled' ? branchesSettled.value.data : [];
 

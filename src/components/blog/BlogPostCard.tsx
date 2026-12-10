@@ -5,7 +5,7 @@ import { ArrowRightIcon } from '@/components/ui/Icons';
 import type { Dictionary } from '@/i18n';
 import type { Post } from '@/lib/cms';
 import { getBlogPostHref } from '@/lib/navigation';
-import { formatPostPublishedDate } from './blog.helpers';
+import { formatBlogCategoryName, formatPostPublishedDate } from './blog.helpers';
 import { BlogCoverMedia } from './BlogCoverMedia';
 
 export interface BlogPostCardProps {
@@ -24,7 +24,7 @@ export function BlogPostCard({
   const HeadingTag = headingAs;
   const postHref = getBlogPostHref(post.slug);
   const categoryLabel =
-    post.category?.name.trim() || cardCopy.uncategorizedLabel;
+    formatBlogCategoryName(post.category) || cardCopy.uncategorizedLabel;
   const readTimeText = formatCopyTemplate(cardCopy.readTimeTemplate, {
     minutes: Math.max(1, Math.round(post.readTimeMinutes || 1)),
   });

@@ -214,7 +214,7 @@ export function FloatingClinicActions({
   }
 
   const whatsAppButtonClasses =
-    'inline-flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-pill border border-brand-primary bg-surface-primary text-brand-primary shadow-elevated transition-[background-color,color,transform] duration-150 hover:bg-brand-primary hover:text-ink-inverse active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:h-12 md:w-12 md:border-border-inverse/30 md:bg-brand-primary md:text-ink-inverse md:hover:bg-brand-surface md:hover:text-ink-inverse';
+    'inline-flex h-11 w-11 shrink-0 touch-manipulation items-center justify-center rounded-pill border border-brand-primary bg-surface-primary text-brand-primary ring-2 ring-surface-primary/90 shadow-elevated transition-[background-color,color,transform] duration-150 hover:bg-brand-primary hover:text-ink-inverse active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:h-12 md:w-12 md:border-border-inverse/30 md:bg-brand-primary md:text-ink-inverse md:hover:bg-brand-surface md:hover:text-ink-inverse';
 
   return (
     <div
@@ -249,7 +249,7 @@ export function FloatingClinicActions({
           tabIndex={isRevealed ? undefined : -1}
           aria-label={copy.bookCta}
           onClick={handleCloseBranchMenu}
-          className="inline-flex h-11 shrink-0 touch-manipulation items-center justify-center gap-2 rounded-pill bg-brand-primary px-4 text-xs font-medium tracking-[0.14em] text-ink-inverse uppercase shadow-elevated transition-[background-color,transform] duration-150 hover:bg-brand-surface active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:hidden"
+          className="inline-flex h-11 shrink-0 touch-manipulation items-center justify-center gap-2 rounded-pill bg-brand-primary px-4 text-xs font-medium tracking-[0.14em] text-ink-inverse uppercase ring-2 ring-surface-primary shadow-elevated transition-[background-color,transform] duration-150 hover:bg-brand-surface active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent md:hidden"
         >
           <CalendarIcon className="h-3.5 w-3.5 shrink-0" />
           <span>{copy.bookShortCta}</span>
