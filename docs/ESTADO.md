@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-18 12:42 GST por Manager
+Última actualización: 2026-12-18 13:05 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: Ninguna tarea abierta (`T-01` a `T-12K` 100 % fusionadas en `main`, 30 suites / 261 tests en verde; prueba funcional móvil de Augusto `PASÓ` (`R-18`); demo 100 % lista para presentar al cliente de 7DMC).
-- Bloqueado por el humano: Presentación de la demo al cliente de 7DMC y aprobación comercial (decisión de producto/negocio) antes de abrir `T-13 [DELICADA]` (Producción Comercial Nivel 3, páginas legales EAU/DHA, +40 páginas SEO individuales, hosting comercial y rotación obligatoria de `RESEND_API_KEY`).
-- Próxima tarea propuesta: Tras el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
+- En curso: `T-12L [DELICADA]` (Modo Demo Privada reversible: puerta de acceso con clave temporal `DEMO_ACCESS_PASSWORD` en toda la web vía Next.js 16 `src/proxy.ts` + anonimización reversible de doctores, fotos, IDs, autores de blog y testimonios con `DEMO_ANONYMIZE_DOCTORS=true`; prompt validado `APTO` por Revisor independiente tras atrapar 5 hallazgos bloqueantes, `R-02`).
+- Bloqueado por el humano: Pegar el prompt de `T-12L [DELICADA]` en nueva conversación `"T-12L privacidad"`; tras fusionar y activar ambas variables en Vercel, presentar la demo privada al cliente de 7DMC antes de abrir `T-13 [DELICADA]`.
+- Próxima tarea propuesta: Ejecutar y auditar el PR de `T-12L [DELICADA]` con Revisor independiente (`R-02`), fusionar, activar ambas variables en Vercel con Redeploy y confirmar prueba funcional de Augusto (`R-18`).
 
 ## Tabla de tareas
 
@@ -35,6 +35,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12I Contenido oficial 17 especialidades + `--only-services` | T-12I servicios | t-12i-complete-17-services | — (en serie) | #59 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`08e8e38`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`b952052`, 253 tests); 17 servicios sincronizados en Sanity vivo (`0` duplicados); prueba visual de Augusto detectó tratamientos desplegables → `T-12J` |
 | T-12J Tratamientos desplegables 17 especialidades (`/studio` + UI) | T-12J tratamientos | t-12j-expandable-service-treatments | — (en serie) | #62 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`444dbf4`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`e5aacd7`, 256 tests); 207 tratamientos desplegables sincronizados en Sanity vivo (`0` duplicados) |
 | T-12K UX móvil del Blog + separación botón flotante `BOOK` | T-12K blog-ux | t-12k-blog-mobile-ux-polish | — (en serie) | #65 | ✅ Fusionada | 2026-12-09 | 2026-12-10 (`b159354`) | 1 | 0 | CI + Vercel verdes al 1.er intento (261 tests); tira horizontal móvil, píldoras compactas, `Acupuncture Therapy`, fusión `Family Medicine`, orden editorial + alfabético, halo `BOOK` y prueba móvil de Augusto `PASÓ` (`R-18`) |
+| T-12L Clave temporal de acceso + anonimización de doctores | T-12L privacidad | t-12l-private-demo-gate-doctor-privacy | — (en serie) | — | 🛠️ En curso | 2026-12-18 | — | 0 | 5 | `[DELICADA]` Prompt `APTO` tras 5 hallazgos bloqueantes atrapados por Revisor (`R-02`); `DEMO_ACCESS_PASSWORD` + `DEMO_ANONYMIZE_DOCTORS` reversibles |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
