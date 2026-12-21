@@ -113,6 +113,10 @@ export async function createPreviewAccessToken(
   password: string,
   nowSeconds: number = Math.floor(Date.now() / 1000),
 ): Promise<string> {
+  if (!password) {
+    throw new Error('Preview access password is required.');
+  }
+
   const expSeconds = Math.trunc(nowSeconds) + PREVIEW_ACCESS_TTL_SECONDS;
   const signatureBytes = await computeHmacSha256(
     password,
@@ -189,6 +193,14 @@ export function sanitizePreviewRedirectPath(
   }
 
   if (parsed.origin !== SANITIZE_BASE_ORIGIN) {
+    return '/';
+  }
+
+  if (
+    !parsed.pathname.startsWith('/') ||
+    parsed.pathname.startsWith('//') ||
+    parsed.pathname.includes('\\')
+  ) {
     return '/';
   }
 

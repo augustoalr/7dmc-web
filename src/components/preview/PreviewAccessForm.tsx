@@ -23,7 +23,9 @@ function isPreviewAccessSuccessPayload(
     value.ok === true &&
     'redirectTo' in value &&
     typeof value.redirectTo === 'string' &&
-    value.redirectTo.startsWith('/')
+    value.redirectTo.startsWith('/') &&
+    !value.redirectTo.startsWith('//') &&
+    !value.redirectTo.includes('\\')
   );
 }
 

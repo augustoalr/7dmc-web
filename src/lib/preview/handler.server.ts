@@ -19,6 +19,7 @@ export const PREVIEW_ACCESS_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 
 const NO_STORE_HEADERS: Readonly<Record<string, string>> = {
   'Cache-Control': 'no-store, max-age=0',
+  'X-Robots-Tag': 'noindex, nofollow',
 };
 
 export type PreviewAccessErrorCode =

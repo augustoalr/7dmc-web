@@ -171,6 +171,11 @@ describe('preview access cryptography and configuration', () => {
     expect(
       await verifyPreviewAccessToken(tampered, 'initial-secret-key', nowSeconds + 10),
     ).toBe(false);
+
+    // Empty password cannot sign tokens
+    await expect(createPreviewAccessToken('', nowSeconds)).rejects.toThrow(
+      'Preview access password is required.',
+    );
   });
 });
 
@@ -209,6 +214,10 @@ describe('sanitizePreviewRedirectPath()', () => {
       '/API/health',
       '/doctors\r\nX-Injected: 1',
       '/doctors\u0000',
+      '/a/..//evil.com',
+      '/./..//evil.com',
+      '/a/..///evil.com',
+      '/a/%2e%2e//evil.com',
     ];
 
     for (const candidate of rejectedInputs) {
@@ -361,6 +370,22 @@ describe('Next.js 16 global proxy()', () => {
     );
     expect(alreadyAuthedRes.headers.get('cache-control')).toBe('no-store, max-age=0');
     expect(alreadyAuthedRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+
+    // Visiting /preview-access?next=/a/..//evil.com with valid cookie never redirects to evil.com
+    const openRedirectAttemptReq = new NextRequest(
+      'https://7dmc.ae/preview-access?next=/a/..//evil.com',
+      {
+        headers: {
+          cookie: `${PREVIEW_ACCESS_COOKIE_NAME}=${validToken}`,
+        },
+      },
+    );
+    const openRedirectAttemptRes = await proxy(openRedirectAttemptReq);
+    expect(openRedirectAttemptRes.status).toBe(307);
+    expect(openRedirectAttemptRes.headers.get('location')).toBe('https://7dmc.ae/');
+    expect(openRedirectAttemptRes.headers.get('location')).not.toContain('evil.com');
+    expect(openRedirectAttemptRes.headers.get('cache-control')).toBe('no-store, max-age=0');
+    expect(openRedirectAttemptRes.headers.get('x-robots-tag')).toBe('noindex, nofollow');
   });
 
   it('blocks real doctor portrait images with 404 (including traversal, double-encoding, and duplicate url params) even with a valid cookie', async () => {
@@ -474,6 +499,7 @@ describe('POST & DELETE /api/preview-access handlers', () => {
     );
     expect(res200.status).toBe(200);
     expect(res200.headers.get('cache-control')).toBe('no-store, max-age=0');
+    expect(res200.headers.get('x-robots-tag')).toBe('noindex, nofollow');
     const body200Text = await res200.text();
     observedBodies.push(body200Text);
     expect(JSON.parse(body200Text)).toEqual({
