@@ -53,6 +53,8 @@ Solo se listan **nombres de variables**, nunca valores reales.
 | `RESEND_API_KEY` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Clave de API de Resend usada exclusivamente en servidor (`POST /api/appointments`). |
 | `APPOINTMENTS_TO_EMAIL` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Buzón de recepción clínica que recibe las solicitudes de cita. |
 | `APPOINTMENTS_FROM_EMAIL` | Privada (solo servidor) | Obligatoria para envío de citas | `T-11` | Preview, Production *(y `.env.local` en Local)* | Dirección remitente verificada en Resend desde la que salen los correos de citas. |
+| `DEMO_ACCESS_PASSWORD` | Privada (solo servidor) | **Opcional** *(solo demo privada)* | `T-12L` | Preview, Production Demo *(eliminar antes de producción comercial)* | Clave temporal que activa la pantalla de acceso `/preview-access` para toda la web y bloquea rastreadores (`noindex` + `robots.txt`). |
+| `DEMO_ANONYMIZE_DOCTORS` | Privada (solo servidor) | **Opcional** *(solo demo privada)* | `T-12L` | Preview, Production Demo *(eliminar antes de producción comercial)* | Bandera (`true` o `1`) que sustituye temporalmente nombres, slugs, biografías, autorías de blog, testimonios y retratos reales de doctores por perfiles genéricos neutros y bloquea `/images/doctors/*` con `404`. |
 
 > **Advertencia crítica sobre `SANITY_API_WRITE_TOKEN`:** esta variable **NUNCA** debe configurarse en Vercel (ni en Preview ni en Production). Solo se crea puntualmente para `T-10` / `T-12B`, se coloca únicamente en `.env.local` para ejecutar los scripts de carga inicial (*seed*) y migración en local y se **revoca inmediatamente** en el panel de Sanity al terminar. Consulta el procedimiento completo de backup, ejecución y rollback en `docs/MIGRACION-BLOG.md`.
 
@@ -147,7 +149,26 @@ Si un despliegue introduce un fallo visible, un error `5xx` o un problema de con
 
 ---
 
-## 7. Límites de planes gratuitos y transición comercial (`T-13`)
+## 7. Modo Demo Privada (clave temporal + anonimización de doctores)
+
+Antes de enseñar la demo a terceros o mientras se aprueban retratos y nombres del equipo médico, puedes activar de forma 100 % reversible las dos protecciones de solo servidor añadidas en `T-12L` sin modificar código ni borrar fotos del repositorio:
+
+### Cómo activar en Vercel
+1. Abre **Vercel Dashboard → Proyecto `7dmc-web` → Settings → Environment Variables**.
+2. Añade (solo nombres aquí; escribe los valores directamente en Vercel, nunca en git):
+   - `DEMO_ACCESS_PASSWORD`: define una clave temporal robusta para exigir acceso mediante `/preview-access` en toda la web (con cookie `HttpOnly` firmada con HMAC-SHA256, `X-Robots-Tag: noindex, nofollow` y `robots.txt` en modo `Disallow: /`).
+   - `DEMO_ANONYMIZE_DOCTORS`: establece el valor `true` para mostrar perfiles genéricos (`Clinical Specialist 01`..`16`, slugs `specialist-01`..`16`, fotos editoriales neutras, testimonios y autorías de blog anonimizadas) y devolver `404` directo en `/images/doctors/*` y en `/_next/image` apuntando a retratos de doctores.
+3. **Importante — Redeploy obligatorio:** tras añadir, rotar o eliminar cualquier variable de entorno en Vercel, ejecuta un **Redeploy** en el último despliegue para que los cambios entren en vigor en el entorno activo.
+4. Si necesitas revocar sesiones anteriores al instante, cambia el valor de `DEMO_ACCESS_PASSWORD` en Vercel y haz **Redeploy**: todas las cookies emitidas con la clave anterior quedarán invalidadas inmediatamente.
+
+### Cómo desactivar en 30 segundos al pasar a producción
+1. En **Vercel Dashboard → Settings → Environment Variables**, elimina `DEMO_ACCESS_PASSWORD` y `DEMO_ANONYMIZE_DOCTORS` (o déjalas vacías).
+2. Pulsa **Redeploy** en el despliegue activo de `main`.
+3. En segundos la web vuelve a ser pública con todos los perfiles, nombres, biografías, fotos reales de `public/images/doctors/`, `robots.txt` público y `sitemap.xml` completo.
+
+---
+
+## 8. Límites de planes gratuitos y transición comercial (`T-13`)
 
 Antes de apuntar el dominio real **`7dmc.ae`** con pacientes reales (subida a **Nivel de Riesgo 3** en `T-13`), revisa estos límites y decisiones de cuenta (decisión del dueño del producto):
 

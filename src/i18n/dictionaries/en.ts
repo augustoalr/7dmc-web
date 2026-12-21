@@ -687,7 +687,7 @@ export const enDictionary: Dictionary = {
       allSpecialtiesLabel: 'All Specialties',
       searchLabel: 'Search specialist, specialty, procedure, or language',
       searchPlaceholder:
-        'Search by name, specialty, procedure, or language (e.g. Invisalign, Dr. Jamil, Arabic)',
+        'Search by specialty, procedure, or language (e.g. Invisalign, Dermatology, Arabic)',
       clearSearchCta: 'Clear search',
       countTemplate: 'Showing {count} of {total} specialists',
       viewProfileCta: 'View profile',
@@ -1210,5 +1210,29 @@ export const enDictionary: Dictionary = {
     servicesCta: 'Specialties',
     doctorsCta: 'Doctors',
     locationsCta: 'Locations',
+  },
+  previewAccess: {
+    metadata: {
+      title: 'Private Preview Access | 7 Dimensions Medical Centre',
+      description:
+        'Authorized private preview access for the 7 Dimensions Medical Centre web redesign in Dubai.',
+    },
+    eyebrow: 'Private Preview · Dubai',
+    heading: 'Authorized Preview Access',
+    description:
+      'This pre-launch edition of 7 Dimensions Medical Centre is reserved for internal review. Enter your preview access password to continue.',
+    passwordLabel: 'Access Password',
+    passwordPlaceholder: 'Enter preview password',
+    submitCta: 'Enter Preview',
+    submittingCta: 'Verifying Access…',
+    invalidPasswordError:
+      'The access password you entered is incorrect. Please check the code provided for this preview and try again.',
+    rateLimitedError:
+      'Too many access attempts in a short period. Please wait a few minutes before trying again.',
+    genericError:
+      'We could not verify your access right now. Please check your connection and try again.',
+    confidentialityNote:
+      'Confidential pre-launch review environment. Please do not share this link or access password publicly.',
+    logoAlt: '7 Dimensions Medical Centre',
   },
 } as const;

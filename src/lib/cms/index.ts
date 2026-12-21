@@ -1,4 +1,11 @@
 import { getSanityPublicEnv, isSanityConfigured } from '@/sanity/env';
+import {
+  anonymizeDoctorsList,
+  anonymizePostAuthor,
+  buildAnonymizedDoctorLookup,
+  isDoctorAnonymizationEnabled,
+  type AnonymizedDoctorLookup,
+} from './privacy';
 import { createSampleCmsProvider } from './sample.provider';
 import { createSanityCmsProvider } from './sanity.provider';
 import type {
@@ -20,6 +27,7 @@ export interface CmsFacadeDependencies {
   readonly isConfigured?: () => boolean;
   readonly sanityProvider?: CmsRepository;
   readonly sampleProvider?: CmsRepository;
+  readonly anonymizeDoctors?: () => boolean;
 }
 
 const defaultSanityProvider = createSanityCmsProvider();
@@ -29,6 +37,19 @@ export function createCmsFacade(deps: CmsFacadeDependencies = {}) {
   const checkConfigured = deps.isConfigured ?? isSanityConfigured;
   const sanityProvider = deps.sanityProvider ?? defaultSanityProvider;
   const sampleProvider = deps.sampleProvider ?? defaultSampleProvider;
+  const checkAnonymizeDoctors =
+    deps.anonymizeDoctors ?? isDoctorAnonymizationEnabled;
+
+  async function loadAnonymizedDoctorLookup(
+    provider: CmsRepository,
+  ): Promise<AnonymizedDoctorLookup> {
+    try {
+      const rawDoctors = await provider.getDoctors();
+      return buildAnonymizedDoctorLookup(rawDoctors);
+    } catch {
+      return buildAnonymizedDoctorLookup([]);
+    }
+  }
 
   function resolveActiveProvider(): {
     readonly provider: CmsRepository;
@@ -79,11 +100,23 @@ export function createCmsFacade(deps: CmsFacadeDependencies = {}) {
     async getDoctors(): Promise<CmsResult<readonly Doctor[]>> {
       const { provider, source } = resolveActiveProvider();
       const data = await provider.getDoctors();
+      if (checkAnonymizeDoctors()) {
+        return { data: anonymizeDoctorsList(data), source };
+      }
       return { data, source };
     },
 
     async getDoctorBySlug(slug: string): Promise<CmsResult<Doctor | null>> {
       const { provider, source } = resolveActiveProvider();
+      if (checkAnonymizeDoctors()) {
+        const normalizedSlug = slug.trim().toLowerCase();
+        const rawDoctors = await provider.getDoctors();
+        const lookup = buildAnonymizedDoctorLookup(rawDoctors);
+        return {
+          data: lookup.byAnonymizedSlug.get(normalizedSlug) ?? null,
+          source,
+        };
+      }
       const data = await provider.getDoctorBySlug(slug);
       return { data, source };
     },
@@ -111,12 +144,26 @@ export function createCmsFacade(deps: CmsFacadeDependencies = {}) {
     async getPosts(): Promise<CmsResult<readonly Post[]>> {
       const { provider, source } = resolveActiveProvider();
       const data = await provider.getPosts();
+      if (checkAnonymizeDoctors()) {
+        const lookup = await loadAnonymizedDoctorLookup(provider);
+        return {
+          data: data.map((post) => anonymizePostAuthor(post, lookup)),
+          source,
+        };
+      }
       return { data, source };
     },
 
     async getPostBySlug(slug: string): Promise<CmsResult<Post | null>> {
       const { provider, source } = resolveActiveProvider();
       const data = await provider.getPostBySlug(slug);
+      if (data && checkAnonymizeDoctors()) {
+        const lookup = await loadAnonymizedDoctorLookup(provider);
+        return {
+          data: anonymizePostAuthor(data, lookup),
+          source,
+        };
+      }
       return { data, source };
     },
   };
@@ -147,6 +194,10 @@ export {
   sanitizeGoogleMapsEmbedUrl,
   sanitizeHttpsUrl,
 } from './mappers';
+export {
+  anonymizeTestimonialsCopy,
+  isDoctorAnonymizationEnabled,
+} from './privacy';
 
 export type {
   BlogCategory,

@@ -11,15 +11,19 @@ import { ServicesSection } from '@/components/home/ServicesSection';
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { DEFAULT_LOCALE, getDictionary } from '@/i18n';
 import {
+  anonymizeTestimonialsCopy,
   getActiveOffers,
   getBranches,
   getDoctors,
   getInsurancePartners,
   getServices,
   getSiteSettings,
+  isDoctorAnonymizationEnabled,
 } from '@/lib/cms';
 import type { WhatsAppEnvFallbacks } from '@/lib/contact/links';
 import { SITE_ROUTES } from '@/lib/navigation';
+
+export const dynamic = 'force-dynamic';
 
 const defaultCopy = getDictionary(DEFAULT_LOCALE);
 
@@ -151,7 +155,13 @@ export default async function HomePage() {
         statesCopy={states}
       />
 
-      <TestimonialsSection copy={home.testimonials} />
+      <TestimonialsSection
+        copy={
+          isDoctorAnonymizationEnabled()
+            ? anonymizeTestimonialsCopy(home.testimonials)
+            : home.testimonials
+        }
+      />
 
       <FinalCtaSection
         branches={branches}

@@ -13,6 +13,8 @@ const ORIGINAL_ENV = {
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
   NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  DEMO_ACCESS_PASSWORD: process.env.DEMO_ACCESS_PASSWORD,
+  DEMO_ANONYMIZE_DOCTORS: process.env.DEMO_ANONYMIZE_DOCTORS,
 };
 
 afterEach(() => {
@@ -28,6 +30,8 @@ afterEach(() => {
 describe('robots()', () => {
   it('allows public crawling, blocks /studio and /api/, and advertises the HTTPS sitemap', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
+    delete process.env.DEMO_ACCESS_PASSWORD;
+    delete process.env.DEMO_ANONYMIZE_DOCTORS;
     const config = robots();
 
     const rules = Array.isArray(config.rules) ? config.rules : [config.rules];
@@ -43,12 +47,29 @@ describe('robots()', () => {
   });
 
   it('uses a valid NEXT_PUBLIC_SITE_URL and rejects non-HTTPS overrides', () => {
+    delete process.env.DEMO_ACCESS_PASSWORD;
+    delete process.env.DEMO_ANONYMIZE_DOCTORS;
     process.env.NEXT_PUBLIC_SITE_URL = 'https://preview.7dmc.ae/';
     expect(robots().sitemap).toBe('https://preview.7dmc.ae/sitemap.xml');
 
     process.env.NEXT_PUBLIC_SITE_URL = 'http://insecure.example.com';
     expect(robots().sitemap).toBe('https://7dmc.ae/sitemap.xml');
     expect(resolveSiteUrl('javascript:alert(1)')).toBe('https://7dmc.ae');
+  });
+
+  it('blocks all crawling without allow or sitemap when DEMO_ACCESS_PASSWORD is set', () => {
+    process.env.DEMO_ACCESS_PASSWORD = 'private-demo-gate-pass';
+    const config = robots();
+
+    expect(config).toEqual({
+      rules: [
+        {
+          userAgent: '*',
+          disallow: '/',
+        },
+      ],
+    });
+    expect(config.sitemap).toBeUndefined();
   });
 });
 
@@ -57,6 +78,8 @@ describe('sitemap()', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
     delete process.env.NEXT_PUBLIC_SANITY_DATASET;
+    delete process.env.DEMO_ACCESS_PASSWORD;
+    delete process.env.DEMO_ANONYMIZE_DOCTORS;
 
     const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
@@ -136,6 +159,32 @@ describe('sitemap()', () => {
     expect(urls).toContain('https://7dmc.ae/book');
     expect(urls).toContain('https://7dmc.ae/locations/arjan');
     expect(urls.length).toBe(STATIC_PUBLIC_SITEMAP_ROUTES.length + 1);
+  });
+
+  it('emits anonymized /doctors/specialist-01..16 slugs and zero real doctor slugs when DEMO_ANONYMIZE_DOCTORS=true', async () => {
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    delete process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+    delete process.env.NEXT_PUBLIC_SANITY_DATASET;
+    delete process.env.DEMO_ACCESS_PASSWORD;
+    process.env.DEMO_ANONYMIZE_DOCTORS = 'true';
+
+    const entries = await sitemap();
+    const doctorUrls = entries
+      .map((entry) => entry.url)
+      .filter((url) => url.startsWith('https://7dmc.ae/doctors/'));
+
+    expect(doctorUrls).toHaveLength(16);
+    for (let slot = 1; slot <= 16; slot += 1) {
+      const padded = String(slot).padStart(2, '0');
+      expect(doctorUrls).toContain(`https://7dmc.ae/doctors/specialist-${padded}`);
+    }
+
+    const joined = doctorUrls.join('\n').toLowerCase();
+    expect(joined).not.toContain('roaa');
+    expect(joined).not.toContain('iman');
+    expect(joined).not.toContain('angel');
+    expect(joined).not.toContain('jamil');
+    expect(joined).not.toContain('maysa');
   });
 });
 
