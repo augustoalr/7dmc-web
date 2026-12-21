@@ -1,12 +1,12 @@
 # ESTADO del proyecto — 7DMC Web Redesign
 
-Última actualización: 2026-12-18 13:05 GST por Manager
+Última actualización: 2026-12-21 16:07 GST por Manager
 Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo profesor: SÍ · Lecciones: `docs/APRENDIZAJE.md`
 
 ## Ahora mismo
-- En curso: `T-12L [DELICADA]` (Modo Demo Privada reversible: puerta de acceso con clave temporal `DEMO_ACCESS_PASSWORD` en toda la web vía Next.js 16 `src/proxy.ts` + anonimización reversible de doctores, fotos, IDs, autores de blog y testimonios con `DEMO_ANONYMIZE_DOCTORS=true`; prompt validado `APTO` por Revisor independiente tras atrapar 5 hallazgos bloqueantes, `R-02`).
-- Bloqueado por el humano: Pegar el prompt de `T-12L [DELICADA]` en nueva conversación `"T-12L privacidad"`; tras fusionar y activar ambas variables en Vercel, presentar la demo privada al cliente de 7DMC antes de abrir `T-13 [DELICADA]`.
-- Próxima tarea propuesta: Ejecutar y auditar el PR de `T-12L [DELICADA]` con Revisor independiente (`R-02`), fusionar, activar ambas variables en Vercel con Redeploy y confirmar prueba funcional de Augusto (`R-18`).
+- En curso: Ninguna tarea abierta (`T-01` a `T-12L` 100 % fusionadas en `main`, 32 suites / 280+ tests en verde; puerta con clave temporal `DEMO_ACCESS_PASSWORD` y anonimización total reversible de doctores `DEMO_ANONYMIZE_DOCTORS` ya fusionadas en `main`).
+- Bloqueado por el humano: Activar `DEMO_ACCESS_PASSWORD` y `DEMO_ANONYMIZE_DOCTORS=true` en el panel de Vercel + **Redeploy**, validar la pantalla de clave y los doctores genéricos en móvil (`PASÓ / FALLÓ / NO PUDE PROBAR`, `R-18`), y presentar la demo privada al cliente de 7DMC antes de abrir `T-13 [DELICADA]`.
+- Próxima tarea propuesta: Tras el `PASÓ` de Augusto en `T-12L` y el OK comercial del cliente, iniciar `T-13 [DELICADA]` con validación previa del Revisor (`R-02`).
 
 ## Tabla de tareas
 
@@ -35,7 +35,7 @@ Nivel de riesgo del proyecto: 2 *(sube a 3 en producción comercial)* · Modo pr
 | T-12I Contenido oficial 17 especialidades + `--only-services` | T-12I servicios | t-12i-complete-17-services | — (en serie) | #59 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`08e8e38`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`b952052`, 253 tests); 17 servicios sincronizados en Sanity vivo (`0` duplicados); prueba visual de Augusto detectó tratamientos desplegables → `T-12J` |
 | T-12J Tratamientos desplegables 17 especialidades (`/studio` + UI) | T-12J tratamientos | t-12j-expandable-service-treatments | — (en serie) | #62 | ✅ Fusionada | 2026-12-09 | 2026-12-09 (`444dbf4`) | 1 | 3 | `[DELICADA]` Revisor `APROBADO` al 1.er intento (`e5aacd7`, 256 tests); 207 tratamientos desplegables sincronizados en Sanity vivo (`0` duplicados) |
 | T-12K UX móvil del Blog + separación botón flotante `BOOK` | T-12K blog-ux | t-12k-blog-mobile-ux-polish | — (en serie) | #65 | ✅ Fusionada | 2026-12-09 | 2026-12-10 (`b159354`) | 1 | 0 | CI + Vercel verdes al 1.er intento (261 tests); tira horizontal móvil, píldoras compactas, `Acupuncture Therapy`, fusión `Family Medicine`, orden editorial + alfabético, halo `BOOK` y prueba móvil de Augusto `PASÓ` (`R-18`) |
-| T-12L Clave temporal de acceso + anonimización de doctores | T-12L privacidad | t-12l-private-demo-gate-doctor-privacy | — (en serie) | — | 🛠️ En curso | 2026-12-18 | — | 0 | 5 | `[DELICADA]` Prompt `APTO` tras 5 hallazgos bloqueantes atrapados por Revisor (`R-02`); `DEMO_ACCESS_PASSWORD` + `DEMO_ANONYMIZE_DOCTORS` reversibles |
+| T-12L Clave temporal de acceso + anonimización de doctores | T-12L privacidad | t-12l-private-demo-gate-doctor-privacy | — (en serie) | #69 | ✅ Fusionada | 2026-12-18 | 2026-12-21 (`4a9a255`) | 2 | 6 | `[DELICADA]` Revisor `APROBADO` en `3bfc8e6` (5 hallazgos en prompt + 1 *Open Redirect* `/a/..//evil.com` atrapado en PR); listo para activar en Vercel |
 | T-13 Go-Live Producción (Nivel 3) y Legal | — | — | — (en serie) | — | ⏳ Pendiente | — | — | 0 | 0 | `[DELICADA]` Solo tras OK del cliente |
 
 Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 Cambios pedidos` · `✅ Fusionada` · `⛔ Bloqueada`
@@ -55,5 +55,5 @@ Estados: `⏳ Pendiente` · `🛠️ En curso` · `🔍 En revisión` · `🔁 C
 - Páginas legales (`Privacidad`, `Términos de Uso`, `Protección de Datos` EAU/DHA) → `T-13`, antes de pasar a producción comercial con pacientes reales.
 
 ## Métricas (actualizar al cerrar cada tarea)
-- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 10
-- CI verde al primer intento: 24 / 24 · Lecciones anotadas: 24
+- Lead time medio: 0 días (< 1 día) · Bugs en producción este mes: 0 · `CAMBIOS NECESARIOS` del Revisor: 12
+- CI verde al primer intento: 25 / 25 · Lecciones anotadas: 25
