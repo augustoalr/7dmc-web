@@ -935,4 +935,22 @@ export interface Dictionary {
     readonly doctorsCta: string;
     readonly locationsCta: string;
   };
+  readonly previewAccess: {
+    readonly metadata: {
+      readonly title: string;
+      readonly description: string;
+    };
+    readonly eyebrow: string;
+    readonly heading: string;
+    readonly description: string;
+    readonly passwordLabel: string;
+    readonly passwordPlaceholder: string;
+    readonly submitCta: string;
+    readonly submittingCta: string;
+    readonly invalidPasswordError: string;
+    readonly rateLimitedError: string;
+    readonly genericError: string;
+    readonly confidentialityNote: string;
+    readonly logoAlt: string;
+  };
 }

@@ -13,6 +13,8 @@
 | `RESEND_API_KEY` | Envío de solicitudes de cita por email desde servidor (`POST /api/appointments`) | Panel Resend / Vercel | preview / prod | Pendiente creación (`T-11`) |
 | `APPOINTMENTS_TO_EMAIL` | Buzón de recepción donde llegan las solicitudes de cita | Panel Vercel | preview / prod | Pendiente creación (`T-11`) |
 | `APPOINTMENTS_FROM_EMAIL` | Dirección remitente verificada en Resend para los correos de citas | Panel Resend / Vercel | preview / prod | Pendiente creación (`T-11`) |
+| `DEMO_ACCESS_PASSWORD` | Clave temporal opcional para restringir el acceso a toda la web durante demos privadas (cookie firmada HMAC-SHA256) | Panel Vercel / `.env.local` (nunca en git) | preview / demo privada (opcional; eliminar en prod) | Opcional temporal (`T-12L`) |
+| `DEMO_ANONYMIZE_DOCTORS` | Bandera booleana (`true` / `1`) que anonimiza temporalmente nombres, biografías, slugs y fotos reales de doctores en demo privada | Panel Vercel / `.env.local` (nunca en git) | preview / demo privada (opcional; eliminar en prod) | Opcional temporal (`T-12L`) |
 
 > Las variables `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, `NEXT_PUBLIC_WHATSAPP_ARJAN` y `NEXT_PUBLIC_WHATSAPP_JUMEIRAH` son identificadores o teléfonos públicos de contacto no secretos y pueden llegar al navegador. Consulta la matriz completa de entornos, CORS y webhooks en `docs/DEPLOY.md`.
 
